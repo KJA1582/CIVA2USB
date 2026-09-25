@@ -102,32 +102,32 @@ void A56xOut(uint32_t val) {
     noInterrupts();                                                     // Begin of time critical section
     //PORTB &= ~_BV(SYN_561) & ~_BV(DTA_561) & ~_BV(CLK_561);           // All Low
     for (uint8_t i = 0; i < 32; i++)  {
-        PORTB |= _BV(CLK_561) | _BV(SYN_561);                           // SYN_561 High, CLK_561 High
-        (val & (0x1)) ? PORTB |= _BV(DTA_561) : PORTB &= ~_BV(DTA_561); // DTA_561 bit, LSB shiftout         
+        PORTB &= ~(_BV(CLK_561) | _BV(SYN_561));                        // Physical SYN/CLK High after BC548 inversion
+        (val & (0x1)) ? PORTB &= ~_BV(DTA_561) : PORTB |= _BV(DTA_561); // Physical DTA bit after BC548 inversion
         DELAY_CYCLES(685);                                              // Experimental fine tuning, 1 cycle = 0.0625 uSec (685)
-        (i == 7) ? PORTB &= ~_BV(SYN_561) & ~_BV(CLK_561) :             // SYN_561 Low,  CLK_561 Low
-                   PORTB &=                 ~_BV(CLK_561);              // CLK_561 Low
+        (i == 7) ? PORTB |= _BV(SYN_561) | _BV(CLK_561) :              // Physical SYN/CLK Low after BC548 inversion
+                   PORTB |=                 _BV(CLK_561);               // Physical CLK Low after BC548 inversion
         DELAY_CYCLES(680);                                              // Experimental fine tuning, 1 cycle = 0.0625 uSec (680)
         val = val >> 1;                                                 // LSB shiftout 
     }
     DELAY_CYCLES(5);                                                    // Experimental fine tuning, 1 cycle = 0.0625 uSec (5)
-    PORTB &= ~_BV(SYN_561) & ~_BV(DTA_561);                             // SYN_561 and DAT_561 low
+    PORTB |= _BV(SYN_561) | _BV(DTA_561);                              // Physical SYN/DAT low after BC548 inversion
     
-    PORTB |= _BV(CLK_561);                                              // CLK_561 high
+    PORTB &= ~_BV(CLK_561);                                             // Physical CLK high after BC548 inversion
     DELAY_CYCLES(685);                                                  // Experimental fine tuning, 1 cycle = 0.0625 uSec (685)
-    PORTB &= ~_BV(CLK_561);                                             // CLK_561 low
+    PORTB |= _BV(CLK_561);                                              // Physical CLK low after BC548 inversion
     DELAY_CYCLES(685);                                                  // Experimental fine tuning, 1 cycle = 0.0625 uSec (685)
-    PORTB |= _BV(CLK_561);                                              // CLK_561 high
+    PORTB &= ~_BV(CLK_561);                                             // Physical CLK high after BC548 inversion
     DELAY_CYCLES(685);                                                  // Experimental fine tuning, 1 cycle = 0.0625 uSec (685)
-    PORTB &= ~_BV(CLK_561);                                             // CLK_561 low
+    PORTB |= _BV(CLK_561);                                              // Physical CLK low after BC548 inversion
     DELAY_CYCLES(685);                                                  // Experimental fine tuning, 1 cycle = 0.0625 uSec (685)
-    PORTB |= _BV(CLK_561);                                              // CLK_561 high
+    PORTB &= ~_BV(CLK_561);                                             // Physical CLK high after BC548 inversion
     DELAY_CYCLES(685);                                                  // Experimental fine tuning, 1 cycle = 0.0625 uSec (685)
-    PORTB &= ~_BV(CLK_561);                                             // CLK_561 low
+    PORTB |= _BV(CLK_561);                                              // Physical CLK low after BC548 inversion
     DELAY_CYCLES(685);                                                  // Experimental fine tuning, 1 cycle = 0.0625 uSec (685)
-    PORTB |= _BV(CLK_561);                                              // CLK_561 high
+    PORTB &= ~_BV(CLK_561);                                             // Physical CLK high after BC548 inversion
     DELAY_CYCLES(685);                                                  // Experimental fine tuning, 1 cycle = 0.0625 uSec (685)
-    PORTB &= ~_BV(CLK_561);                                             // CLK_561 low
+    PORTB |= _BV(CLK_561);                                              // Physical CLK low after BC548 inversion
     DELAY_CYCLES(685);                                                  // Experimental fine tuning, 1 cycle = 0.0625 uSec (685)
     
     interrupts();                                                       // End of time critical section
@@ -159,9 +159,9 @@ void setup() {
  
   // SET Output Defaults
   digitalWrite(LED_BUILTIN, LOW);
-  digitalWrite(CLK_561_PIN, LOW);
-  digitalWrite(DTA_561_PIN, LOW);
-  digitalWrite(SYN_561_PIN, LOW);
+  digitalWrite(CLK_561_PIN, HIGH); // BC548 inverts: physical output defaults LOW
+  digitalWrite(DTA_561_PIN, HIGH); // BC548 inverts: physical output defaults LOW
+  digitalWrite(SYN_561_PIN, HIGH); // BC548 inverts: physical output defaults LOW
   
   // Init DME distance word with 123.45 NM valid
 

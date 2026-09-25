@@ -101,18 +101,18 @@ Outputs also match on J1 with a GND near them, leading to twisted pair with data
 
 |Pin|Type|Usage|
 |-|-|-|
-|J|D2, pin 3 (DELCO), GND|Pin 5 on C2R-A before pin|
-|K|D2, pin 6 (DELCO), SIG|Pin 4 on C2R-A before pin|
-|L|D8, pin 3 (DELCO), GND|Pin 54 on C2R-A after pin|
-|M|D8, pin 6 (DELCO), SIG|Pin 55 on C2R-A after pin|
-|N|D7, pin 3 (DELCO), GND|Pin 51 on C2R-A after pin|
-|P|D7, pin 6 (DELCO), SIG|Pin 50 on C2R-A after pin|
-|U|D9, pin 2 (RM4341)|Pin 37 on C01A-B after pin|
-|V|GND|Pin 35 on C01A-B after pin|
-|W|E10, pin 2 (RM4341)|Pin 8 on C01A-B after pin|
-|X|GND|Pin 9 on C01A-B after pin|
-|Y|D9, pin 10 (RM4341)|Pin 20 on C01A-B after pin|
-|Z|GND|Pin 21 on C01A-B after pin|
+|J|D2, pin 3 (DELCO), Signal|Pin 5 on C2R-A before pin|
+|K|D2, pin 6 (DELCO), GND for pin J|Pin 4 on C2R-A before pin|
+|L|D8, pin 3 (DELCO), Signal|Pin 54 on C2R-A after pin|
+|M|D8, pin 6 (DELCO), GND for pin L|Pin 55 on C2R-A after pin|
+|N|D7, pin 3 (DELCO), Signal|Pin 51 on C2R-A after pin|
+|P|D7, pin 6 (DELCO), GND for pin N|Pin 50 on C2R-A after pin|
+|U|D9, pin 2 (RM4341), Presumably Signal|Pin 37 on C01A-B after pin|
+|V|GND for pin U|Pin 35 on C01A-B after pin|
+|W|E10, pin 2 (RM4341), Presumably Signal|Pin 8 on C01A-B after pin|
+|X|GND for pin W|Pin 9 on C01A-B after pin|
+|Y|D9, pin 10 (RM4341), Presumably Signal|Pin 20 on C01A-B after pin|
+|Z|GND for pin Y|Pin 21 on C01A-B after pin|
 |f|GND|Test button, 28V|
 |g|?|Pin 25 on J3|
 
