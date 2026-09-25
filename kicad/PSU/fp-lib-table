@@ -1,0 +1,4 @@
+(fp_lib_table
+	(version 7)
+	(lib (name "WURTH") (type "KiCad") (uri "${KIPRJMOD}/Heatsink/WURTH.pretty") (options "") (descr ""))
+)
