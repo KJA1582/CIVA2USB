@@ -101,11 +101,11 @@ Outputs also match on J1 with a GND near them, leading to twisted pair with data
 
 |Pin|Type|Usage|
 |-|-|-|
-|J|D2, pin 3 (DELCO), Signal|Pin 5 on C2R-A before pin|
+|J|D2, pin 3 (DELCO), Signal|Input ARINC561 DATA, Pin 5 on C2R-A before pin|
 |K|D2, pin 6 (DELCO), GND for pin J|Pin 4 on C2R-A before pin|
-|L|D8, pin 3 (DELCO), Signal|Pin 54 on C2R-A after pin|
+|L|D8, pin 3 (DELCO), Signal|ARINC561 CLOCK, Pin 54 on C2R-A after pin|
 |M|D8, pin 6 (DELCO), GND for pin L|Pin 55 on C2R-A after pin|
-|N|D7, pin 3 (DELCO), Signal|Pin 51 on C2R-A after pin|
+|N|D7, pin 3 (DELCO), Signal|Input ARINC561 SYNC, Pin 51 on C2R-A after pin|
 |P|D7, pin 6 (DELCO), GND for pin N|Pin 50 on C2R-A after pin|
 |U|D9, pin 2 (RM4341), Presumably Signal|Pin 37 on C01A-B after pin|
 |V|GND for pin U|Pin 35 on C01A-B after pin|
