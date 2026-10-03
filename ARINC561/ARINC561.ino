@@ -1,192 +1,377 @@
-/**************************************************************************************************************************************
+/******************************************************************************
 **
-** Project: ARINC 568 DME (DME-40) Simulator 
+** Project: ARINC 568 DME (DME-40) Simulator
+**
 ** File:    ARINC568TX.INO
+**
 ** Purpose: Main SW File
-** 
+**
 ** (C) 2019 by Daniele Sgroi - daniele.sgroi@gmail.com
 **
-** VERSION:
-**  - December 08, 2019 - ALPHA 0.1 - D. Sgroi
+** Modified:
+**  - Cycle through all ARINC labels 000..377 octal
+**  - Advance label once per second
+**  - Keep payload unchanged
 **
 ** TARGET HW:
-** - ATMEGA 328P @ 16 MHz / 5V (Arduino Pro Mini)
-** - FTB-40 interface board
 **
-** SOFTWARE:
-** - Arduino 1.8.9+ IDE
-** 
-**************************************************************************************************************************************/
+** - ATMEGA 328P @ 16 MHz / 5V (Arduino Pro Mini)
+**
+******************************************************************************/
 
-//#define _DEBUG_                          // enable verbose debug messages on console   
+// #define _DEBUG_
 
-/**************************************************************************************************************************************
+/******************************************************************************
+**
 ** DEFINES
-**************************************************************************************************************************************/
+**
+******************************************************************************/
 
-#define VERSION                                 "1.0" // SW Version
-#define DEBUG_BAUD                             115200 // Serial Port Baud rate
-#define DELAY_CYCLES(n) __builtin_avr_delay_cycles(n) // 1 cycle @ 16 MHz = 62.5 nSec
+#define VERSION "1.1"
+#define DEBUG_BAUD 115200
 
-/**************************************************************************************************************************************
+// 1 cycle @ 16 MHz = 62.5 nSec
+#define DELAY_CYCLES(n) __builtin_avr_delay_cycles(n)
+
+/******************************************************************************
+**
 ** HW DEFINES - ARDUINO PRO MINI PINOUT
-**************************************************************************************************************************************/
+**
+******************************************************************************/
 
-#define RXD                0
-#define TXD                1
-//                         2
-//                         3
-//                         4
-//                         5
-//                         6
-//                         7
-//                         8 // PB1
-//                         9 // PB0
-#define CLK_561_PIN       10 // PB2
-#define DTA_561_PIN       11 // PB3
-#define SYN_561_PIN       12 // PB4
-//#define LED_BUILTIN     13 // PB5, no need to redefine LED_BUILTIN
-//                        A0
-//                        A1
-//                        A2
-//                        A3
-#define I2C_SDA           A4
-#define I2C_SCL           A5
-//                        A6
-//                        A7
+#define RXD 0
+#define TXD 1
 
-/**************************************************************************************************************************************
+#define CLK_561_PIN 10 // PB2
+#define DTA_561_PIN 11 // PB3
+#define SYN_561_PIN 12 // PB4
+
+#define I2C_SDA A4
+#define I2C_SCL A5
+
+/******************************************************************************
+**
 ** ARINC 561/568 DEFINES AND TYPES
-**************************************************************************************************************************************/
+**
+******************************************************************************/
 
-#define CLK_561          PB2 // Pin 10
-#define DTA_561          PB3 // Pin 11
-#define SYN_561          PB4 // Pin 12
+#define CLK_561 PB2 // Pin 10
+#define DTA_561 PB3 // Pin 11
+#define SYN_561 PB4 // Pin 12
 
-union t56xDmeWord {
+union t56xWord {
   struct {
-     unsigned  char ucLabel        :  8; // LSB - 201 octal = 129 decimal
-     unsigned  char ucPad          :  4; // always 0
-     unsigned  char ucHundredths   :  4; //   0.01 NM
-     unsigned  char ucTenths       :  4; //   0.1  NM
-     unsigned  char ucUnits        :  4; //   1    NM
-     unsigned  char ucTens         :  4; //  10    NM
-     unsigned  char ucHundreds     :  2; // 100    NM
-     unsigned  char ucStatus       :  2; // 0 = Valid, 1 = Invalid, 2 = Test, 3 = Undefined 
+    unsigned char ucLabel : 8;
+    unsigned char ucDigit6 : 4;
+    unsigned char ucDigit5 : 4;
+    unsigned char ucDigit4 : 4;
+    unsigned char ucDigit3 : 4;
+    unsigned char ucDigit2 : 4;
+    unsigned char ucDigit1 : 4;
   } tFields;
-  unsigned long int ul56xData      : 32; // must be exact size of tFields struct above
+
+  unsigned long int ul56xData : 32;
 };
 
-/**************************************************************************************************************************************
+// Label 001
+union civa001 {
+  struct {
+    uint8_t label: 8; // 001
+    uint8_t PAD1: 9; // 0 - 8
+    uint8_t REMOTE: 1; // 9
+    uint8_t PAD2: 2; // 10 - 11;
+    uint8_t HOLD: 1; // 12;
+    uint8_t INSERT: 1; // 13;
+    uint8_t TO: 4; // 14 - 17, BCD
+    uint8_t FROM: 4; // 18 - 21, BCD
+    uint8_t PAD3: 1; // 22
+    uint8_t ALERT: 1; // 23
+  } fields;
+
+  uint32_t data;
+};
+
+/******************************************************************************
+**
 ** GLOBALS
-**************************************************************************************************************************************/
-
-t56xDmeWord DmeDistance;
-
-/**************************************************************************************************************************************
-** A561Out
 **
-** Shift Out 32 bit data in ARINC 561/658 format
-** LSB first
-** sync @ b8
-** clock @ 11,5 kHz nominal bitrate (87 usec bit time)
-**
-** CLK_561           10 // PB2 // PORTB |= _BV(PB2); // CLK_561 High // PORTB &= ~_BV(PB2); // CLK_561 Low
-** DTA_561           11 // PB3 // PORTB |= _BV(PB3); // DTA_561 High // PORTB &= ~_BV(PB3); // DTA_561 Low 
-** SYN_561           12 // PB4 // PORTB |= _BV(PB4); // SYN_561 High // PORTB &= ~_BV(PB4); // SYN_561 Low
-**
-**************************************************************************************************************************************/
+******************************************************************************/
 
-void A56xOut(uint32_t val) {
-         
-    noInterrupts();                                                     // Begin of time critical section
-    //PORTB &= ~_BV(SYN_561) & ~_BV(DTA_561) & ~_BV(CLK_561);           // All Low
-    for (uint8_t i = 0; i < 32; i++)  {
-        PORTB &= ~(_BV(CLK_561) | _BV(SYN_561));                        // Physical SYN/CLK High after BC548 inversion
-        (val & (0x1)) ? PORTB &= ~_BV(DTA_561) : PORTB |= _BV(DTA_561); // Physical DTA bit after BC548 inversion
-        DELAY_CYCLES(685);                                              // Experimental fine tuning, 1 cycle = 0.0625 uSec (685)
-        (i == 7) ? PORTB |= _BV(SYN_561) | _BV(CLK_561) :              // Physical SYN/CLK Low after BC548 inversion
-                   PORTB |=                 _BV(CLK_561);               // Physical CLK Low after BC548 inversion
-        DELAY_CYCLES(680);                                              // Experimental fine tuning, 1 cycle = 0.0625 uSec (680)
-        val = val >> 1;                                                 // LSB shiftout 
-    }
-    DELAY_CYCLES(5);                                                    // Experimental fine tuning, 1 cycle = 0.0625 uSec (5)
-    PORTB |= _BV(SYN_561) | _BV(DTA_561);                              // Physical SYN/DAT low after BC548 inversion
-    
-    PORTB &= ~_BV(CLK_561);                                             // Physical CLK high after BC548 inversion
-    DELAY_CYCLES(685);                                                  // Experimental fine tuning, 1 cycle = 0.0625 uSec (685)
-    PORTB |= _BV(CLK_561);                                              // Physical CLK low after BC548 inversion
-    DELAY_CYCLES(685);                                                  // Experimental fine tuning, 1 cycle = 0.0625 uSec (685)
-    PORTB &= ~_BV(CLK_561);                                             // Physical CLK high after BC548 inversion
-    DELAY_CYCLES(685);                                                  // Experimental fine tuning, 1 cycle = 0.0625 uSec (685)
-    PORTB |= _BV(CLK_561);                                              // Physical CLK low after BC548 inversion
-    DELAY_CYCLES(685);                                                  // Experimental fine tuning, 1 cycle = 0.0625 uSec (685)
-    PORTB &= ~_BV(CLK_561);                                             // Physical CLK high after BC548 inversion
-    DELAY_CYCLES(685);                                                  // Experimental fine tuning, 1 cycle = 0.0625 uSec (685)
-    PORTB |= _BV(CLK_561);                                              // Physical CLK low after BC548 inversion
-    DELAY_CYCLES(685);                                                  // Experimental fine tuning, 1 cycle = 0.0625 uSec (685)
-    PORTB &= ~_BV(CLK_561);                                             // Physical CLK high after BC548 inversion
-    DELAY_CYCLES(685);                                                  // Experimental fine tuning, 1 cycle = 0.0625 uSec (685)
-    PORTB |= _BV(CLK_561);                                              // Physical CLK low after BC548 inversion
-    DELAY_CYCLES(685);                                                  // Experimental fine tuning, 1 cycle = 0.0625 uSec (685)
-    
-    interrupts();                                                       // End of time critical section
+t56xWord DataWord;
+civa001 label001;
 
+/*
+ * Logical ARINC label.
+ *
+ * This is kept in normal human-readable ARINC order:
+ *
+ *   000, 001, 002 ... 007, 010 ... 377
+ *
+ * ucLabel itself receives the bit-reversed representation because
+ * A56xOut() shifts the complete 32-bit value LSB first, while the
+ * ARINC label is transmitted MSB first.
+ */
+uint8_t currentLabel = 0;
+
+/******************************************************************************
+**
+** reverse8
+**
+** Reverse all 8 bits in a byte.
+**
+******************************************************************************/
+
+uint8_t reverse8(uint8_t x) {
+  x = (x >> 4) | (x << 4);
+  x = ((x & 0xCC) >> 2) | ((x & 0x33) << 2);
+  x = ((x & 0xAA) >> 1) | ((x & 0x55) << 1);
+
+  return x;
 }
 
-/**************************************************************************************************************************************
+/******************************************************************************
+**
+** setLabel
+**
+** Set logical ARINC label and print it to the serial console.
+**
+******************************************************************************/
+
+void setLabel(uint8_t label) {
+  currentLabel = label;
+
+  /*
+   * A56xOut() sends bit 0 first.
+   *
+   * ARINC label bits are sent MSB first, therefore reverse the
+   * label byte before putting it into the 32-bit word.
+   */
+  DataWord.tFields.ucLabel = reverse8(label);
+
+  Serial.print(F("ARINC label: "));
+
+  /*
+   * Display conventional three-digit octal ARINC label.
+   */
+  if (label < 0100)
+    Serial.print('0');
+
+  if (label < 0010)
+    Serial.print('0');
+
+  Serial.print(label, OCT);
+
+  Serial.print(F("   stored: 0x"));
+
+  if (DataWord.tFields.ucLabel < 0x10)
+    Serial.print('0');
+
+  Serial.println(DataWord.tFields.ucLabel, HEX);
+}
+
+void setData(uint32_t data) {
+  DataWord.tFields.ucDigit1 = (data & 0x00F00000) >> 20;
+  DataWord.tFields.ucDigit2 = (data & 0x000F0000) >> 16;
+  DataWord.tFields.ucDigit3 = (data & 0x0000F000) >> 12;
+  DataWord.tFields.ucDigit4 = (data & 0x00000F00) >> 8;
+  DataWord.tFields.ucDigit5 = (data & 0x000000F0) >> 4;
+  DataWord.tFields.ucDigit6 = (data & 0x0000000F);
+
+  Serial.print(F("ARINC data: "));
+
+  Serial.print(DataWord.tFields.ucDigit1, HEX);
+  Serial.print(DataWord.tFields.ucDigit2, HEX);
+  Serial.print(DataWord.tFields.ucDigit3, HEX);
+  Serial.print(DataWord.tFields.ucDigit4, HEX);
+  Serial.print(DataWord.tFields.ucDigit5, HEX);
+  Serial.println(DataWord.tFields.ucDigit6, HEX);
+}
+
+/******************************************************************************
+**
+** A56xOut
+**
+** Shift Out 32 bit data in ARINC 561/568 format
+**
+** LSB first
+**
+** sync @ b8
+**
+** clock @ 11.5 kHz nominal bitrate (87 usec bit time)
+**
+** CLK_561  10 // PB2
+** DTA_561  11 // PB3
+** SYN_561  12 // PB4
+**
+******************************************************************************/
+
+void A56xOut(uint32_t val, bool gated) {
+  noInterrupts(); // Begin time critical section
+
+  /*
+   * Main 32-bit ARINC word
+   */
+  for (uint8_t i = 0; i < 32; i++) {
+    /*
+     * Physical SYN/CLK High after BC548 inversion.
+     */
+    PORTB &= ~_BV(CLK_561);
+    if (!gated) PORTB &= ~_BV(SYN_561);
+
+    /*
+     * Physical DATA after BC548 inversion.
+     */
+    (!gated && val & 0x1) ? PORTB &= ~_BV(DTA_561) : PORTB |= _BV(DTA_561);
+
+    /*
+     * Experimental fine tuning.
+     * 1 CPU cycle @ 16 MHz = 0.0625 us.
+     */
+    DELAY_CYCLES(685);
+
+    /*
+     * At bit 8, change SYNC state.
+     *
+     * Physical SYN/CLK Low after BC548 inversion.
+     */
+    (!gated && i == 7) ? PORTB |= _BV(SYN_561) | _BV(CLK_561) : PORTB |= _BV(CLK_561);
+
+    DELAY_CYCLES(680);
+
+    /*
+     * Shift next bit into bit zero position.
+     */
+    val >>= 1;
+  }
+
+  /*
+   * End-of-word / extra clock sequence from original transmitter.
+   */
+
+  DELAY_CYCLES(5);
+
+  /*
+   * Physical SYN/DATA low after BC548 inversion.
+   */
+  PORTB |= _BV(SYN_561) | _BV(DTA_561);
+  PORTB &= ~_BV(CLK_561);
+  DELAY_CYCLES(685);
+
+  PORTB |= _BV(CLK_561);
+  DELAY_CYCLES(685);
+
+  PORTB &= ~_BV(CLK_561);
+  DELAY_CYCLES(685);
+
+  PORTB |= _BV(CLK_561);
+  DELAY_CYCLES(685);
+
+  PORTB &= ~_BV(CLK_561);
+  DELAY_CYCLES(685);
+
+  PORTB |= _BV(CLK_561);
+  DELAY_CYCLES(685);
+
+  PORTB &= ~_BV(CLK_561);
+  DELAY_CYCLES(685);
+
+  PORTB |= _BV(CLK_561);
+  DELAY_CYCLES(685);
+
+  interrupts(); // End time critical section
+}
+
+/******************************************************************************
+**
 ** setup
 **
-** run once at startup
-**
-**************************************************************************************************************************************/
+******************************************************************************/
 
 void setup() {
-  // setup debug serial port (FTDI)
+  /*
+   * Debug serial port
+   */
   Serial.begin(DEBUG_BAUD, SERIAL_8N1);
-  while (!Serial);       // Wait for the DEBUG serial port to come online
 
-  // Print Version
+  while (!Serial)
+    ;
+
   Serial.print(F("ARINC568TX - V"));
   Serial.print(VERSION);
-  Serial.println(F("(C)2019 by daniele.sgroi@gmail.com"));
+  Serial.println(F(" - label test"));
 
-  // Init discretes
+  /*
+   * Initialise outputs
+   */
   pinMode(LED_BUILTIN, OUTPUT);
+
   pinMode(CLK_561_PIN, OUTPUT);
   pinMode(DTA_561_PIN, OUTPUT);
   pinMode(SYN_561_PIN, OUTPUT);
- 
-  // SET Output Defaults
+
+  /*
+   * Output defaults.
+   *
+   * BC548 output stages invert these signals, therefore HIGH
+   * at the AVR gives LOW at the physical ARINC output.
+   */
   digitalWrite(LED_BUILTIN, LOW);
-  digitalWrite(CLK_561_PIN, HIGH); // BC548 inverts: physical output defaults LOW
-  digitalWrite(DTA_561_PIN, HIGH); // BC548 inverts: physical output defaults LOW
-  digitalWrite(SYN_561_PIN, HIGH); // BC548 inverts: physical output defaults LOW
-  
-  // Init DME distance word with 123.45 NM valid
 
-  DmeDistance.tFields.ucLabel      = 0b10000000; // set in reverse. Label is MSB first. Label 001
-  DmeDistance.tFields.ucPad        = 0;
-  DmeDistance.tFields.ucHundredths = 7;    //   0.01 NM
-  DmeDistance.tFields.ucTenths     = 5;    //   0.1  NM
-  DmeDistance.tFields.ucUnits      = 0;    //   1    NM
-  DmeDistance.tFields.ucTens       = 0;    //  10    NM
-  DmeDistance.tFields.ucHundreds   = 1;    // 100    NM
-  DmeDistance.tFields.ucStatus     = 0;    // 0 = Valid, 1 = Invalid, 2 = Test, 3 = Undefined 
+  digitalWrite(CLK_561_PIN, HIGH);
+  digitalWrite(DTA_561_PIN, HIGH);
+  digitalWrite(SYN_561_PIN, HIGH);
 
+  setLabel(1);
+  setData(0);
+
+  label001.fields.label = reverse8(1);
+
+  label001.fields.TO = 1;
+  label001.fields.FROM = 0;
+  label001.fields.REMOTE = 1;
+  label001.fields.ALERT = 1;
 }
-
-/**************************************************************************************************************************************
-** LOOP
-**
-** Run continuosly
-**
-**************************************************************************************************************************************/
 
 void loop() {
-  A56xOut(DmeDistance.ul56xData);
+  static unsigned int clearing = 0;
+  static bool cleared = false;
+  static bool gated = false;
+  static unsigned int label = 1;
+  static uint32_t data = 0;
+  static unsigned long lastLabelChange = 0;
+
+  A56xOut(DataWord.ul56xData, gated);
+  //A56xOut(label001.data, gated);
+
+  // During clearing, no gating occurs
+  gated = cleared;
+
+  if (millis() - lastLabelChange >= 1000) {
+    //label = label == 4 ? 1 : label << 1;
+    
+    if (cleared) setData((++data) << 16);
+
+    if (!cleared && clearing == 2) {
+      Serial.println(F("Clearing done"));
+
+      setLabel(2);
+
+      cleared = true;
+    } else if (!cleared) {
+      Serial.println(F("Advancing label"));
+
+      setLabel(++label);
+
+      clearing++;
+    }
+    
+    gated = false;
+    lastLabelChange += 1000;
+  }
 }
 
-/**************************************************************************************************************************************
+/******************************************************************************
+**
 ** EOF
-**************************************************************************************************************************************/
+**
+******************************************************************************/
