@@ -3,5 +3,6 @@
     "configuration": "cpu=atmega328",
     "board": "arduino:avr:nano",
     "programmer": "avrisp",
-    "sketch": "Interactive561\\Interactive561.ino"
+    "sketch": "Interactive561\\Interactive561.ino",
+    "intelliSenseGen": "disable"
 }
