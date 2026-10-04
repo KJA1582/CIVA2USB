@@ -3,3 +3,5 @@ Gerber/
 *.bak
 *.lck
 _autosave*
+
+c_cpp_properties.json

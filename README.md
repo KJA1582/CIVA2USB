@@ -7,9 +7,9 @@ Left display and FROM decoder driver (BCD to 7Seg)
 
 Right display and TO decoder driver (BCD to 7Seg)
 
-Buttons and data out? (C01A)
+Logic, ARINC 561 out (C01A)
 
-Incoming ARINC 561 decode and distribution (C2R)
+Incoming ARINC 561 (C2R)
 
 
 ## Voltages
@@ -40,20 +40,13 @@ To have the dimmest position read as zero on the yellow wire, conversely the bri
 
 ## Data in
 
-Potentially via D1, D6, C8 on card C2R
-ARINC 561, D1 is most likely data, D6 most likely clock and C8 most likely sync.
-
-Pin 3 on the DELCO if driven high seems to drive Pin 4 also higher.
-Pin 6 on the Delco if driven low seems to drive Pin 5 also lower (also higher if driven high).
-
-This lends itself to being the inputs of a twisted pair (differential or single sided unknown).
+Via D1, D6, C8 on card C2R
+ARINC 561, D1 is data, D6 clock and C8 sync.
 
 
 ## Data out
 
-Potentially via the two RM4341 on card C01A. The shared V+ rail of the UA710 part lends credence to this.
-
-Outputs also match on J1 with a GND near them, leading to twisted pair with data+gnd as a pairing (ironically no GND near the inputs, but they do have two lines each into the DELCO chips)
+Via the two RM4341 on card C01A.
 
 
 ## Pinouts
@@ -101,17 +94,17 @@ Outputs also match on J1 with a GND near them, leading to twisted pair with data
 
 |Pin|Type|Usage|
 |-|-|-|
-|J|D2, pin 3 (DELCO), Signal|Input ARINC561 DATA, Pin 5 on C2R-A before pin|
+|J|D2, pin 3 (DELCO), Signal|Input ARINC 561 DATA, Pin 5 on C2R-A before pin|
 |K|D2, pin 6 (DELCO), GND for pin J|Pin 4 on C2R-A before pin|
-|L|D8, pin 3 (DELCO), Signal|ARINC561 SYNC, Pin 54 on C2R-A after pin|
+|L|D8, pin 3 (DELCO), Signal|ARINC 561 SYNC, Pin 54 on C2R-A after pin|
 |M|D8, pin 6 (DELCO), GND for pin L|Pin 55 on C2R-A after pin|
-|N|D7, pin 3 (DELCO), Signal|Input ARINC561 CLOCK, Pin 51 on C2R-A after pin|
+|N|D7, pin 3 (DELCO), Signal|Input ARINC 561 CLOCK, Pin 51 on C2R-A after pin|
 |P|D7, pin 6 (DELCO), GND for pin N|Pin 50 on C2R-A after pin|
-|U|D9, pin 2 (RM4341), Presumably Signal|Pin 37 on C01A-B after pin|
+|U|D9, pin 2 (RM4341), Signal|Output ARINC 561 DATA, Pin 37 on C01A-B after pin|
 |V|GND for pin U|Pin 35 on C01A-B after pin|
-|W|E10, pin 2 (RM4341), Presumably Signal|Pin 8 on C01A-B after pin|
+|W|E10, pin 2 (RM4341), Signal|Output ARINC 561 SYNC, Pin 8 on C01A-B after pin|
 |X|GND for pin W|Pin 9 on C01A-B after pin|
-|Y|D9, pin 10 (RM4341), Presumably Signal|Pin 20 on C01A-B after pin|
+|Y|D9, pin 10 (RM4341), Signal|Output ARINC 561 CLOCK, Pin 20 on C01A-B after pin|
 |Z|GND for pin Y|Pin 21 on C01A-B after pin|
 |f|GND|Test button, 28V|
 |g|?|Pin 25 on J3|
