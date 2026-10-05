@@ -26,47 +26,59 @@
  *       label 7,6,5,4,3,2,1,0,
  *       data  0,1,2,3,...
  *
- * INPUT:
+ * KNOWN LABELS:
  *
- *   Known labels:
+ *   001
+ *   002
+ *   004
  *
- *       001
- *       002
- *       004
+ *   These are entered field-by-field.
  *
- *   are entered field-by-field.
+ * EXPLICIT MODE:
  *
- *   Prefix ANY label with 'e' or 'E' to force explicit raw 24-bit mode:
+ *   Prefix any label with e/E:
  *
  *       e001
- *       e002
  *       e004
  *       e377
  *
- *   Unknown labels automatically request a raw 24-bit payload.
+ *   This bypasses structured decoding and requests a raw 24-bit payload.
  *
- *   Pressing ENTER without entering anything sets the current FIELD to zero.
- *   At the label prompt, an empty ENTER simply repeats the label prompt.
+ * EMPTY FIELD:
  *
- * NUMERIC FIELD INPUT:
+ *   ENTER alone = zero for the current field.
  *
- *   Hex:
- *       F
- *       A
- *       B
- *       1FF
- *       0x123456
+ * CYCLE:
  *
- *   Binary:
- *       b1010
- *       0b1010
+ *   CYCLE scans labels whose LABEL bits 0,1,2 are all zero.
  *
- * BCD:
+ *   In other words, only labels ending in octal 0:
  *
- *       0..9 = digits
- *       A    = L, where supported
- *       B    = R, where supported
- *       F    = blank
+ *       000
+ *       010
+ *       020
+ *       ...
+ *       370
+ *
+ *   Labels with any of label bits 0,1,2 set are skipped.
+ *
+ *   For each tested label:
+ *
+ *       0xFFFFFF for 1 second
+ *       0x000000 for 1 second
+ *
+ *   ALL 24 DATA BITS participate in the F/0 test.
+ *
+ *   CTRL+C aborts the cycle.
+ *
+ * LOOP:
+ *
+ *   LOOP asks for a label and payload using the normal entry options, then
+ *   retransmits that exact word continuously until CTRL+C.
+ *
+ * TERMINAL:
+ *
+ *   Input is echoed locally by this sketch for monitors without local echo.
  *
  ******************************************************************************/
 
@@ -81,7 +93,7 @@
  *
  ******************************************************************************/
 
-#define VERSION "4.3"
+#define VERSION "4.8"
 #define SERIAL_BAUD 115200
 
 #define CLK_561_PIN 10
@@ -92,33 +104,12 @@
 #define DTA_561 PB3
 #define SYN_561 PB4
 
-/******************************************************************************
- *
- * TIMER1
- *
- * 16 MHz CPU
- * /8 prescaler
- *
- * Timer frequency:
- *
- *      16 MHz / 8 = 2 MHz
- *
- * One timer count:
- *
- *      0.5 us
- *
- * OCR1A = 86:
- *
- *      87 counts * 0.5 us = 43.5 us per interrupt
- *
- * Two interrupts per ARINC clock:
- *
- *      87 us period
- *      ~11.494 kHz
- *
- ******************************************************************************/
-
 #define TIMER1_COMPARE 86
+
+#define LABEL_CYCLE_INTERVAL 1000UL
+
+#define LABEL_CYCLE_ONES_PAYLOAD 0xFFFFFFUL
+#define LABEL_CYCLE_ZERO_PAYLOAD 0x000000UL
 
 /******************************************************************************
  *
@@ -139,6 +130,46 @@ volatile uint32_t pendingData = 0;
 
 /******************************************************************************
  *
+ * LABEL CYCLE STATE
+ *
+ ******************************************************************************/
+
+bool labelCycleActive = false;
+
+/******************************************************************************
+ *
+ * CONTINUOUS WORD LOOP STATE
+ *
+ ******************************************************************************/
+
+bool wordLoopActive = false;
+bool wordLoopCapture = false;
+uint8_t wordLoopLabel = 0;
+uint32_t wordLoopPayload = 0;
+
+/*
+ * Logical label value before bit reversal.
+ *
+ * During CYCLE this will be:
+ *
+ *   000, 010, 020 ... 370 octal
+ *
+ * because label bits 0,1,2 must all be zero.
+ */
+uint16_t labelCycleLabel = 0;
+
+/*
+ * true  = 0xFFFFFF
+ * false = 0x000000
+ *
+ * F is deliberately sent first.
+ */
+bool labelCycleOnes = true;
+
+unsigned long labelCycleLastTime = 0;
+
+/******************************************************************************
+ *
  * SERIAL INPUT BUFFER
  *
  ******************************************************************************/
@@ -148,23 +179,10 @@ volatile uint32_t pendingData = 0;
 char inputBuffer[INPUT_LENGTH];
 uint8_t inputPosition = 0;
 
-/*
- * Used so CR+LF is treated as ONE ENTER.
- *
- * Otherwise a blank-field feature would interpret:
- *
- *     CR -> current field
- *     LF -> zero for NEXT field
- */
 bool lastTerminatorWasCR = false;
 
 /******************************************************************************
  *
- * LABEL FIELD STORAGE
- *
- ******************************************************************************/
-
-/*
  * LABEL 001
  *
  * DATA bits:
@@ -188,10 +206,7 @@ bool lastTerminatorWasCR = false;
  *   22      PAD3
  *   23      ALERT
  *
- * The source description uses U1 repeatedly for bits 0..8.
- * C/C++ cannot have duplicate member names, so the monitor stores
- * them as U1[0] through U1[8].
- */
+ ******************************************************************************/
 
 struct Label001Fields {
   uint8_t U1[9];
@@ -211,7 +226,8 @@ struct Label001Fields {
 
 Label001Fields label001;
 
-/*
+/******************************************************************************
+ *
  * LABEL 002
  *
  * DATA bits:
@@ -224,7 +240,8 @@ Label001Fields label001;
  *   20..21  DIGIT1
  *   22      EAST
  *   23      WEST
- */
+ *
+ ******************************************************************************/
 
 struct Label002Fields {
   uint8_t DIGIT6;
@@ -240,7 +257,8 @@ struct Label002Fields {
 
 Label002Fields label002;
 
-/*
+/******************************************************************************
+ *
  * LABEL 004
  *
  * DATA bits:
@@ -250,10 +268,11 @@ Label002Fields label002;
  *   8..11   DIGIT3
  *   12..15  DIGIT2
  *   16..19  DIGIT1
- *   20..21  PAD = fixed zero
+ *   20..21  PAD = zero
  *   22      NORTH
  *   23      SOUTH
- */
+ *
+ ******************************************************************************/
 
 struct Label004Fields {
   uint8_t DIGIT5;
@@ -277,9 +296,6 @@ Label004Fields label004;
 enum InputState {
   INPUT_LABEL,
 
-  /*
-   * LABEL 001
-   */
   INPUT_001_U1_0,
   INPUT_001_U1_1,
   INPUT_001_U1_2,
@@ -300,9 +316,6 @@ enum InputState {
   INPUT_001_PAD3,
   INPUT_001_ALERT,
 
-  /*
-   * LABEL 002
-   */
   INPUT_002_DIGIT6,
   INPUT_002_DIGIT5,
   INPUT_002_DIGIT4,
@@ -312,9 +325,6 @@ enum InputState {
   INPUT_002_EAST,
   INPUT_002_WEST,
 
-  /*
-   * LABEL 004
-   */
   INPUT_004_DIGIT5,
   INPUT_004_DIGIT4,
   INPUT_004_DIGIT3,
@@ -323,9 +333,6 @@ enum InputState {
   INPUT_004_NORTH,
   INPUT_004_SOUTH,
 
-  /*
-   * Explicit / unknown label
-   */
   INPUT_RAW24
 };
 
@@ -356,8 +363,6 @@ uint8_t reverse8(uint8_t x) {
 ISR(TIMER1_COMPA_vect) {
   /*
    * AVR CLOCK HIGH -> LOW
-   *
-   * Start of a bit cell.
    */
   if (clkState) {
     PORTB &= ~_BV(CLK_561);
@@ -366,8 +371,7 @@ ISR(TIMER1_COMPA_vect) {
     /*
      * Final data bit has already completed.
      *
-     * Only NOW, on the following falling CLOCK edge,
-     * return DATA/SYNC to idle.
+     * Return to idle on the falling edge AFTER that bit.
      */
     if (txFinishing) {
       txFinishing = false;
@@ -380,7 +384,7 @@ ISR(TIMER1_COMPA_vect) {
     }
 
     /*
-     * Start pending word on a clean falling edge.
+     * Start pending word.
      */
     if (!txActive && pendingWord) {
       txShift = pendingData;
@@ -394,16 +398,12 @@ ISR(TIMER1_COMPA_vect) {
 
     if (txActive) {
       /*
-       * SYNC LOW during active data except for second half
-       * of label bit 8.
-       *
-       * The falling edge immediately after label bit 8
-       * returns SYNC LOW for data bit 0.
+       * SYNC LOW at beginning of active bit.
        */
       PORTB &= ~_BV(SYN_561);
 
       /*
-       * DATA polarity at AVR output:
+       * DATA polarity:
        *
        * logical 1 -> AVR LOW
        * logical 0 -> AVR HIGH
@@ -414,11 +414,6 @@ ISR(TIMER1_COMPA_vect) {
         PORTB |= _BV(DTA_561);
       }
     } else {
-      /*
-       * Idle.
-       *
-       * CLOCK continues running.
-       */
       PORTB |= _BV(DTA_561);
       PORTB |= _BV(SYN_561);
     }
@@ -426,8 +421,6 @@ ISR(TIMER1_COMPA_vect) {
 
   /*
    * AVR CLOCK LOW -> HIGH
-   *
-   * Middle of current bit cell.
    */
   else {
     PORTB |= _BV(CLK_561);
@@ -435,24 +428,21 @@ ISR(TIMER1_COMPA_vect) {
 
     if (txActive) {
       /*
-       * txBit 7 = eighth label bit.
+       * Eighth label bit:
        *
-       * SYNC rises with CLOCK and remains high for
-       * the complete second half of label bit 8.
+       * SYNC rises with CLOCK.
        */
       if (txBit == 7) {
         PORTB |= _BV(SYN_561);
       }
 
       /*
-       * Current bit completed.
+       * Advance shift register.
        */
       txShift >>= 1;
 
       /*
-       * Do not terminate final data bit here.
-       *
-       * Hold DATA/SYNC until the NEXT falling CLOCK edge.
+       * Keep final data state until next falling edge.
        */
       if (txBit == 31) {
         txFinishing = true;
@@ -500,24 +490,33 @@ void setupTimer1() {
 
 /******************************************************************************
  *
- * QUEUE ARINC WORD
+ * TRANSMITTER BUSY
  *
  ******************************************************************************/
 
-bool queueWord(uint8_t label, uint32_t payload) {
+bool transmitterBusy() {
+  uint8_t oldSREG = SREG;
+
+  cli();
+
+  bool busy = txActive || txFinishing || pendingWord;
+
+  SREG = oldSREG;
+
+  return busy;
+}
+
+/******************************************************************************
+ *
+ * QUEUE WORD
+ *
+ ******************************************************************************/
+
+bool queueWord(uint8_t label, uint32_t payload, bool printDiagnostics = true) {
   payload &= 0x00FFFFFFUL;
 
-  /*
-   * Complete word:
-   *
-   * bits 0..7   = reversed label
-   * bits 8..31  = 24-bit data payload
-   */
   uint32_t word = ((uint32_t)payload << 8) | (uint32_t)reverse8(label);
 
-  /*
-   * Protect 32-bit write against Timer1 ISR.
-   */
   uint8_t oldSREG = SREG;
 
   cli();
@@ -532,60 +531,326 @@ bool queueWord(uint8_t label, uint32_t payload) {
 
   SREG = oldSREG;
 
-  /**************************************************************************
-   *
-   * Diagnostics
-   *
-   **************************************************************************/
+  if (printDiagnostics) {
+    Serial.println();
+    Serial.println(F("Queued ARINC 561 word"));
 
-  Serial.println();
-  Serial.println(F("Queued ARINC 561 word"));
+    Serial.print(F("  Label:   "));
 
-  Serial.print(F("  Label:   "));
+    if (label < 0100)
+      Serial.print('0');
 
+    if (label < 0010)
+      Serial.print('0');
+
+    Serial.println(label, OCT);
+
+    Serial.print(F("  Payload: 0x"));
+
+    if (payload < 0x100000UL)
+      Serial.print('0');
+    if (payload < 0x010000UL)
+      Serial.print('0');
+    if (payload < 0x001000UL)
+      Serial.print('0');
+    if (payload < 0x000100UL)
+      Serial.print('0');
+    if (payload < 0x000010UL)
+      Serial.print('0');
+
+    Serial.println(payload, HEX);
+  }
+
+  return true;
+}
+
+void promptForState();
+
+/******************************************************************************
+ *
+ * LABEL CYCLE
+ *
+ * Label bits 0,1,2 must all be zero.
+ *
+ * Therefore:
+ *
+ *     label & 0x07 == 0
+ *
+ * Since one octal digit represents exactly 3 bits, this means all tested
+ * labels end in octal zero:
+ *
+ *     000
+ *     010
+ *     020
+ *     ...
+ *     370
+ *
+ ******************************************************************************/
+
+bool labelAllowedInCycle(uint16_t label) { return ((label & 0x07) == 0); }
+
+void printCycleLabel(uint8_t label) {
   if (label < 0100)
     Serial.print('0');
 
   if (label < 0010)
     Serial.print('0');
 
-  Serial.println(label, OCT);
+  Serial.print(label, OCT);
+}
 
-  Serial.print(F("  Payload: 0x"));
+/*
+ * Advance to next label with bits 0,1,2 all zero.
+ *
+ * Because these are exactly the labels ending in octal 0,
+ * the next eligible label is +010 octal.
+ */
+bool advanceCycleLabel() {
+  labelCycleLabel += 0010;
 
-  if (payload < 0x100000UL)
-    Serial.print('0');
-  if (payload < 0x010000UL)
-    Serial.print('0');
-  if (payload < 0x001000UL)
-    Serial.print('0');
-  if (payload < 0x000100UL)
-    Serial.print('0');
-  if (payload < 0x000010UL)
-    Serial.print('0');
-
-  Serial.println(payload, HEX);
-
-  Serial.print(F("  Raw32:   0x"));
-
-  if (word < 0x10000000UL)
-    Serial.print('0');
-  if (word < 0x01000000UL)
-    Serial.print('0');
-  if (word < 0x00100000UL)
-    Serial.print('0');
-  if (word < 0x00010000UL)
-    Serial.print('0');
-  if (word < 0x00001000UL)
-    Serial.print('0');
-  if (word < 0x00000100UL)
-    Serial.print('0');
-  if (word < 0x00000010UL)
-    Serial.print('0');
-
-  Serial.println(word, HEX);
+  if (labelCycleLabel > 0377) {
+    return false;
+  }
 
   return true;
+}
+
+void startLabelCycle() {
+  labelCycleActive = true;
+
+  /*
+   * First valid label = 000.
+   */
+  labelCycleLabel = 0000;
+
+  /*
+   * Start with all DATA bits high.
+   */
+  labelCycleOnes = true;
+
+  /*
+   * Cause first transmission immediately.
+   */
+  labelCycleLastTime = millis() - LABEL_CYCLE_INTERVAL;
+
+  inputState = INPUT_LABEL;
+
+  Serial.println();
+  Serial.println(F("========================================"));
+  Serial.println(F(" LABEL CYCLE STARTED"));
+  Serial.println(F("========================================"));
+  Serial.println();
+  Serial.println(F("Label bits 0,1,2 must be ZERO."));
+  Serial.println();
+  Serial.println(F("Testing:"));
+  Serial.println(F("  000"));
+  Serial.println(F("  010"));
+  Serial.println(F("  020"));
+  Serial.println(F("  ..."));
+  Serial.println(F("  370"));
+  Serial.println();
+  Serial.println(F("Skipping every label with bits 0,1 or 2 set."));
+  Serial.println();
+  Serial.println(F("Per label:"));
+  Serial.println(F("  0xFFFFFF for 1 second"));
+  Serial.println(F("  0x000000 for 1 second"));
+  Serial.println();
+  Serial.println(F("Press CTRL+C to abort."));
+  Serial.println();
+}
+
+void stopLabelCycle() {
+  if (!labelCycleActive)
+    return;
+
+  labelCycleActive = false;
+
+  Serial.println(F("Label cycle stopped."));
+
+  inputState = INPUT_LABEL;
+}
+
+void finishLabelCycle() {
+  labelCycleActive = false;
+
+  Serial.println();
+  Serial.println(F("========================================"));
+  Serial.println(F(" LABEL CYCLE COMPLETE"));
+  Serial.println(F("========================================"));
+
+  inputState = INPUT_LABEL;
+
+  promptForState();
+}
+
+void serviceLabelCycle() {
+  if (!labelCycleActive)
+    return;
+
+  unsigned long now = millis();
+
+  if ((unsigned long)(now - labelCycleLastTime) < LABEL_CYCLE_INTERVAL) {
+    return;
+  }
+
+  /*
+   * Don't queue the next state until transmitter is completely idle.
+   */
+  if (transmitterBusy())
+    return;
+
+  /*
+   * Safety check.
+   *
+   * Normally labelCycleLabel is always already valid because we
+   * advance it in steps of octal 010.
+   */
+  if (!labelAllowedInCycle(labelCycleLabel)) {
+    while (labelCycleLabel <= 0377 && !labelAllowedInCycle(labelCycleLabel)) {
+      labelCycleLabel++;
+    }
+
+    if (labelCycleLabel > 0377) {
+      finishLabelCycle();
+      return;
+    }
+  }
+
+  uint8_t label = (uint8_t)labelCycleLabel;
+
+  /*
+   * ALL 24 DATA BITS are either F or 0.
+   *
+   * No data bits are masked out.
+   */
+  uint32_t payload =
+      labelCycleOnes ? LABEL_CYCLE_ONES_PAYLOAD : LABEL_CYCLE_ZERO_PAYLOAD;
+
+  if (!queueWord(label, payload, false))
+    return;
+
+  Serial.print(F("Cycle label "));
+
+  printCycleLabel(label);
+
+  Serial.print(F("  data = "));
+
+  if (labelCycleOnes) {
+    Serial.println(F("0xFFFFFF"));
+  } else {
+    Serial.println(F("0x000000"));
+  }
+
+  labelCycleLastTime = now;
+
+  /*
+   * F just sent:
+   *
+   * stay on same label and send 0 next.
+   */
+  if (labelCycleOnes) {
+    labelCycleOnes = false;
+
+    return;
+  }
+
+  /*
+   * 0 just sent:
+   *
+   * advance to next valid label and start again with F.
+   */
+  labelCycleOnes = true;
+
+  if (!advanceCycleLabel()) {
+    finishLabelCycle();
+    return;
+  }
+}
+
+/******************************************************************************
+ *
+ * CONTINUOUS WORD LOOP
+ *
+ ******************************************************************************/
+
+void startWordLoopCapture() {
+  if (labelCycleActive || wordLoopActive) {
+    Serial.println(F("ERROR: another loop is already active."));
+    return;
+  }
+
+  wordLoopCapture = true;
+  inputState = INPUT_LABEL;
+
+  Serial.println();
+  Serial.println(F("========================================"));
+  Serial.println(F(" WORD LOOP SETUP"));
+  Serial.println(F("========================================"));
+  Serial.println(F("Enter label and payload normally."));
+  Serial.println(F("The completed word will repeat until CTRL+C."));
+  Serial.println();
+
+  promptForState();
+}
+
+void beginWordLoop(uint8_t label, uint32_t payload) {
+  wordLoopLabel = label;
+  wordLoopPayload = payload & 0x00FFFFFFUL;
+  wordLoopCapture = false;
+  wordLoopActive = true;
+  inputState = INPUT_LABEL;
+
+  Serial.println();
+  Serial.println(F("========================================"));
+  Serial.println(F(" WORD LOOP STARTED"));
+  Serial.println(F("========================================"));
+  Serial.print(F("Label:   "));
+  printCycleLabel(wordLoopLabel);
+  Serial.println();
+  Serial.print(F("Payload: 0x"));
+  if (wordLoopPayload < 0x100000UL) Serial.print('0');
+  if (wordLoopPayload < 0x010000UL) Serial.print('0');
+  if (wordLoopPayload < 0x001000UL) Serial.print('0');
+  if (wordLoopPayload < 0x000100UL) Serial.print('0');
+  if (wordLoopPayload < 0x000010UL) Serial.print('0');
+  Serial.println(wordLoopPayload, HEX);
+  Serial.println(F("Press CTRL+C to stop."));
+}
+
+void stopWordLoop() {
+  if (!wordLoopActive && !wordLoopCapture)
+    return;
+
+  bool wasActive = wordLoopActive;
+  wordLoopActive = false;
+  wordLoopCapture = false;
+  inputState = INPUT_LABEL;
+
+  if (wasActive)
+    Serial.println(F("Word loop stopped."));
+  else
+    Serial.println(F("Word loop setup cancelled."));
+}
+
+void serviceWordLoop() {
+  if (!wordLoopActive)
+    return;
+
+  if (transmitterBusy())
+    return;
+
+  queueWord(wordLoopLabel, wordLoopPayload, false);
+}
+
+bool submitWord(uint8_t label, uint32_t payload) {
+  payload &= 0x00FFFFFFUL;
+
+  if (wordLoopCapture) {
+    beginWordLoop(label, payload);
+    return true;
+  }
+
+  return queueWord(label, payload);
 }
 
 /******************************************************************************
@@ -597,9 +862,6 @@ bool queueWord(uint8_t label, uint32_t payload) {
 uint32_t buildLabel001Payload() {
   uint32_t p = 0;
 
-  /*
-   * U1 bits 0..8.
-   */
   for (uint8_t i = 0; i < 9; i++) {
     if (label001.U1[i]) {
       p |= (1UL << i);
@@ -647,7 +909,7 @@ uint32_t buildLabel004Payload() {
   p |= ((uint32_t)label004.DIGIT1 & 0x0FUL) << 16;
 
   /*
-   * Label 004 bits 20..21 remain zero.
+   * bits 20..21 remain zero.
    */
 
   p |= ((uint32_t)label004.NORTH & 0x01UL) << 22;
@@ -659,25 +921,6 @@ uint32_t buildLabel004Payload() {
 /******************************************************************************
  *
  * VALUE PARSER
- *
- * Accepted:
- *
- *   Hex:
- *
- *       A
- *       B
- *       F
- *       123456
- *       0x123456
- *
- *   Binary:
- *
- *       b1010
- *       0b1010
- *
- * Important:
- *
- *   "B" by itself is hexadecimal 0xB, so it can be used for R.
  *
  ******************************************************************************/
 
@@ -691,7 +934,7 @@ bool parseValue(const char *s, uint32_t &value) {
   uint8_t base = 16;
 
   /*
-   * Explicit 0b binary.
+   * 0b1010
    */
   if (s[0] == '0' && (s[1] == 'b' || s[1] == 'B')) {
     base = 2;
@@ -699,12 +942,9 @@ bool parseValue(const char *s, uint32_t &value) {
   }
 
   /*
-   * Short binary form:
+   * b1010
    *
-   *     b1010
-   *
-   * A single "B" is NOT treated as the binary prefix,
-   * because B is needed as hexadecimal 0xB = R.
+   * "B" alone remains hexadecimal B.
    */
   else if ((s[0] == 'b' || s[0] == 'B') && s[1] != '\0') {
     base = 2;
@@ -712,7 +952,7 @@ bool parseValue(const char *s, uint32_t &value) {
   }
 
   /*
-   * Explicit hexadecimal.
+   * 0x123456
    */
   else if (s[0] == '0' && (s[1] == 'x' || s[1] == 'X')) {
     base = 16;
@@ -774,35 +1014,26 @@ void printBCDHelp(bool allowLR) {
 
 /******************************************************************************
  *
- * INTERACTIVE PROMPTS
+ * PROMPTS
  *
  ******************************************************************************/
 
 void promptForState() {
   switch (inputState) {
-    /**********************************************************************
-     *
-     * LABEL
-     *
-     **********************************************************************/
-
   case INPUT_LABEL:
 
     Serial.println();
     Serial.println(F("Enter ARINC 561 label in OCTAL (000..377)."));
     Serial.println(F("Prefix with e for explicit raw 24-bit mode."));
+    Serial.println(F("Commands: LOOP, CYCLE, HELP"));
     Serial.println(F("Examples: 001, 004, e001, e377"));
-    Serial.print(F("label> "));
+    if (wordLoopCapture)
+      Serial.print(F("loop label> "));
+    else
+      Serial.print(F("label> "));
     break;
 
-    /**********************************************************************
-     *
-     * LABEL 001
-     *
-     **********************************************************************/
-
   case INPUT_001_U1_0:
-    Serial.println();
     Serial.println(F("U1 bit 0 [0/1]  (ENTER = 0)"));
     Serial.print(F("U1[0]> "));
     break;
@@ -848,102 +1079,81 @@ void promptForState() {
     break;
 
   case INPUT_001_REMOTE:
-
     Serial.println(F("REMOTE: bit 9 [0/1]  (ENTER = 0)"));
     Serial.print(F("REMOTE> "));
     break;
 
   case INPUT_001_BLOCK_INSERT_IN_POS:
-
     Serial.println(F("BLOCK_INSERT_IN_POS: bit 10 [0/1]"));
     Serial.println(F("ENTER = 0"));
     Serial.print(F("BLOCK_INSERT_IN_POS> "));
     break;
 
   case INPUT_001_EXIT_INSERT:
-
     Serial.println(F("EXIT_INSERT: bit 11 [0/1]  (ENTER = 0)"));
     Serial.print(F("EXIT_INSERT> "));
     break;
 
   case INPUT_001_HOLD:
-
     Serial.println(F("HOLD: bit 12 [0/1]  (ENTER = 0)"));
     Serial.print(F("HOLD> "));
     break;
 
   case INPUT_001_INSERT:
-
     Serial.println(F("INSERT: bit 13 [0/1]  (ENTER = 0)"));
     Serial.print(F("INSERT> "));
     break;
 
   case INPUT_001_TO:
-
     printBCDHelp(false);
     Serial.println(F("TO: bits 14..17"));
     Serial.print(F("TO> "));
     break;
 
   case INPUT_001_FROM:
-
     printBCDHelp(false);
     Serial.println(F("FROM: bits 18..21"));
     Serial.print(F("FROM> "));
     break;
 
   case INPUT_001_PAD3:
-
     Serial.println(F("PAD3: bit 22 [0/1]  (ENTER = 0)"));
     Serial.print(F("PAD3> "));
     break;
 
   case INPUT_001_ALERT:
-
     Serial.println(F("ALERT: bit 23 [0/1]  (ENTER = 0)"));
     Serial.print(F("ALERT> "));
     break;
 
-    /**********************************************************************
-     *
-     * LABEL 002
-     *
-     **********************************************************************/
-
   case INPUT_002_DIGIT6:
-
     printBCDHelp(true);
     Serial.println(F("DIGIT6: bits 0..3"));
     Serial.print(F("DIGIT6> "));
     break;
 
   case INPUT_002_DIGIT5:
-
     printBCDHelp(false);
     Serial.println(F("DIGIT5: bits 4..7"));
     Serial.print(F("DIGIT5> "));
     break;
 
   case INPUT_002_DIGIT4:
-
     Serial.println(F("DIGIT4: 0..9 or F  (ENTER = 0)"));
     Serial.print(F("DIGIT4> "));
     break;
 
   case INPUT_002_DIGIT3:
-
     Serial.println(F("DIGIT3: 0..9 or F  (ENTER = 0)"));
     Serial.print(F("DIGIT3> "));
     break;
 
   case INPUT_002_DIGIT2:
-
     Serial.println(F("DIGIT2: 0..9 or F  (ENTER = 0)"));
     Serial.print(F("DIGIT2> "));
     break;
 
   case INPUT_002_DIGIT1:
-
     Serial.println();
     Serial.println(F("DIGIT1: bits 20..21"));
     Serial.println(F("  00 = 0"));
@@ -955,75 +1165,53 @@ void promptForState() {
     break;
 
   case INPUT_002_EAST:
-
     Serial.println(F("EAST: bit 22 [0/1]  (ENTER = 0)"));
     Serial.print(F("EAST> "));
     break;
 
   case INPUT_002_WEST:
-
     Serial.println(F("WEST: bit 23 [0/1]  (ENTER = 0)"));
     Serial.print(F("WEST> "));
     break;
 
-    /**********************************************************************
-     *
-     * LABEL 004
-     *
-     **********************************************************************/
-
   case INPUT_004_DIGIT5:
-
     printBCDHelp(true);
     Serial.println(F("DIGIT5: bits 0..3"));
     Serial.print(F("DIGIT5> "));
     break;
 
   case INPUT_004_DIGIT4:
-
     printBCDHelp(false);
     Serial.println(F("DIGIT4: bits 4..7"));
     Serial.print(F("DIGIT4> "));
     break;
 
   case INPUT_004_DIGIT3:
-
     Serial.println(F("DIGIT3: 0..9 or F  (ENTER = 0)"));
     Serial.print(F("DIGIT3> "));
     break;
 
   case INPUT_004_DIGIT2:
-
     Serial.println(F("DIGIT2: 0..9 or F  (ENTER = 0)"));
     Serial.print(F("DIGIT2> "));
     break;
 
   case INPUT_004_DIGIT1:
-
     Serial.println(F("DIGIT1: 0..9 or F  (ENTER = 0)"));
     Serial.print(F("DIGIT1> "));
     break;
 
   case INPUT_004_NORTH:
-
     Serial.println(F("NORTH: bit 22 [0/1]  (ENTER = 0)"));
     Serial.print(F("NORTH> "));
     break;
 
   case INPUT_004_SOUTH:
-
     Serial.println(F("SOUTH: bit 23 [0/1]  (ENTER = 0)"));
     Serial.print(F("SOUTH> "));
     break;
 
-    /**********************************************************************
-     *
-     * RAW 24 BIT
-     *
-     **********************************************************************/
-
   case INPUT_RAW24:
-
     Serial.println();
     Serial.println(F("Enter raw 24-bit payload."));
     Serial.println(F("ENTER alone = 0x000000"));
@@ -1038,18 +1226,20 @@ void promptForState() {
 
 /******************************************************************************
  *
- * RETURN TO LABEL PROMPT
+ * FINISH ENTRY
  *
  ******************************************************************************/
 
 void finishEntry() {
   inputState = INPUT_LABEL;
-  promptForState();
+
+  if (!wordLoopActive)
+    promptForState();
 }
 
 /******************************************************************************
  *
- * SELECT LABEL
+ * PROCESS LABEL
  *
  ******************************************************************************/
 
@@ -1059,11 +1249,6 @@ void processLabel(const char *line) {
 
   bool explicitRaw = false;
 
-  /*
-   * e001 / E001:
-   *
-   * force raw 24-bit entry even for known labels.
-   */
   if (*line == 'e' || *line == 'E') {
     explicitRaw = true;
     line++;
@@ -1072,9 +1257,6 @@ void processLabel(const char *line) {
       line++;
   }
 
-  /*
-   * Empty ENTER does NOT select label 000.
-   */
   if (*line == '\0') {
     promptForState();
     return;
@@ -1089,34 +1271,15 @@ void processLabel(const char *line) {
 
   if (*end != '\0' || label > 0377) {
     Serial.println(F("ERROR: label must be OCTAL 000..377."));
-    Serial.println(F("       Use e001 etc. for explicit raw mode."));
     promptForState();
     return;
   }
 
   currentLabel = (uint8_t)label;
 
-  Serial.println();
-
-  Serial.print(F("Selected label "));
-
-  if (currentLabel < 0100)
-    Serial.print('0');
-
-  if (currentLabel < 0010)
-    Serial.print('0');
-
-  Serial.println(currentLabel, OCT);
-
-  /*
-   * Explicit mode overrides structured label handling.
-   */
   if (explicitRaw) {
-    Serial.println(F("Explicit raw 24-bit mode."));
-
     inputState = INPUT_RAW24;
     promptForState();
-
     return;
   }
 
@@ -1160,12 +1323,12 @@ void processLabel(const char *line) {
 void processField(const char *line) {
   uint32_t v;
 
-  /*
-   * Empty field = zero.
-   */
   while (*line == ' ' || *line == '\t')
     line++;
 
+  /*
+   * Empty ENTER = zero.
+   */
   if (*line == '\0') {
     v = 0;
   } else {
@@ -1178,9 +1341,7 @@ void processField(const char *line) {
 
   switch (inputState) {
     /**********************************************************************
-     *
-     * LABEL 001 U1 BITS
-     *
+     * LABEL 001
      **********************************************************************/
 
   case INPUT_001_U1_0:
@@ -1264,12 +1425,6 @@ void processField(const char *line) {
     inputState = INPUT_001_REMOTE;
     break;
 
-    /**********************************************************************
-     *
-     * LABEL 001 CONTROL / DISPLAY FIELDS
-     *
-     **********************************************************************/
-
   case INPUT_001_REMOTE:
 
     if (!validBit(v))
@@ -1349,7 +1504,7 @@ void processField(const char *line) {
 
     label001.ALERT = v;
 
-    if (!queueWord(currentLabel, buildLabel001Payload())) {
+    if (!submitWord(currentLabel, buildLabel001Payload())) {
       Serial.println(F("ERROR: transmitter queue busy."));
     }
 
@@ -1357,9 +1512,7 @@ void processField(const char *line) {
     return;
 
     /**********************************************************************
-     *
      * LABEL 002
-     *
      **********************************************************************/
 
   case INPUT_002_DIGIT6:
@@ -1410,7 +1563,7 @@ void processField(const char *line) {
   case INPUT_002_DIGIT1:
 
     if (v > 3) {
-      Serial.println(F("ERROR: DIGIT1 is 2 bits, value 0..3."));
+      Serial.println(F("ERROR: DIGIT1 is 2 bits."));
       promptForState();
       return;
     }
@@ -1435,7 +1588,7 @@ void processField(const char *line) {
 
     label002.WEST = v;
 
-    if (!queueWord(currentLabel, buildLabel002Payload())) {
+    if (!submitWord(currentLabel, buildLabel002Payload())) {
       Serial.println(F("ERROR: transmitter queue busy."));
     }
 
@@ -1443,9 +1596,7 @@ void processField(const char *line) {
     return;
 
     /**********************************************************************
-     *
      * LABEL 004
-     *
      **********************************************************************/
 
   case INPUT_004_DIGIT5:
@@ -1509,7 +1660,7 @@ void processField(const char *line) {
 
     label004.SOUTH = v;
 
-    if (!queueWord(currentLabel, buildLabel004Payload())) {
+    if (!submitWord(currentLabel, buildLabel004Payload())) {
       Serial.println(F("ERROR: transmitter queue busy."));
     }
 
@@ -1517,9 +1668,7 @@ void processField(const char *line) {
     return;
 
     /**********************************************************************
-     *
-     * RAW 24-BIT PAYLOAD
-     *
+     * RAW
      **********************************************************************/
 
   case INPUT_RAW24:
@@ -1530,7 +1679,7 @@ void processField(const char *line) {
       return;
     }
 
-    if (!queueWord(currentLabel, v)) {
+    if (!submitWord(currentLabel, v)) {
       Serial.println(F("ERROR: transmitter queue busy."));
     }
 
@@ -1538,6 +1687,7 @@ void processField(const char *line) {
     return;
 
   default:
+
     return;
   }
 
@@ -1582,120 +1732,112 @@ void printHelp() {
   Serial.println(F("  004"));
   Serial.println();
 
-  Serial.println(F("Explicit raw 24-bit mode:"));
+  Serial.println(F("Explicit raw mode:"));
   Serial.println(F("  e001"));
-  Serial.println(F("  e002"));
   Serial.println(F("  e004"));
   Serial.println(F("  e377"));
   Serial.println();
 
-  Serial.println(F("Unknown labels automatically use raw mode."));
+  Serial.println(F("ENTER alone = zero for current field."));
   Serial.println();
 
-  Serial.println(F("ENTER alone sets the current FIELD to zero."));
-  Serial.println(F("At label> an empty ENTER only repeats the prompt."));
+  Serial.println(F("CYCLE:"));
+  Serial.println(F("  Only labels with bits 0,1,2 = 0."));
+  Serial.println(F("  Equivalent octal labels:"));
+  Serial.println(F("  000,010,020,...,370"));
+  Serial.println();
+  Serial.println(F("  Each receives:"));
+  Serial.println(F("  0xFFFFFF for 1 second"));
+  Serial.println(F("  0x000000 for 1 second"));
   Serial.println();
 
-  Serial.println(F("Hex examples:"));
-  Serial.println(F("  0"));
-  Serial.println(F("  9"));
-  Serial.println(F("  A"));
-  Serial.println(F("  B"));
-  Serial.println(F("  F"));
-  Serial.println(F("  1FF"));
-  Serial.println(F("  0x123456"));
-  Serial.println();
-
-  Serial.println(F("Binary examples:"));
-  Serial.println(F("  b1"));
-  Serial.println(F("  b1010"));
-  Serial.println(F("  0b111111111"));
-  Serial.println();
-
-  Serial.println(F("BCD:"));
-  Serial.println(F("  0..9 = digit"));
-  Serial.println(F("  F    = blank"));
-  Serial.println(F("  A    = L where supported"));
-  Serial.println(F("  B    = R where supported"));
-  Serial.println();
-
-  Serial.println(F("Label 001:"));
-  Serial.println(F("  U1[0]              = bit 0"));
-  Serial.println(F("  U1[1]              = bit 1"));
-  Serial.println(F("  U1[2]              = bit 2"));
-  Serial.println(F("  U1[3]              = bit 3"));
-  Serial.println(F("  U1[4]              = bit 4"));
-  Serial.println(F("  U1[5]              = bit 5"));
-  Serial.println(F("  U1[6]              = bit 6"));
-  Serial.println(F("  U1[7]              = bit 7"));
-  Serial.println(F("  U1[8]              = bit 8"));
-  Serial.println(F("  REMOTE             = bit 9"));
-  Serial.println(F("  BLOCK_INSERT_IN_POS= bit 10"));
-  Serial.println(F("  EXIT_INSERT        = bit 11"));
-  Serial.println(F("  HOLD               = bit 12"));
-  Serial.println(F("  INSERT             = bit 13"));
-  Serial.println(F("  TO                 = bits 14..17"));
-  Serial.println(F("  FROM               = bits 18..21"));
-  Serial.println(F("  PAD3               = bit 22"));
-  Serial.println(F("  ALERT              = bit 23"));
+  Serial.println(F("LOOP:"));
+  Serial.println(F("  Prompts for label and payload using the normal options."));
+  Serial.println(F("  Repeats that word continuously until CTRL+C."));
   Serial.println();
 
   Serial.println(F("Commands:"));
-  Serial.println(F("  ? / HELP"));
+  Serial.println(F("  HELP"));
   Serial.println(F("  RESET"));
-  Serial.println();
+  Serial.println(F("  LOOP"));
+  Serial.println(F("  CYCLE"));
+  Serial.println(F("  CTRL+C stops CYCLE/LOOP"));
 }
 
 /******************************************************************************
  *
- * PROCESS COMPLETE INPUT LINE
+ * PROCESS LINE
  *
  ******************************************************************************/
 
 void processLine(char *line) {
-  /*
-   * Preserve empty input because empty field means zero.
-   */
   char *p = line;
 
   while (*p == ' ' || *p == '\t')
     p++;
 
-  /*
-   * Empty line.
-   */
   if (*p == '\0') {
+    if (labelCycleActive || wordLoopActive)
+      return;
+
     if (inputState == INPUT_LABEL) {
       promptForState();
     } else {
-      /*
-       * ENTER alone = zero for current field.
-       */
       processField("");
     }
 
     return;
   }
 
-  /*
-   * RESET command.
-   */
+  if (strcmp(p, "LOOP") == 0 || strcmp(p, "loop") == 0) {
+    if (!labelCycleActive && !wordLoopActive && !wordLoopCapture) {
+      startWordLoopCapture();
+    } else {
+      Serial.println(F("A loop/cycle is already active."));
+    }
+    return;
+  }
+
+  if (strcmp(p, "CYCLE") == 0 || strcmp(p, "cycle") == 0) {
+    if (!labelCycleActive && !wordLoopActive && !wordLoopCapture) {
+      startLabelCycle();
+    } else {
+      Serial.println(F("A loop/cycle is already active."));
+    }
+
+    return;
+  }
+
   if (strcmp(p, "RESET") == 0 || strcmp(p, "reset") == 0) {
+    labelCycleActive = false;
+    wordLoopActive = false;
+    wordLoopCapture = false;
+
     inputState = INPUT_LABEL;
 
     Serial.println(F("Input reset."));
+
     promptForState();
 
     return;
   }
 
-  /*
-   * HELP command.
-   */
   if (strcmp(p, "?") == 0 || strcmp(p, "HELP") == 0 || strcmp(p, "help") == 0) {
     printHelp();
-    promptForState();
 
+    if (!labelCycleActive && !wordLoopActive)
+      promptForState();
+
+    return;
+  }
+
+  if (labelCycleActive) {
+    Serial.println(F("Label cycle active. Press CTRL+C to abort."));
+    return;
+  }
+
+  if (wordLoopActive) {
+    Serial.println(F("Word loop active. Press CTRL+C to stop."));
     return;
   }
 
@@ -1708,7 +1850,7 @@ void processLine(char *line) {
 
 /******************************************************************************
  *
- * HANDLE LINE TERMINATOR
+ * SERIAL
  *
  ******************************************************************************/
 
@@ -1720,65 +1862,65 @@ void handleLineTerminator() {
   inputPosition = 0;
 }
 
-/******************************************************************************
- *
- * SERIAL SERVICE
- *
- ******************************************************************************/
-
 void serviceSerial() {
   while (Serial.available()) {
     char c = Serial.read();
 
     /*
-     * CR
+     * CTRL+C (ETX) aborts CYCLE, continuous LOOP, or LOOP setup.
      */
-    if (c == '\r') {
-      handleLineTerminator();
+    if ((uint8_t)c == 0x03) {
+      inputPosition = 0;
+      lastTerminatorWasCR = false;
 
-      lastTerminatorWasCR = true;
+      Serial.println(F("^C"));
 
+      bool stoppedSomething = labelCycleActive || wordLoopActive || wordLoopCapture;
+
+      stopLabelCycle();
+      stopWordLoop();
+
+      if (!stoppedSomething) {
+        inputState = INPUT_LABEL;
+        Serial.println(F("Input cancelled."));
+      }
+
+      promptForState();
       continue;
     }
 
-    /*
-     * LF
-     *
-     * If immediately preceded by CR, ignore it so CRLF is
-     * treated as one ENTER.
-     */
+    if (c == '\r') {
+      Serial.println();
+      handleLineTerminator();
+
+      lastTerminatorWasCR = true;
+      continue;
+    }
+
     if (c == '\n') {
       if (lastTerminatorWasCR) {
         lastTerminatorWasCR = false;
         continue;
       }
 
+      Serial.println();
       handleLineTerminator();
-
       continue;
     }
 
-    /*
-     * Any ordinary character breaks CR/LF pairing.
-     */
     lastTerminatorWasCR = false;
 
-    /*
-     * Backspace / Delete.
-     */
     if (c == 8 || c == 127) {
       if (inputPosition != 0) {
         inputPosition--;
+        Serial.print(F("\b \b"));
       }
-
       continue;
     }
 
-    /*
-     * Store character.
-     */
     if (inputPosition < INPUT_LENGTH - 1) {
       inputBuffer[inputPosition++] = c;
+      Serial.write(c); // local echo for monitors that do not echo input
     }
   }
 }
@@ -1793,21 +1935,19 @@ void setup() {
   Serial.begin(SERIAL_BAUD, SERIAL_8N1);
 
   pinMode(CLK_561_PIN, OUTPUT);
+
   pinMode(DTA_561_PIN, OUTPUT);
+
   pinMode(SYN_561_PIN, OUTPUT);
 
-  /*
-   * Initial AVR-side idle levels.
-   */
   digitalWrite(CLK_561_PIN, HIGH);
+
   digitalWrite(DTA_561_PIN, HIGH);
+
   digitalWrite(SYN_561_PIN, HIGH);
 
   clkState = true;
 
-  /*
-   * Continuous ARINC clock.
-   */
   setupTimer1();
 
   Serial.println();
@@ -1823,8 +1963,17 @@ void setup() {
   Serial.println(F("D12 = SYNC"));
   Serial.println();
 
-  Serial.println(F("CLOCK runs continuously at ~11.494 kHz."));
-  Serial.println(F("ENTER alone = 0 for the current field."));
+  Serial.println(F("CLOCK continuously ~11.494 kHz."));
+  Serial.println();
+
+  Serial.println(F("CYCLE tests only labels ending in octal 0:"));
+  Serial.println(F("000, 010, 020 ... 370"));
+  Serial.println(F("with FFFFFF first, then 000000."));
+  Serial.println();
+
+  Serial.println(F("LOOP repeats one entered word until CTRL+C."));
+  Serial.println(F("CYCLE is also aborted with CTRL+C."));
+  Serial.println();
   Serial.println(F("Enter ? for help."));
 
   inputState = INPUT_LABEL;
@@ -1838,4 +1987,8 @@ void setup() {
  *
  ******************************************************************************/
 
-void loop() { serviceSerial(); }
+void loop() {
+  serviceSerial();
+  serviceLabelCycle();
+  serviceWordLoop();
+}
