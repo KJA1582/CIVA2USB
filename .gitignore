@@ -1,7 +1,12 @@
 *-backups/
 Gerber/
+
 *.bak
 *.lck
 _autosave*
+*.spec
+
+build/
+dist/
 
 c_cpp_properties.json

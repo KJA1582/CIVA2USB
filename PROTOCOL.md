@@ -31,6 +31,8 @@ Issues:
 
 ### Label 001
 
+FROM-TO, Indicators, Control
+
 `PADx` bits are zero only
 
 ```c++
@@ -64,6 +66,8 @@ union label001 {
 
 ### Label 002
 
+Right display
+
 `DIGIT1` maps binary values as follows
 
 |Binary|Display|
@@ -94,6 +98,8 @@ union label002 {
 
 ### Label 004
 
+Left display
+
 ```c++
 union label004 {
   struct {
@@ -111,3 +117,59 @@ union label004 {
   uint32_t data;
 };
 ```
+
+## Output
+
+### Label 001 and 003
+
+Normal state 001, after INSERT switches to 003
+
+#### Packet
+
+| 20 - 23 | 14 - 19 | 13      | 09 - 12 | 06 - 08  | 05       | 04  | 03   | 01 - 02 | 00     |
+| ------- | ------- | ------- | ------- | -------- | -------- | --- | ---- | ------- | ------ |
+| PAD     | Buttons | WPT CHG | WPT SEL | Data Sel | Auto/Man | PAD | HOLD | PAD     | REMOTE |
+
+Bits 02 and 04 are set on label 003 after an Insert, function unknown.
+
+#### Data Selector
+
+| Bits | Position  |
+| ---- | --------- |
+| 000  | POS       |
+| 001  | WAY PT    |
+| 010  | HDG/DA    |
+| 011  | WIND      |
+| 100  | DSRTK/STS |
+| 101  | TK/GS     |
+| 110  | XTK/TKE   |
+| 111  | DIS/TIME  |
+
+#### Button Matrix
+
+| Bits   | Key            |
+| ------ | -------------- |
+| 000000 | No key pressed |
+| 010000 | TEST           |
+| 100000 | 0              |
+| 100001 | 1              |
+| 100010 | 2              |
+| 100011 | 3              |
+| 100100 | 4              |
+| 100101 | 5              |
+| 100110 | 6              |
+| 100111 | 7              |
+| 101000 | 8              |
+| 101001 | 9              |
+
+### Label 004
+
+Left display insert, format like input label 004
+
+Set to `555555` when TEST is held.
+
+### Label 002
+
+Probably right display INSERT.
+
+Set to `555555` when TEST is held.
