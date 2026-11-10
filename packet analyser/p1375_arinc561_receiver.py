@@ -471,8 +471,8 @@ DATA_SELECTOR = {
     0b011: "WIND",
     0b100: "DSRTK/STS",
     0b101: "TK/GS",
-    0b110: "XTK/TKE",
-    0b111: "DIS/TIME",
+    0b111: "XTK/TKE",
+    0b110: "DIS/TIME",
 }
 
 BUTTON_MATRIX = {
@@ -595,7 +595,7 @@ def format_known_payload(label, data24):
     d = decode_known_payload(label, data24)
 
     if d["type"] == "control":
-        mode = "MAN" if d["auto_man"] else "AUTO"
+        mode = "AUTO" if d["auto_man"] else "MAN"
         return (
             f"REMOTE={d['remote']} "
             f"HOLD={d['hold']} "
@@ -638,7 +638,7 @@ def format_known_payload_lines(label, data24, indent="        "):
     d = decode_known_payload(label, data24)
 
     if d["type"] == "control":
-        mode = "MAN" if d["auto_man"] else "AUTO"
+        mode = "AUTO" if d["auto_man"] else "MAN"
         return [
             f"{indent}REMOTE    : {d['remote']}",
             f"{indent}HOLD      : {d['hold']}",
@@ -2493,7 +2493,7 @@ class Arinc561GUI(tk.Tk):
                 detail_field("PAD 01-02", f"{d['pad_01_02']:02b}"),
                 detail_field("HOLD", d["hold"]),
                 detail_field("BIT 04", d["bit04"]),
-                detail_field("AUTO/MAN", "MAN" if d["auto_man"] else "AUTO"),
+                detail_field("AUTO/MAN", "AUTO" if d["auto_man"] else "MAN"),
                 detail_field(
                     "DATA SEL",
                     f"{d['data_sel']} ({d['data_sel_raw']:03b})"

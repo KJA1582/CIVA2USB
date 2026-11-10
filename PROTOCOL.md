@@ -1,6 +1,6 @@
 # General
 
-All BCD encoded values map `0xF` to a blank display
+All BCD encoded values map `0xF` to a blank display (`0x11` for the 2-Bit right display digit 1).
 
 L/R is encoded as follows
 
@@ -15,19 +15,18 @@ Code shall clock out all bits LSB first.
 This results in bit order `7, 6, 5, 4, 3, 2, 1, 0, 8, 9, 10, ...` as seen on an oscilloscope.
 
 Insert mode in WPT CHG does not shift data into the FROM-TO display.
-Insert mode in POS/WPT however does shift data into the left display (excl. NS).
-Pressing insert in POWS/WPT causes left display to zero.
-Further inputs appear in left display, insert does not reset to zero.
-Label 004 is ignored when in insert mode.
-label 002 is not ignored.
+Insert mode in POS/WPT however does shift data into the displays.
+Insert mode in DSRTK/STS clears right display
+Pressing insert in POS/WPT causes display to zero.
+Further inputs appear in display, insert does not reset to zero.
+Label 004 and 002 are ignored when in insert mode.
 
-Issues:
-- N/S should light
-- Cannot switch to right display
 
 # Labels
 
+
 ## Input
+
 
 ### Label 001
 
@@ -118,11 +117,14 @@ union label004 {
 };
 ```
 
+
 ## Output
+
 
 ### Label 001 and 003
 
-Normal state 001, after INSERT switches to 003
+Normal state 001, after INSERT switches to 003.
+
 
 #### Packet
 
@@ -131,6 +133,7 @@ Normal state 001, after INSERT switches to 003
 | PAD     | Buttons | WPT CHG | WPT SEL | Data Sel | Auto/Man | PAD | HOLD | PAD     | REMOTE |
 
 Bits 02 and 04 are set on label 003 after an Insert, function unknown.
+
 
 #### Data Selector
 
@@ -142,8 +145,9 @@ Bits 02 and 04 are set on label 003 after an Insert, function unknown.
 | 011  | WIND      |
 | 100  | DSRTK/STS |
 | 101  | TK/GS     |
-| 110  | XTK/TKE   |
-| 111  | DIS/TIME  |
+| 111  | XTK/TKE   |
+| 110  | DIS/TIME  |
+
 
 #### Button Matrix
 
@@ -162,14 +166,16 @@ Bits 02 and 04 are set on label 003 after an Insert, function unknown.
 | 101000 | 8              |
 | 101001 | 9              |
 
-### Label 004
-
-Left display insert, format like input label 004
-
-Set to `555555` when TEST is held.
 
 ### Label 002
 
-Probably right display INSERT.
+Right display insert, format like input label 004.
+
+Set to `555555` when TEST is held.
+
+
+### Label 004
+
+Left display insert, format like input label 004.
 
 Set to `555555` when TEST is held.

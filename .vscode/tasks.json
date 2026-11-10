@@ -1,0 +1,12 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+      {
+        "label": "Packet Analyser",
+        "type": "process",
+        "command": "${workspaceFolder}\\packet analyser\\dist\\P1375_Carousel_CDU_ARINC561_Receiver.exe",
+        "args": [],
+        "problemMatcher": []
+      }
+    ]
+}
