@@ -1,6 +1,9 @@
-# Delco Electronics Carousel IV C/DU Simulator Adaption Project
+# Delco Electronics Carousel IV C/DU|MSU Simulator Adaption Project
 
-For Delco P/N 7891390-011
+For Delco P/N 7891390-011 (C/DU) and 7883470-011 (MSU)
+
+
+## C/DU
 
 
 ## Cards Front to back
@@ -22,13 +25,13 @@ PSU Output: 5V
 
 Logic: 5V
 
-Display and Indicators: 5V
+Display and Indicators: 5V, dimmer regulates to ~2V on dim
 
 BAT/WARN/Test button: 28V
 
 Backlight: 5V
 
-Dimmer: 2V to 5V
+Dimmer: Unknown
 
 
 ## Dimmer
@@ -38,6 +41,8 @@ the tap.
 
 To have the dimmest position read as zero on the yellow wire, conversely the brightest being at
 supply voltage, connect the red wire to supply and the blue wire to ground.
+
+Actual voltages unknown, the replacement PSU uses 5V here.
 
 
 ## Data in
@@ -73,12 +78,12 @@ Clock is reused from the incoming ARINC.
 |9|GND|5V common ground|
 |10|GND|5V common ground|
 |11|GND|5V common ground|
-|12|Dimmer, red|5V supply|
+|12|?|Dimmer, red|
 |13|GND|5V common ground|
 |-|-|-|
-|14|Dimmer, yellow|2V to 5V|
+|14|?|Dimmer, yellow|
 |15|GND|5V common ground|
-|16|Dimmer, blue|ground|
+|16|?|Dimmer, blue|
 |17|NC||
 |18|-6V|V- of UA710 on C2R Pin 16|
 |19|28V|Supply|
@@ -97,35 +102,79 @@ Clock is reused from the incoming ARINC.
 
 |Pin|Type|Usage|
 |-|-|-|
-|J|D2, pin 3 (DELCO), Signal|Input ARINC 56e11 DATA, Pin 5 on C2R-A before pin|
-|K|D2, pin 6 (DELCO), GND for pin J|Pin 4 on C2R-A before pin|
-|L|D8, pin 3 (DELCO), Signal|ARINC 561 SYNC, Pin 54 on C2R-A after pin|
-|M|D8, pin 6 (DELCO), GND for pin L|Pin 55 on C2R-A after pin|
-|N|D7, pin 3 (DELCO), Signal|Input ARINC 561 CLOCK, Pin 51 on C2R-A after pin|
-|P|D7, pin 6 (DELCO), GND for pin N|Pin 50 on C2R-A after pin|
-|U|D9, pin 2 (RM4341), Signal|Output ARINC 561 DATA, Pin 37 on C01A-B after pin|
+|J|Input Signal 12V|**Input ARINC 561 DATA**, D2, pin 3 (DELCO), Pin 5 on C2R-A before pin|
+|K|GND for pin J|D2, pin 6 (DELCO), Pin 4 on C2R-A before pin|
+|L|Input Signal 12V|**Input ARINC 561 SYNC**, D8, pin 3 (DELCO), Pin 54 on C2R-A after pin|
+|M|GND for pin L|D8, pin 6 (DELCO), Pin 55 on C2R-A after pin|
+|N|Input Signal 12V|**Input ARINC 561 CLOCK**, D7, pin 3 (DELCO), Pin 51 on C2R-A after pin|
+|P|GND for pin N|D7, pin 6 (DELCO), Pin 50 on C2R-A after pin|
+|U|Output Signal 12V|**Output ARINC 561 DATA**, D9, pin 2 (RM4341), Pin 37 on C01A-B after pin|
 |V|GND for pin U|Pin 35 on C01A-B after pin|
-|W|E10, pin 2 (RM4341), Signal|Output ARINC 561 SYNC, Pin 8 on C01A-B after pin|
+|W|Output Signal 12V|**Output ARINC 561 SYNC**, E10, pin 2 (RM4341), Pin 8 on C01A-B after pin|
 |X|GND for pin W|Pin 9 on C01A-B after pin|
-|Y|D9, pin 10 (RM4341), Signal|Output ARINC 561 CLOCK, Pin 20 on C01A-B after pin|
+|Y|Output Signal 12V|**Output ARINC 561 CLOCK**, D9, pin 10 (RM4341), Pin 20 on C01A-B after pin|
 |Z|GND for pin Y|Pin 21 on C01A-B after pin|
-|f|GND|Test button, 28V|
-|g|28V|PS_ON signal|
+|f|Output Signal 28V|Test button|
+|g|Input Signal 28V|PS_ON signal|
 
 
 #### J2 (KPT 18-32, Z pos)
 
 |Pin|Type|Usage|
 |-|-|-|
-|A|28V via FL1|Mains, fused|
-|B|28V via FL1|Mains, fused|
-|C|28V-GND via FL4|WARN|
+|A|28V|Mains, fused, FL1|
+|B|28V|Mains, fused, FL1|
+|C|GND|WARN, FL4|
 |D|0-5V|Backlight|
 |E|0-5V-GND|Backlight|
-|K|28V via FL5|BAT/WARN/Test button|
-|L|28V via FL5|BAT/WARN/Test button|
-|X|28V-GND via FL3|BAT|
-|a|28V via FL1|Mains, fused|
-|b|28V-GND via FL2|Mains, fused|
-|c|28V-GND via FL2|Mains, fused|
-|d|28V-GND via FL2|Mains, fused|
+|K|28V|BAT/WARN, FL5|
+|L|28V|BAT/WARN, FL5|
+|X|GND|BAT, FL3|
+|a|28V|Mains, fused, FL1|
+|b|GND|Mains, fused, FL2|
+|c|GND|Mains, fused, FL2|
+|d|GND|Mains, fused, FL2|
+
+Voltages for BAT/WARN and Backlight listed for low side FET driving.
+
+# MSU
+
+
+## Voltages
+
+BAT/READY NAV/Selector: 28V
+
+Backlight: 5V
+
+
+## Pinout
+
+
+#### J1 (KPT 18-32, N pos)
+
+|Pin|Type|Usage|
+|-|-|-|
+|S|0-5V-GND|Backlight|
+|T|0-5V|Backlight|
+|U|28V|BAT/READY NAV/Selector|
+|V|GND|Selector|
+|W|GND|Selector|
+|Y|GND|READY NAV|
+|Z|GND|BAT|
+|e|GND|Selector|
+|f|GND|Selector|
+
+Voltages listed for low side FET driving.
+
+
+## Selector  Matrix
+
+Selector ties following pins to pin U
+
+|Position|Pins|
+|-|-|
+|OFF|-|
+|STBY|V, W, e|
+|ALIGN|W, e|
+|NAV|W|
+|ATT|W, f|
