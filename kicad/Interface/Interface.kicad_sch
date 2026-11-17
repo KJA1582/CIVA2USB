@@ -5,9 +5,8 @@
 	(uuid "034a0452-4afb-46f9-9a89-048fb002831a")
 	(paper "A3")
 	(lib_symbols
-		(symbol "Connector_Generic:Conn_01x02"
+		(symbol "Connector:Barrel_Jack_Switch_Pin3Ring"
 			(pin_names
-				(offset 1.016)
 				(hide yes)
 			)
 			(exclude_from_sim no)
@@ -16,7 +15,7 @@
 			(in_pos_files yes)
 			(duplicate_pin_numbers_are_jumpers no)
 			(property "Reference" "J"
-				(at 0 2.54 0)
+				(at 0 5.334 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -25,7 +24,7 @@
 					)
 				)
 			)
-			(property "Value" "Conn_01x02"
+			(property "Value" "Barrel_Jack_Switch_Pin3Ring"
 				(at 0 -5.08 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -36,7 +35,7 @@
 				)
 			)
 			(property "Footprint" ""
-				(at 0 0 0)
+				(at 1.27 -1.016 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(hide yes)
@@ -47,6 +46,17 @@
 				)
 			)
 			(property "Datasheet" ""
+				(at 1.27 -1.016 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "DC Barrel Jack with an internal switch"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -57,7 +67,7 @@
 					)
 				)
 			)
-			(property "Description" "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(property "ki_keywords" "DC power barrel jack connector"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -68,7 +78,7 @@
 					)
 				)
 			)
-			(property "ki_keywords" "connector"
+			(property "ki_fp_filters" "BarrelJack*"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -79,21 +89,10 @@
 					)
 				)
 			)
-			(property "ki_fp_filters" "Connector*:*_1x??_*"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "Conn_01x02_1_1"
+			(symbol "Barrel_Jack_Switch_Pin3Ring_0_1"
 				(rectangle
-					(start -1.27 1.27)
-					(end 1.27 -3.81)
+					(start -5.08 3.81)
+					(end 5.08 -3.81)
 					(stroke
 						(width 0.254)
 						(type default)
@@ -102,11 +101,48 @@
 						(type background)
 					)
 				)
-				(rectangle
-					(start -1.27 0.127)
-					(end 0 -0.127)
+				(polyline
+					(pts
+						(xy -3.81 -2.54) (xy -2.54 -2.54) (xy -1.27 -1.27) (xy 0 -2.54) (xy 2.54 -2.54) (xy 5.08 -2.54)
+					)
 					(stroke
-						(width 0.1524)
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(arc
+					(start -3.302 1.905)
+					(mid -3.9343 2.54)
+					(end -3.302 3.175)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(arc
+					(start -3.302 1.905)
+					(mid -3.9343 2.54)
+					(end -3.302 3.175)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.27 -2.286) (xy 1.905 -1.651)
+					)
+					(stroke
+						(width 0.254)
 						(type default)
 					)
 					(fill
@@ -114,20 +150,46 @@
 					)
 				)
 				(rectangle
-					(start -1.27 -2.413)
-					(end 0 -2.667)
+					(start 3.683 3.175)
+					(end -3.302 1.905)
 					(stroke
-						(width 0.1524)
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(polyline
+					(pts
+						(xy 5.08 2.54) (xy 3.81 2.54)
+					)
+					(stroke
+						(width 0.254)
 						(type default)
 					)
 					(fill
 						(type none)
 					)
 				)
+				(polyline
+					(pts
+						(xy 5.08 0) (xy 1.27 0) (xy 1.27 -2.286) (xy 0.635 -1.651)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "Barrel_Jack_Switch_Pin3Ring_1_1"
 				(pin passive line
-					(at -5.08 0 0)
-					(length 3.81)
-					(name "Pin_1"
+					(at 7.62 2.54 180)
+					(length 2.54)
+					(name ""
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -143,9 +205,9 @@
 					)
 				)
 				(pin passive line
-					(at -5.08 -2.54 0)
-					(length 3.81)
-					(name "Pin_2"
+					(at 7.62 0 180)
+					(length 2.54)
+					(name ""
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -153,6 +215,24 @@
 						)
 					)
 					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 7.62 -2.54 180)
+					(length 2.54)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -5076,6 +5156,12 @@
 		(uuid "0f64e1df-50c5-4b24-8c1a-12d7fbc236f1")
 	)
 	(junction
+		(at 317.5 34.29)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "14fa5331-c7e3-41d2-8da1-9e0f6e66c9b4")
+	)
+	(junction
 		(at 153.67 115.57)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -5142,12 +5228,6 @@
 		(uuid "330da478-454f-4cd4-9b26-5fe352b1ba48")
 	)
 	(junction
-		(at 317.5 118.11)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "35318c17-6e5b-4055-90ce-2a5a8bb1dd1f")
-	)
-	(junction
 		(at 233.68 154.94)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -5166,12 +5246,6 @@
 		(uuid "417a0228-cf39-47b8-af62-b91694d3f353")
 	)
 	(junction
-		(at 35.56 217.17)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "4305d52a-7b21-41ad-ad2e-85722eda77fb")
-	)
-	(junction
 		(at 95.25 114.3)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -5188,6 +5262,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "45b9767e-6528-464f-bb4e-c27cb7f754d6")
+	)
+	(junction
+		(at 38.1 219.71)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "45ba0204-95dd-4d3e-b476-aeea4e32cb09")
 	)
 	(junction
 		(at 302.26 72.39)
@@ -5256,12 +5336,6 @@
 		(uuid "62d30c30-95f8-41a5-bdac-1e0e002188b0")
 	)
 	(junction
-		(at 317.5 90.17)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "69c4e813-218a-4ab7-ba01-a1dbd2c953d7")
-	)
-	(junction
 		(at 143.51 105.41)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -5272,6 +5346,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "6b932684-594b-4eb9-9f92-827beac38de4")
+	)
+	(junction
+		(at 317.5 90.17)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "6ce51e64-5d11-4398-a2c7-d66e16ec1bf5")
 	)
 	(junction
 		(at 153.67 171.45)
@@ -5382,12 +5462,6 @@
 		(uuid "9c1b633c-71ce-430f-b4de-54634e0e8582")
 	)
 	(junction
-		(at 317.5 34.29)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "9db3cb07-36b3-47ee-9938-9478e4484fb8")
-	)
-	(junction
 		(at 220.98 261.62)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -5466,12 +5540,6 @@
 		(uuid "bfa6fa9e-c46a-45c7-a83d-bca1a8e024d3")
 	)
 	(junction
-		(at 317.5 62.23)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "c1c2402a-2a87-4173-9c70-d02458a0627c")
-	)
-	(junction
 		(at 143.51 138.43)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -5532,10 +5600,16 @@
 		(uuid "d3011c27-9e27-4f7e-bc05-fdf70aa54f0c")
 	)
 	(junction
-		(at 35.56 214.63)
+		(at 38.1 214.63)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "d3bc0286-c39a-43c4-9733-5296d61bb23f")
+	)
+	(junction
+		(at 317.5 118.11)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "d535c2e9-a675-4135-b01f-378fa09a492e")
 	)
 	(junction
 		(at 224.79 99.06)
@@ -5572,6 +5646,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "e1a14a7b-c8c2-410f-b28c-af0e594080bf")
+	)
+	(junction
+		(at 317.5 62.23)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "e6cb4cfb-4ba7-492b-9c65-655149e94f53")
 	)
 	(junction
 		(at 95.25 81.28)
@@ -5632,6 +5712,10 @@
 		(uuid "653b6769-a4fb-46b8-86fe-e5c1c8d0ae0c")
 	)
 	(no_connect
+		(at 36.83 217.17)
+		(uuid "6bd2ea84-255a-44c3-9ed5-cccbfaf45af2")
+	)
+	(no_connect
 		(at 232.41 147.32)
 		(uuid "7ccb3dea-eac8-4111-b5ad-fa5ed9452871")
 	)
@@ -5652,16 +5736,6 @@
 			(type default)
 		)
 		(uuid "00cefc53-8d95-4329-82bd-699636219aa6")
-	)
-	(wire
-		(pts
-			(xy 317.5 63.5) (xy 317.5 62.23)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "00f45ea6-79f1-4365-8118-5b59a071ed1d")
 	)
 	(wire
 		(pts
@@ -5785,6 +5859,16 @@
 	)
 	(wire
 		(pts
+			(xy 38.1 219.71) (xy 39.37 219.71)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "081b4f97-a346-4d5b-87d2-721984340de3")
+	)
+	(wire
+		(pts
 			(xy 215.9 115.57) (xy 224.79 115.57)
 		)
 		(stroke
@@ -5895,16 +5979,6 @@
 	)
 	(wire
 		(pts
-			(xy 317.5 127) (xy 317.5 128.27)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "15d86456-0a5a-4384-aba5-d25ef12f48ec")
-	)
-	(wire
-		(pts
 			(xy 162.56 154.94) (xy 162.56 156.21)
 		)
 		(stroke
@@ -5955,6 +6029,16 @@
 	)
 	(wire
 		(pts
+			(xy 36.83 219.71) (xy 38.1 219.71)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1c582749-7766-4bbf-bfe0-b997041a99e2")
+	)
+	(wire
+		(pts
 			(xy 302.26 44.45) (xy 302.26 39.37)
 		)
 		(stroke
@@ -5982,16 +6066,6 @@
 			(type default)
 		)
 		(uuid "1d810a8d-3abc-443a-93fa-29d8f0d7974a")
-	)
-	(wire
-		(pts
-			(xy 317.5 91.44) (xy 317.5 90.17)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1fe5c5e5-0674-460f-a1dc-3a3c0d6994c1")
 	)
 	(wire
 		(pts
@@ -6245,6 +6319,16 @@
 	)
 	(wire
 		(pts
+			(xy 317.5 90.17) (xy 317.5 91.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3459edaa-2948-4c1f-bc78-e6bb9036fb5c")
+	)
+	(wire
+		(pts
 			(xy 306.07 80.01) (xy 306.07 90.17)
 		)
 		(stroke
@@ -6275,7 +6359,7 @@
 	)
 	(wire
 		(pts
-			(xy 36.83 214.63) (xy 35.56 214.63)
+			(xy 39.37 214.63) (xy 38.1 214.63)
 		)
 		(stroke
 			(width 0)
@@ -6485,6 +6569,16 @@
 	)
 	(wire
 		(pts
+			(xy 317.5 99.06) (xy 317.5 100.33)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "44576a3f-e6a1-4b28-8c11-a932a24cd2d2")
+	)
+	(wire
+		(pts
 			(xy 266.7 91.44) (xy 266.7 90.17)
 		)
 		(stroke
@@ -6522,6 +6616,16 @@
 			(type default)
 		)
 		(uuid "477156b7-08a2-47be-86f1-23fbf3808a03")
+	)
+	(wire
+		(pts
+			(xy 317.5 71.12) (xy 317.5 72.39)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "483d8d8c-517d-42d2-981b-44611aa07fda")
 	)
 	(wire
 		(pts
@@ -6795,16 +6899,6 @@
 	)
 	(wire
 		(pts
-			(xy 317.5 35.56) (xy 317.5 34.29)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "57d3d15c-6a99-4649-af2a-f99e2633b6a8")
-	)
-	(wire
-		(pts
 			(xy 95.25 104.14) (xy 95.25 105.41)
 		)
 		(stroke
@@ -6872,16 +6966,6 @@
 			(type default)
 		)
 		(uuid "5ac6fd66-6a4a-492b-8475-eaa56504d761")
-	)
-	(wire
-		(pts
-			(xy 35.56 217.17) (xy 36.83 217.17)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5adadd73-f769-49a2-a206-6d5f40fabcea")
 	)
 	(wire
 		(pts
@@ -6965,16 +7049,6 @@
 	)
 	(wire
 		(pts
-			(xy 34.29 217.17) (xy 35.56 217.17)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "60a9d84d-f6b9-418b-9301-ba9f545bee8c")
-	)
-	(wire
-		(pts
 			(xy 317.5 90.17) (xy 306.07 90.17)
 		)
 		(stroke
@@ -7035,7 +7109,7 @@
 	)
 	(wire
 		(pts
-			(xy 35.56 214.63) (xy 35.56 213.36)
+			(xy 38.1 214.63) (xy 38.1 213.36)
 		)
 		(stroke
 			(width 0)
@@ -7202,16 +7276,6 @@
 			(type default)
 		)
 		(uuid "6ea45869-014e-4fb6-84cd-1a7b89baa0a3")
-	)
-	(wire
-		(pts
-			(xy 317.5 119.38) (xy 317.5 118.11)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "6f45b4c5-d6bf-4884-a53b-c9d2f97ede4b")
 	)
 	(wire
 		(pts
@@ -7432,16 +7496,6 @@
 			(type default)
 		)
 		(uuid "7b280ff6-a514-4ae3-be96-17dcb02ca13b")
-	)
-	(wire
-		(pts
-			(xy 317.5 71.12) (xy 317.5 72.39)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7b5092c4-f26c-4672-9d77-691a946f6f23")
 	)
 	(wire
 		(pts
@@ -7715,7 +7769,7 @@
 	)
 	(wire
 		(pts
-			(xy 34.29 214.63) (xy 35.56 214.63)
+			(xy 36.83 214.63) (xy 38.1 214.63)
 		)
 		(stroke
 			(width 0)
@@ -7902,6 +7956,16 @@
 			(type default)
 		)
 		(uuid "9dfefe57-ed82-445c-8d90-919eb76c8f30")
+	)
+	(wire
+		(pts
+			(xy 317.5 43.18) (xy 317.5 44.45)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9e653722-b565-426f-adfb-dfa4aa868943")
 	)
 	(wire
 		(pts
@@ -8355,6 +8419,16 @@
 	)
 	(wire
 		(pts
+			(xy 317.5 62.23) (xy 317.5 63.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "bce0ae50-c036-4f15-9530-b94e89f30ec8")
+	)
+	(wire
+		(pts
 			(xy 224.79 88.9) (xy 224.79 90.17)
 		)
 		(stroke
@@ -8602,6 +8676,16 @@
 			(type default)
 		)
 		(uuid "ce13e6a5-6d90-476c-828a-604e8430c4ff")
+	)
+	(wire
+		(pts
+			(xy 317.5 34.29) (xy 317.5 35.56)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ce5b57c4-1b79-4e84-81c4-2f29d637ee46")
 	)
 	(wire
 		(pts
@@ -8955,6 +9039,16 @@
 	)
 	(wire
 		(pts
+			(xy 317.5 118.11) (xy 317.5 119.38)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ecbb0b56-c5b7-4682-97fe-1aff421c94eb")
+	)
+	(wire
+		(pts
 			(xy 215.9 72.39) (xy 217.17 72.39)
 		)
 		(stroke
@@ -8975,13 +9069,23 @@
 	)
 	(wire
 		(pts
-			(xy 35.56 217.17) (xy 35.56 218.44)
+			(xy 38.1 219.71) (xy 38.1 220.98)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "ef764123-050f-4cfe-8f61-a7100eca41be")
+	)
+	(wire
+		(pts
+			(xy 317.5 127) (xy 317.5 128.27)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f26f40b9-e1da-46fc-b6ef-9c84440ec14a")
 	)
 	(wire
 		(pts
@@ -9035,16 +9139,6 @@
 	)
 	(wire
 		(pts
-			(xy 317.5 43.18) (xy 317.5 44.45)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f6d8fd2b-db21-4e7c-b5b7-70610552f055")
-	)
-	(wire
-		(pts
 			(xy 306.07 90.17) (xy 306.07 91.44)
 		)
 		(stroke
@@ -9082,16 +9176,6 @@
 			(type default)
 		)
 		(uuid "f85c0fab-d7c0-4c2a-93bf-512f617637c9")
-	)
-	(wire
-		(pts
-			(xy 317.5 99.06) (xy 317.5 100.33)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f8b7a0aa-7a78-4e5c-a6c7-4fe32cb5e749")
 	)
 	(wire
 		(pts
@@ -10388,6 +10472,17 @@
 				)
 			)
 		)
+		(property "Power" "125mW"
+			(at 201.93 144.78 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "59804dc6-abce-441e-9a15-20a337fbbbf9")
 		)
@@ -10459,6 +10554,17 @@
 		)
 		(property "Description" "4 resistor network, parallel topology, SIP package, split"
 			(at 138.43 105.41 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Power" "125mW"
+			(at 138.43 105.41 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10646,6 +10752,17 @@
 				)
 			)
 		)
+		(property "Voltage" "100V"
+			(at 160.02 171.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "c71b8aa9-1142-43e2-b0a6-4537e9d8efda")
 		)
@@ -10720,6 +10837,17 @@
 		)
 		(property "Description" "4 resistor network, parallel topology, SIP package, split"
 			(at 90.17 176.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Power" "125mW"
+			(at 90.17 176.53 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10819,6 +10947,17 @@
 			)
 		)
 		(property "Description" "N-MOSFET transistor, gate/drain/source"
+			(at 101.6 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Voltage" "100V"
 			(at 101.6 71.12 0)
 			(hide yes)
 			(show_name no)
@@ -11070,6 +11209,17 @@
 				)
 			)
 		)
+		(property "Voltage" "100V"
+			(at 45.72 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "1985f16f-5d88-4d7f-bacd-115417da7fb4")
 		)
@@ -11233,6 +11383,17 @@
 				)
 			)
 		)
+		(property "Power" "125mW"
+			(at 215.9 77.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "b1b1da15-b2bc-4026-b6a7-87db0d2cdde0")
 		)
@@ -11259,7 +11420,7 @@
 	)
 	(symbol
 		(lib_id "power:PWR_FLAG")
-		(at 36.83 217.17 270)
+		(at 39.37 219.71 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -11270,7 +11431,7 @@
 		(fields_autoplaced yes)
 		(uuid "19e64278-906a-40a7-9068-50ca429f6b9c")
 		(property "Reference" "#FLG02"
-			(at 38.735 217.17 0)
+			(at 41.275 219.71 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11281,7 +11442,7 @@
 			)
 		)
 		(property "Value" "PWR_FLAG"
-			(at 40.005 217.17 90)
+			(at 42.545 219.71 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11292,7 +11453,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 36.83 217.17 0)
+			(at 39.37 219.71 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11303,7 +11464,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 36.83 217.17 0)
+			(at 39.37 219.71 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11314,7 +11475,7 @@
 			)
 		)
 		(property "Description" "Special symbol for telling ERC where power comes from"
-			(at 36.83 217.17 0)
+			(at 39.37 219.71 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11470,6 +11631,17 @@
 		)
 		(property "Description" "3 resistor network, parallel topology, SIP package, split"
 			(at 210.82 72.39 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Power" "125mW"
+			(at 210.82 72.39 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11727,23 +11899,34 @@
 				)
 			)
 		)
+		(property "Power" "125mW"
+			(at 212.09 39.37 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "6"
-			(uuid "e2e81653-f07a-4d20-999a-561c33b733b3")
+			(uuid "e2e81653-f07a-4d20-999a-561c33b733b4")
 		)
 		(pin "3"
-			(uuid "790f8817-6a66-4467-9b8c-acbb9fd8db56")
+			(uuid "790f8817-6a66-4467-9b8c-acbb9fd8db57")
 		)
 		(pin "5"
-			(uuid "51a2f459-e6a5-4136-92ea-c52e0884dbd7")
+			(uuid "51a2f459-e6a5-4136-92ea-c52e0884dbd8")
 		)
 		(pin "4"
-			(uuid "0a692e97-937c-4501-bbe5-ec95ddb0c7aa")
+			(uuid "0a692e97-937c-4501-bbe5-ec95ddb0c7ab")
 		)
 		(pin "2"
-			(uuid "6d64a29b-06e1-46d6-9195-790df2f5145f")
+			(uuid "6d64a29b-06e1-46d6-9195-790df2f51460")
 		)
 		(pin "1"
-			(uuid "d21f5251-1601-441f-9999-c8f21a8d8227")
+			(uuid "d21f5251-1601-441f-9999-c8f21a8d8228")
 		)
 		(instances
 			(project "Interface"
@@ -11811,6 +11994,17 @@
 			)
 		)
 		(property "Description" "4 resistor network, star topology, bussed resistors, split"
+			(at 46.99 92.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Power" "125mW"
 			(at 46.99 92.71 0)
 			(hide yes)
 			(show_name no)
@@ -11990,6 +12184,17 @@
 				)
 			)
 		)
+		(property "Voltage" "100V"
+			(at 101.6 176.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "44010ddb-81b6-4707-8089-94e3498f6230")
 		)
@@ -12065,6 +12270,17 @@
 			)
 		)
 		(property "Description" "8 resistor network, star topology, bussed resistors, split"
+			(at 162.56 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Power" "125mW"
 			(at 162.56 160.02 0)
 			(hide yes)
 			(show_name no)
@@ -12178,20 +12394,31 @@
 				)
 			)
 		)
+		(property "Power" "125mW"
+			(at 35.56 177.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
-			(uuid "89931d10-b955-4e2c-a6bf-8981bd32936d")
+			(uuid "89931d10-b955-4e2c-a6bf-8981bd32936e")
 		)
 		(pin "3"
-			(uuid "f804eb98-09fd-468b-ac98-94d6257b1c37")
+			(uuid "f804eb98-09fd-468b-ac98-94d6257b1c38")
 		)
 		(pin "5"
-			(uuid "ca43e4f7-e63c-4a17-865d-aa17b3eba9c7")
+			(uuid "ca43e4f7-e63c-4a17-865d-aa17b3eba9c8")
 		)
 		(pin "1"
-			(uuid "a740a36f-23bd-42b1-9148-aefaf0bfecab")
+			(uuid "a740a36f-23bd-42b1-9148-aefaf0bfecac")
 		)
 		(pin "4"
-			(uuid "239f5d86-d579-404d-85e0-c2de7966a0c4")
+			(uuid "239f5d86-d579-404d-85e0-c2de7966a0c5")
 		)
 		(instances
 			(project "Interface"
@@ -12204,7 +12431,7 @@
 	)
 	(symbol
 		(lib_id "Device:C_Polarized")
-		(at 317.5 95.25 0)
+		(at 317.5 39.37 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -12212,10 +12439,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "288ca072-325e-4c84-8844-ca6b6bc85c11")
-		(property "Reference" "C21"
-			(at 320.421 93.1488 0)
+		(property "Reference" "C19"
+			(at 320.421 37.2688 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12226,7 +12452,7 @@
 			)
 		)
 		(property "Value" "47u"
-			(at 320.421 95.5731 0)
+			(at 320.421 39.6931 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12237,7 +12463,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_THT:CP_Radial_D6.3mm_P2.50mm"
-			(at 318.4652 99.06 0)
+			(at 318.4652 43.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12248,7 +12474,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 317.5 95.25 0)
+			(at 317.5 39.37 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12259,7 +12485,40 @@
 			)
 		)
 		(property "Description" "Polarized capacitor"
-			(at 317.5 95.25 0)
+			(at 317.5 39.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Voltage" "63V"
+			(at 320.294 41.91 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Power" ""
+			(at 317.5 39.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Dielectric" ""
+			(at 317.5 39.37 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12278,7 +12537,7 @@
 		(instances
 			(project "Interface"
 				(path "/034a0452-4afb-46f9-9a89-048fb002831a"
-					(reference "C21")
+					(reference "C19")
 					(unit 1)
 				)
 			)
@@ -12340,6 +12599,17 @@
 		)
 		(property "Description" "4 resistor network, parallel topology, SIP package, split"
 			(at 34.29 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Power" "125mW"
+			(at 34.29 71.12 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12632,7 +12902,6 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "2c6c341b-41c8-4443-8238-85d3fddb321d")
 		(property "Reference" "C4"
 			(at 156.591 142.2978 0)
@@ -12679,6 +12948,39 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
+			(at 153.67 143.51 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Dielectric" "X7R"
+			(at 153.67 143.51 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Voltage" "100V"
+			(at 156.464 147.066 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Power" ""
 			(at 153.67 143.51 0)
 			(hide yes)
 			(show_name no)
@@ -12847,29 +13149,40 @@
 				)
 			)
 		)
+		(property "Power" "125mW"
+			(at 138.43 39.37 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "7"
-			(uuid "d3cfe5ff-573e-41b7-a205-edf3fab6561d")
+			(uuid "d3cfe5ff-573e-41b7-a205-edf3fab6561e")
 		)
 		(pin "3"
-			(uuid "8241b9c2-35fb-49df-9636-04245722cec4")
+			(uuid "8241b9c2-35fb-49df-9636-04245722cec5")
 		)
 		(pin "4"
-			(uuid "991f1515-db85-43c6-9068-980d8d9d6954")
+			(uuid "991f1515-db85-43c6-9068-980d8d9d6955")
 		)
 		(pin "2"
-			(uuid "4b00d85a-1731-4101-be4a-32207fa0aff7")
+			(uuid "4b00d85a-1731-4101-be4a-32207fa0aff8")
 		)
 		(pin "5"
-			(uuid "140ec391-9bf5-4dfe-b686-290fdb8a489a")
+			(uuid "140ec391-9bf5-4dfe-b686-290fdb8a489b")
 		)
 		(pin "6"
-			(uuid "87584ec6-f7ed-4720-bb9f-4466f89028f6")
+			(uuid "87584ec6-f7ed-4720-bb9f-4466f89028f7")
 		)
 		(pin "8"
-			(uuid "f50c7731-bf63-48da-8667-a7041d7c7029")
+			(uuid "f50c7731-bf63-48da-8667-a7041d7c702a")
 		)
 		(pin "1"
-			(uuid "7efe6896-2b84-4902-a64b-67e6f4963a39")
+			(uuid "7efe6896-2b84-4902-a64b-67e6f4963a3a")
 		)
 		(instances
 			(project "Interface"
@@ -12937,6 +13250,17 @@
 			)
 		)
 		(property "Description" "N-MOSFET transistor, gate/drain/source"
+			(at 223.52 39.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Voltage" "100V"
 			(at 223.52 39.37 0)
 			(hide yes)
 			(show_name no)
@@ -13022,6 +13346,17 @@
 			)
 		)
 		(property "Description" "N-MOSFET transistor, gate/drain/source"
+			(at 101.6 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Voltage" "100V"
 			(at 101.6 38.1 0)
 			(hide yes)
 			(show_name no)
@@ -13357,6 +13692,17 @@
 				)
 			)
 		)
+		(property "Power" "125mW"
+			(at 95.25 181.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "5"
 			(uuid "92c84d54-0466-4b41-b1df-e92c727b83e3")
 		)
@@ -13460,32 +13806,43 @@
 				)
 			)
 		)
+		(property "Power" "125mW"
+			(at 40.64 43.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "5"
-			(uuid "92c84d54-0466-4b41-b1df-e92c727b83e3")
+			(uuid "92c84d54-0466-4b41-b1df-e92c727b83e4")
 		)
 		(pin "1"
-			(uuid "68b598ad-8fbe-418b-b9e5-3390540d65d1")
+			(uuid "68b598ad-8fbe-418b-b9e5-3390540d65d2")
 		)
 		(pin "6"
-			(uuid "79f654ab-265a-4226-8f00-5f948adedec3")
+			(uuid "79f654ab-265a-4226-8f00-5f948adedec4")
 		)
 		(pin "2"
-			(uuid "f0f6fde7-90bf-4164-b716-04b1a97fbf33")
+			(uuid "f0f6fde7-90bf-4164-b716-04b1a97fbf34")
 		)
 		(pin "8"
-			(uuid "86baddbe-8d42-47c6-8ac2-04bba53a467a")
+			(uuid "86baddbe-8d42-47c6-8ac2-04bba53a467b")
 		)
 		(pin "3"
-			(uuid "cd5333a0-3a11-4720-a4da-b1384b7e6625")
+			(uuid "cd5333a0-3a11-4720-a4da-b1384b7e6626")
 		)
 		(pin "4"
-			(uuid "e2d7d0e1-9408-4eb5-8241-c02c8351b9f3")
+			(uuid "e2d7d0e1-9408-4eb5-8241-c02c8351b9f4")
 		)
 		(pin "7"
-			(uuid "cd3d975b-d1f3-407e-9592-a521c54e0c1f")
+			(uuid "cd3d975b-d1f3-407e-9592-a521c54e0c20")
 		)
 		(pin "9"
-			(uuid "d2b8d6c4-d89e-414d-ac54-1cf81c977c98")
+			(uuid "d2b8d6c4-d89e-414d-ac54-1cf81c977c99")
 		)
 		(instances
 			(project "Interface"
@@ -13506,7 +13863,6 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "411fab97-46a0-4c9f-8e83-7e4011187faf")
 		(property "Reference" "C18"
 			(at 308.991 121.9778 0)
@@ -13553,6 +13909,39 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
+			(at 306.07 123.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Dielectric" "X7R"
+			(at 306.07 123.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Voltage" "100V"
+			(at 308.864 126.746 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Power" ""
 			(at 306.07 123.19 0)
 			(hide yes)
 			(show_name no)
@@ -13750,7 +14139,6 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "42e52218-0078-4a5b-9e9f-cf12f0653546")
 		(property "Reference" "C6"
 			(at 227.711 255.3278 0)
@@ -13797,6 +14185,39 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
+			(at 224.79 256.54 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Dielectric" "X7R"
+			(at 224.79 256.54 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Voltage" "100V"
+			(at 227.584 260.096 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Power" ""
 			(at 224.79 256.54 0)
 			(hide yes)
 			(show_name no)
@@ -13967,20 +14388,31 @@
 				)
 			)
 		)
+		(property "Power" "125mW"
+			(at 215.9 110.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
-			(uuid "b1b1da15-b2bc-4026-b6a7-87db0d2cdde0")
+			(uuid "b1b1da15-b2bc-4026-b6a7-87db0d2cdde1")
 		)
 		(pin "2"
-			(uuid "85c3a5e7-39e1-48d1-853a-c9d915ef3805")
+			(uuid "85c3a5e7-39e1-48d1-853a-c9d915ef3806")
 		)
 		(pin "3"
-			(uuid "2d376ad9-723e-4aa3-8cc7-75e367b7f95f")
+			(uuid "2d376ad9-723e-4aa3-8cc7-75e367b7f960")
 		)
 		(pin "4"
-			(uuid "42378168-b585-4b82-b91d-43d7801b20a2")
+			(uuid "42378168-b585-4b82-b91d-43d7801b20a3")
 		)
 		(pin "5"
-			(uuid "5adb52d0-73b8-40b3-aa68-16a876c81230")
+			(uuid "5adb52d0-73b8-40b3-aa68-16a876c81231")
 		)
 		(instances
 			(project "Interface"
@@ -14048,6 +14480,17 @@
 			)
 		)
 		(property "Description" "N-MOSFET transistor, gate/drain/source"
+			(at 46.99 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Voltage" "100V"
 			(at 46.99 38.1 0)
 			(hide yes)
 			(show_name no)
@@ -14143,32 +14586,43 @@
 				)
 			)
 		)
+		(property "Power" "125mW"
+			(at 95.25 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "5"
-			(uuid "92c84d54-0466-4b41-b1df-e92c727b83e3")
+			(uuid "92c84d54-0466-4b41-b1df-e92c727b83e5")
 		)
 		(pin "1"
-			(uuid "68b598ad-8fbe-418b-b9e5-3390540d65d1")
+			(uuid "68b598ad-8fbe-418b-b9e5-3390540d65d3")
 		)
 		(pin "6"
-			(uuid "79f654ab-265a-4226-8f00-5f948adedec3")
+			(uuid "79f654ab-265a-4226-8f00-5f948adedec5")
 		)
 		(pin "2"
-			(uuid "f0f6fde7-90bf-4164-b716-04b1a97fbf33")
+			(uuid "f0f6fde7-90bf-4164-b716-04b1a97fbf35")
 		)
 		(pin "8"
-			(uuid "86baddbe-8d42-47c6-8ac2-04bba53a467a")
+			(uuid "86baddbe-8d42-47c6-8ac2-04bba53a467c")
 		)
 		(pin "3"
-			(uuid "cd5333a0-3a11-4720-a4da-b1384b7e6625")
+			(uuid "cd5333a0-3a11-4720-a4da-b1384b7e6627")
 		)
 		(pin "4"
-			(uuid "e2d7d0e1-9408-4eb5-8241-c02c8351b9f3")
+			(uuid "e2d7d0e1-9408-4eb5-8241-c02c8351b9f5")
 		)
 		(pin "7"
-			(uuid "cd3d975b-d1f3-407e-9592-a521c54e0c1f")
+			(uuid "cd3d975b-d1f3-407e-9592-a521c54e0c21")
 		)
 		(pin "9"
-			(uuid "d2b8d6c4-d89e-414d-ac54-1cf81c977c98")
+			(uuid "d2b8d6c4-d89e-414d-ac54-1cf81c977c9a")
 		)
 		(instances
 			(project "Interface"
@@ -14246,6 +14700,17 @@
 				)
 			)
 		)
+		(property "Voltage" "100V"
+			(at 160.02 72.39 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "a2c00c35-2cbf-4e61-b779-60816f113d1f")
 		)
@@ -14274,7 +14739,6 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "494786a3-1d48-48a9-9653-640eeb710f86")
 		(property "Reference" "D1"
 			(at 285.4325 18.7155 0)
@@ -14286,7 +14750,7 @@
 				)
 			)
 		)
-		(property "Value" "60V/3A"
+		(property "Value" "SB360"
 			(at 285.4325 21.1398 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14329,6 +14793,38 @@
 				)
 			)
 		)
+		(property "Voltage" "60V"
+			(at 290.576 21.082 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Power" ""
+			(at 285.75 24.13 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Dielectric" ""
+			(at 285.75 24.13 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "e64084dc-68e3-41a7-af17-19a3ec59a177")
 		)
@@ -14346,7 +14842,7 @@
 	)
 	(symbol
 		(lib_id "Device:C_Polarized")
-		(at 317.5 67.31 0)
+		(at 317.5 95.25 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -14354,10 +14850,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "4a01ea6c-37f3-4592-a8eb-66a85e2f1f7b")
-		(property "Reference" "C20"
-			(at 320.421 65.2088 0)
+		(property "Reference" "C21"
+			(at 320.421 93.1488 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14368,7 +14863,7 @@
 			)
 		)
 		(property "Value" "330u"
-			(at 320.421 67.6331 0)
+			(at 320.421 95.5731 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14379,7 +14874,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_THT:CP_Radial_D12.5mm_P5.00mm"
-			(at 318.4652 71.12 0)
+			(at 318.4652 99.06 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14390,7 +14885,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 317.5 67.31 0)
+			(at 317.5 95.25 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14401,7 +14896,40 @@
 			)
 		)
 		(property "Description" "Polarized capacitor"
-			(at 317.5 67.31 0)
+			(at 317.5 95.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Voltage" "63V"
+			(at 320.294 97.79 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Power" ""
+			(at 317.5 95.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Dielectric" ""
+			(at 317.5 95.25 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14420,7 +14948,7 @@
 		(instances
 			(project "Interface"
 				(path "/034a0452-4afb-46f9-9a89-048fb002831a"
-					(reference "C20")
+					(reference "C21")
 					(unit 1)
 				)
 			)
@@ -14483,6 +15011,17 @@
 			)
 		)
 		(property "Description" "Resistor"
+			(at 233.68 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Power" "125mW"
 			(at 233.68 160.02 0)
 			(hide yes)
 			(show_name no)
@@ -14596,7 +15135,6 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "4de7e580-86b1-4c66-b019-e521b0e321cc")
 		(property "Reference" "C8"
 			(at 259.461 65.2088 0)
@@ -14653,6 +15191,39 @@
 				)
 			)
 		)
+		(property "Voltage" "63V"
+			(at 259.334 69.85 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Power" ""
+			(at 256.54 67.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Dielectric" ""
+			(at 256.54 67.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "463d9c43-fbb4-4aba-a040-994992c212c4")
 		)
@@ -14678,7 +15249,6 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "4f645861-7f4a-4111-88f9-4eaf533c4c8d")
 		(property "Reference" "C15"
 			(at 308.991 38.1578 0)
@@ -14725,6 +15295,39 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
+			(at 306.07 39.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Dielectric" "X7R"
+			(at 306.07 39.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Voltage" "100V"
+			(at 308.864 42.926 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Power" ""
 			(at 306.07 39.37 0)
 			(hide yes)
 			(show_name no)
@@ -14893,29 +15496,40 @@
 				)
 			)
 		)
+		(property "Power" "125mW"
+			(at 35.56 38.1 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "6"
-			(uuid "9c48f9d6-a477-4cb3-9777-0a304d4ec332")
+			(uuid "9c48f9d6-a477-4cb3-9777-0a304d4ec333")
 		)
 		(pin "4"
-			(uuid "cb69f202-10e9-450a-9162-4534199d62f3")
+			(uuid "cb69f202-10e9-450a-9162-4534199d62f4")
 		)
 		(pin "5"
-			(uuid "02c3eb98-bd2e-4115-a7a1-3e7ccac47f84")
+			(uuid "02c3eb98-bd2e-4115-a7a1-3e7ccac47f85")
 		)
 		(pin "7"
-			(uuid "33d18499-d020-4ea2-84a5-e91e77c2c809")
+			(uuid "33d18499-d020-4ea2-84a5-e91e77c2c80a")
 		)
 		(pin "8"
-			(uuid "b616d5ac-46a9-49b9-93d8-2745843242f3")
+			(uuid "b616d5ac-46a9-49b9-93d8-2745843242f4")
 		)
 		(pin "3"
-			(uuid "4c6dd7bc-3a68-4952-9b7a-0e53d0ebaa1a")
+			(uuid "4c6dd7bc-3a68-4952-9b7a-0e53d0ebaa1b")
 		)
 		(pin "2"
-			(uuid "190c00ea-7799-429a-b73b-7ed35d5599a8")
+			(uuid "190c00ea-7799-429a-b73b-7ed35d5599a9")
 		)
 		(pin "1"
-			(uuid "a1f831e6-ef67-42e7-bec1-022529e0993a")
+			(uuid "a1f831e6-ef67-42e7-bec1-022529e0993b")
 		)
 		(instances
 			(project "Interface"
@@ -15071,6 +15685,17 @@
 				)
 			)
 		)
+		(property "Voltage" "100V"
+			(at 101.6 104.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "01fcfdcd-6be1-48f8-8bee-364327f05398")
 		)
@@ -15146,6 +15771,17 @@
 			)
 		)
 		(property "Description" "Resistor"
+			(at 215.9 224.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Power" "125mW"
 			(at 215.9 224.79 0)
 			(hide yes)
 			(show_name no)
@@ -15238,6 +15874,17 @@
 				)
 			)
 		)
+		(property "Voltage" "100V"
+			(at 44.45 104.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "2e5ab5c2-a674-4470-bf12-3648b9b681a1")
 		)
@@ -15312,6 +15959,17 @@
 		)
 		(property "Description" "Resistor"
 			(at 138.43 171.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Power" "125mW"
+			(at 138.43 171.45 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15416,7 +16074,7 @@
 	)
 	(symbol
 		(lib_id "power:+28V")
-		(at 35.56 213.36 0)
+		(at 38.1 213.36 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -15426,8 +16084,8 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "5d458e1d-fc23-4970-8f1e-5488403afa68")
-		(property "Reference" "#PWR05"
-			(at 35.56 217.17 0)
+		(property "Reference" "#PWR06"
+			(at 38.1 217.17 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15438,7 +16096,7 @@
 			)
 		)
 		(property "Value" "+28V"
-			(at 35.56 209.2269 0)
+			(at 38.1 209.2269 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -15448,7 +16106,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 41.91 212.09 0)
+			(at 44.45 212.09 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15459,7 +16117,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 41.91 212.09 0)
+			(at 44.45 212.09 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15470,7 +16128,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+28V\""
-			(at 35.56 213.36 0)
+			(at 38.1 213.36 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15486,7 +16144,7 @@
 		(instances
 			(project "Interface"
 				(path "/034a0452-4afb-46f9-9a89-048fb002831a"
-					(reference "#PWR05")
+					(reference "#PWR06")
 					(unit 1)
 				)
 			)
@@ -15658,7 +16316,6 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "64339c7a-f086-42e4-9c05-324764bfa783")
 		(property "Reference" "C5"
 			(at 156.591 175.3178 0)
@@ -15705,6 +16362,39 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
+			(at 153.67 176.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Dielectric" "X7R"
+			(at 153.67 176.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Voltage" "100V"
+			(at 156.464 180.34 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Power" ""
 			(at 153.67 176.53 0)
 			(hide yes)
 			(show_name no)
@@ -15797,32 +16487,43 @@
 				)
 			)
 		)
+		(property "Power" "125mW"
+			(at 162.56 60.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
-			(uuid "5b74f031-d01c-48e1-a2b3-050f45adbf8a")
+			(uuid "5b74f031-d01c-48e1-a2b3-050f45adbf8b")
 		)
 		(pin "3"
-			(uuid "fc8a0055-2895-42b7-a573-05fce971e191")
+			(uuid "fc8a0055-2895-42b7-a573-05fce971e192")
 		)
 		(pin "7"
-			(uuid "0f7808d7-0d9c-4c8c-a919-7f407bfab577")
+			(uuid "0f7808d7-0d9c-4c8c-a919-7f407bfab578")
 		)
 		(pin "4"
-			(uuid "e67978f9-5ccb-4804-a6a0-7194d999fb50")
+			(uuid "e67978f9-5ccb-4804-a6a0-7194d999fb51")
 		)
 		(pin "5"
-			(uuid "095253c0-b183-43ea-b3b1-bd1e3b19abe8")
+			(uuid "095253c0-b183-43ea-b3b1-bd1e3b19abe9")
 		)
 		(pin "6"
-			(uuid "46124f5a-f80c-4f93-9a2e-710ab18a7bef")
+			(uuid "46124f5a-f80c-4f93-9a2e-710ab18a7bf0")
 		)
 		(pin "8"
-			(uuid "aa93af64-208d-4298-931f-01ce8a23edd1")
+			(uuid "aa93af64-208d-4298-931f-01ce8a23edd2")
 		)
 		(pin "9"
-			(uuid "9efc676f-1799-4a55-9b57-ce258ef8d6f1")
+			(uuid "9efc676f-1799-4a55-9b57-ce258ef8d6f2")
 		)
 		(pin "2"
-			(uuid "6c4ba728-2ce1-4255-b366-fb00d89a18de")
+			(uuid "6c4ba728-2ce1-4255-b366-fb00d89a18df")
 		)
 		(instances
 			(project "Interface"
@@ -16062,6 +16763,17 @@
 				)
 			)
 		)
+		(property "Voltage" "100V"
+			(at 160.02 138.43 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "085a4d3b-9996-4d0a-86d8-1a50fdd36e7e")
 		)
@@ -16090,7 +16802,6 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "6afe7bf8-2fc4-4cc3-a0b4-4f3e71ade08d")
 		(property "Reference" "C3"
 			(at 156.591 109.2778 0)
@@ -16137,6 +16848,39 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
+			(at 153.67 110.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Dielectric" "X7R"
+			(at 153.67 110.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Voltage" "100V"
+			(at 156.464 114.046 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Power" ""
 			(at 153.67 110.49 0)
 			(hide yes)
 			(show_name no)
@@ -16219,6 +16963,17 @@
 			)
 		)
 		(property "Description" "5 resistor network, star topology, bussed resistors, split"
+			(at 143.51 44.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Power" "125mW"
 			(at 143.51 44.45 0)
 			(hide yes)
 			(show_name no)
@@ -16323,32 +17078,43 @@
 				)
 			)
 		)
+		(property "Power" "125mW"
+			(at 226.06 27.94 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
-			(uuid "5b74f031-d01c-48e1-a2b3-050f45adbf8a")
+			(uuid "5b74f031-d01c-48e1-a2b3-050f45adbf8c")
 		)
 		(pin "3"
-			(uuid "fc8a0055-2895-42b7-a573-05fce971e191")
+			(uuid "fc8a0055-2895-42b7-a573-05fce971e193")
 		)
 		(pin "7"
-			(uuid "0f7808d7-0d9c-4c8c-a919-7f407bfab577")
+			(uuid "0f7808d7-0d9c-4c8c-a919-7f407bfab579")
 		)
 		(pin "4"
-			(uuid "e67978f9-5ccb-4804-a6a0-7194d999fb50")
+			(uuid "e67978f9-5ccb-4804-a6a0-7194d999fb52")
 		)
 		(pin "5"
-			(uuid "095253c0-b183-43ea-b3b1-bd1e3b19abe8")
+			(uuid "095253c0-b183-43ea-b3b1-bd1e3b19abea")
 		)
 		(pin "6"
-			(uuid "46124f5a-f80c-4f93-9a2e-710ab18a7bef")
+			(uuid "46124f5a-f80c-4f93-9a2e-710ab18a7bf1")
 		)
 		(pin "8"
-			(uuid "aa93af64-208d-4298-931f-01ce8a23edd1")
+			(uuid "aa93af64-208d-4298-931f-01ce8a23edd3")
 		)
 		(pin "9"
-			(uuid "9efc676f-1799-4a55-9b57-ce258ef8d6f1")
+			(uuid "9efc676f-1799-4a55-9b57-ce258ef8d6f3")
 		)
 		(pin "2"
-			(uuid "6c4ba728-2ce1-4255-b366-fb00d89a18de")
+			(uuid "6c4ba728-2ce1-4255-b366-fb00d89a18e0")
 		)
 		(instances
 			(project "Interface"
@@ -16578,6 +17344,17 @@
 			)
 		)
 		(property "Description" "N-MOSFET transistor, gate/drain/source"
+			(at 160.02 105.41 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Voltage" "100V"
 			(at 160.02 105.41 0)
 			(hide yes)
 			(show_name no)
@@ -17076,32 +17853,43 @@
 				)
 			)
 		)
+		(property "Power" "125mW"
+			(at 39.37 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "5"
-			(uuid "92c84d54-0466-4b41-b1df-e92c727b83e3")
+			(uuid "92c84d54-0466-4b41-b1df-e92c727b83e6")
 		)
 		(pin "1"
-			(uuid "68b598ad-8fbe-418b-b9e5-3390540d65d1")
+			(uuid "68b598ad-8fbe-418b-b9e5-3390540d65d4")
 		)
 		(pin "6"
-			(uuid "79f654ab-265a-4226-8f00-5f948adedec3")
+			(uuid "79f654ab-265a-4226-8f00-5f948adedec6")
 		)
 		(pin "2"
-			(uuid "f0f6fde7-90bf-4164-b716-04b1a97fbf33")
+			(uuid "f0f6fde7-90bf-4164-b716-04b1a97fbf36")
 		)
 		(pin "8"
-			(uuid "86baddbe-8d42-47c6-8ac2-04bba53a467a")
+			(uuid "86baddbe-8d42-47c6-8ac2-04bba53a467d")
 		)
 		(pin "3"
-			(uuid "cd5333a0-3a11-4720-a4da-b1384b7e6625")
+			(uuid "cd5333a0-3a11-4720-a4da-b1384b7e6628")
 		)
 		(pin "4"
-			(uuid "e2d7d0e1-9408-4eb5-8241-c02c8351b9f3")
+			(uuid "e2d7d0e1-9408-4eb5-8241-c02c8351b9f6")
 		)
 		(pin "7"
-			(uuid "cd3d975b-d1f3-407e-9592-a521c54e0c1f")
+			(uuid "cd3d975b-d1f3-407e-9592-a521c54e0c22")
 		)
 		(pin "9"
-			(uuid "d2b8d6c4-d89e-414d-ac54-1cf81c977c98")
+			(uuid "d2b8d6c4-d89e-414d-ac54-1cf81c977c9b")
 		)
 		(instances
 			(project "Interface"
@@ -17114,7 +17902,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 35.56 218.44 0)
+		(at 38.1 220.98 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -17124,8 +17912,8 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "80c3afeb-ad05-4c33-88e3-e3b599849a11")
-		(property "Reference" "#PWR06"
-			(at 35.56 224.79 0)
+		(property "Reference" "#PWR07"
+			(at 38.1 227.33 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17136,7 +17924,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 35.56 222.5731 0)
+			(at 38.1 225.1131 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -17146,7 +17934,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_THT:R_Array_SIP8"
-			(at 35.56 218.44 0)
+			(at 38.1 220.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17157,7 +17945,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 35.56 218.44 0)
+			(at 38.1 220.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17168,7 +17956,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 35.56 218.44 0)
+			(at 38.1 220.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17184,7 +17972,123 @@
 		(instances
 			(project "Interface"
 				(path "/034a0452-4afb-46f9-9a89-048fb002831a"
-					(reference "#PWR06")
+					(reference "#PWR07")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector:Barrel_Jack_Switch_Pin3Ring")
+		(at 29.21 217.17 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "8145db69-a472-4ef7-8e61-f1daf990406d")
+		(property "Reference" "J1"
+			(at 29.21 209.2155 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Power In"
+			(at 29.21 211.6398 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Cliff:FCR681465"
+			(at 30.48 218.186 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 30.48 218.186 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "DC Barrel Jack with an internal switch"
+			(at 29.21 217.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Voltage" ""
+			(at 29.21 217.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Power" ""
+			(at 29.21 217.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Dielectric" ""
+			(at 29.21 217.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "3"
+			(uuid "8afd767e-e160-4222-876d-73c580c3b432")
+		)
+		(pin "2"
+			(uuid "9276d9e8-1558-4c5b-9bfd-110db90eee06")
+		)
+		(pin "1"
+			(uuid "576c8123-a4b5-4822-99df-a9ed1b01da73")
+		)
+		(instances
+			(project "Interface"
+				(path "/034a0452-4afb-46f9-9a89-048fb002831a"
+					(reference "J1")
 					(unit 1)
 				)
 			)
@@ -17333,29 +18237,40 @@
 				)
 			)
 		)
+		(property "Power" "125mW"
+			(at 90.17 71.12 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
-			(uuid "eb5435b3-c972-4173-ac20-a6783f49f099")
+			(uuid "eb5435b3-c972-4173-ac20-a6783f49f09a")
 		)
 		(pin "6"
-			(uuid "b59136db-52af-4187-a6f0-95491d286642")
+			(uuid "b59136db-52af-4187-a6f0-95491d286643")
 		)
 		(pin "8"
-			(uuid "82f10e1b-3671-4465-a06e-c31f3073f33b")
+			(uuid "82f10e1b-3671-4465-a06e-c31f3073f33c")
 		)
 		(pin "3"
-			(uuid "8ea86bc8-21ab-4d94-90cd-2496553b9f2c")
+			(uuid "8ea86bc8-21ab-4d94-90cd-2496553b9f2d")
 		)
 		(pin "4"
-			(uuid "b8c80e4f-ba0b-4372-87ee-b9d3dab7a212")
+			(uuid "b8c80e4f-ba0b-4372-87ee-b9d3dab7a213")
 		)
 		(pin "7"
-			(uuid "d7023668-2382-4c82-8f49-26a79ef5e866")
+			(uuid "d7023668-2382-4c82-8f49-26a79ef5e867")
 		)
 		(pin "5"
-			(uuid "a9d816f2-d34d-4c87-a237-3fddad42ca0d")
+			(uuid "a9d816f2-d34d-4c87-a237-3fddad42ca0e")
 		)
 		(pin "2"
-			(uuid "e69a009b-4eef-47dc-8267-c60717cd47f5")
+			(uuid "e69a009b-4eef-47dc-8267-c60717cd47f6")
 		)
 		(instances
 			(project "Interface"
@@ -17511,6 +18426,17 @@
 				)
 			)
 		)
+		(property "Voltage" "100V"
+			(at 222.25 186.69 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "08fbd04a-11bc-4ce2-8ac3-672d1d6d603b")
 		)
@@ -17596,20 +18522,31 @@
 				)
 			)
 		)
+		(property "Power" "125mW"
+			(at 45.72 177.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
-			(uuid "b1b1da15-b2bc-4026-b6a7-87db0d2cdde0")
+			(uuid "b1b1da15-b2bc-4026-b6a7-87db0d2cdde2")
 		)
 		(pin "2"
-			(uuid "85c3a5e7-39e1-48d1-853a-c9d915ef3805")
+			(uuid "85c3a5e7-39e1-48d1-853a-c9d915ef3807")
 		)
 		(pin "3"
-			(uuid "2d376ad9-723e-4aa3-8cc7-75e367b7f95f")
+			(uuid "2d376ad9-723e-4aa3-8cc7-75e367b7f961")
 		)
 		(pin "4"
-			(uuid "42378168-b585-4b82-b91d-43d7801b20a2")
+			(uuid "42378168-b585-4b82-b91d-43d7801b20a4")
 		)
 		(pin "5"
-			(uuid "5adb52d0-73b8-40b3-aa68-16a876c81230")
+			(uuid "5adb52d0-73b8-40b3-aa68-16a876c81232")
 		)
 		(instances
 			(project "Interface"
@@ -17687,23 +18624,34 @@
 				)
 			)
 		)
+		(property "Power" "125mW"
+			(at 143.51 143.51 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
-			(uuid "c8211708-e6b3-40c3-8628-1456bfd32e5a")
+			(uuid "c8211708-e6b3-40c3-8628-1456bfd32e5b")
 		)
 		(pin "1"
-			(uuid "95a70fa7-d2c4-470b-a39c-35978ad72ad7")
+			(uuid "95a70fa7-d2c4-470b-a39c-35978ad72ad8")
 		)
 		(pin "3"
-			(uuid "0205484f-5b71-4213-9f3d-e445afb98657")
+			(uuid "0205484f-5b71-4213-9f3d-e445afb98658")
 		)
 		(pin "6"
-			(uuid "8e202151-8fd9-497c-9516-3f5d11b5d04d")
+			(uuid "8e202151-8fd9-497c-9516-3f5d11b5d04e")
 		)
 		(pin "4"
-			(uuid "103a8af8-7e9c-4b51-a081-5522b8e507e4")
+			(uuid "103a8af8-7e9c-4b51-a081-5522b8e507e5")
 		)
 		(pin "5"
-			(uuid "c2c7da1a-9150-43ca-b954-cde3a88d7276")
+			(uuid "c2c7da1a-9150-43ca-b954-cde3a88d7277")
 		)
 		(instances
 			(project "Interface"
@@ -17894,7 +18842,6 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "8e2a310a-4d4b-4cc5-9542-4cebb2560c2b")
 		(property "Reference" "C13"
 			(at 269.621 94.0378 0)
@@ -17951,6 +18898,39 @@
 				)
 			)
 		)
+		(property "Dielectric" "X7R"
+			(at 266.7 95.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Voltage" "100V"
+			(at 269.494 98.806 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Power" ""
+			(at 266.7 95.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "00cc52fe-2b93-4e0d-b2a2-a53e375c4d68")
 		)
@@ -17976,7 +18956,6 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "8ebd4f5e-b282-4122-8a37-4a0f0efc4aa1")
 		(property "Reference" "C2"
 			(at 156.591 76.2578 0)
@@ -18033,6 +19012,39 @@
 				)
 			)
 		)
+		(property "Dielectric" "X7R"
+			(at 153.67 77.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Voltage" "100V"
+			(at 156.464 81.026 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Power" ""
+			(at 153.67 77.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "359cad14-0b3e-4f7a-a6de-a608a3c3cb0a")
 		)
@@ -18058,7 +19070,6 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "91126a6b-3a1e-457f-a940-a1841dfb2647")
 		(property "Reference" "C17"
 			(at 308.991 94.0378 0)
@@ -18105,6 +19116,39 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
+			(at 306.07 95.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Dielectric" "X7R"
+			(at 306.07 95.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Voltage" "100V"
+			(at 308.864 98.806 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Power" ""
 			(at 306.07 95.25 0)
 			(hide yes)
 			(show_name no)
@@ -18311,7 +19355,7 @@
 	)
 	(symbol
 		(lib_id "Device:C_Polarized")
-		(at 317.5 123.19 0)
+		(at 317.5 67.31 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -18319,10 +19363,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "9556c5d4-c425-43d1-9cef-e78b72729772")
-		(property "Reference" "C22"
-			(at 320.421 121.0888 0)
+		(property "Reference" "C20"
+			(at 320.421 65.2088 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -18333,7 +19376,7 @@
 			)
 		)
 		(property "Value" "10u"
-			(at 320.421 123.5131 0)
+			(at 320.421 67.6331 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -18344,7 +19387,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_THT:CP_Radial_D5.0mm_P2.00mm"
-			(at 318.4652 127 0)
+			(at 318.4652 71.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18355,7 +19398,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 317.5 123.19 0)
+			(at 317.5 67.31 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18366,7 +19409,40 @@
 			)
 		)
 		(property "Description" "Polarized capacitor"
-			(at 317.5 123.19 0)
+			(at 317.5 67.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Voltage" "63V"
+			(at 320.294 69.85 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Power" ""
+			(at 317.5 67.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Dielectric" ""
+			(at 317.5 67.31 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18385,7 +19461,7 @@
 		(instances
 			(project "Interface"
 				(path "/034a0452-4afb-46f9-9a89-048fb002831a"
-					(reference "C22")
+					(reference "C20")
 					(unit 1)
 				)
 			)
@@ -18479,7 +19555,6 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "98716227-3521-4b33-8ca9-2248e2110ef9")
 		(property "Reference" "D2"
 			(at 285.4325 46.6555 0)
@@ -18491,7 +19566,7 @@
 				)
 			)
 		)
-		(property "Value" "60V/3A"
+		(property "Value" "SB360"
 			(at 285.4325 49.0798 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18524,6 +19599,38 @@
 			)
 		)
 		(property "Description" "Schottky diode"
+			(at 285.75 52.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Voltage" "60V"
+			(at 290.576 49.022 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Power" ""
+			(at 285.75 52.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Dielectric" ""
 			(at 285.75 52.07 0)
 			(hide yes)
 			(show_name no)
@@ -18616,23 +19723,34 @@
 				)
 			)
 		)
+		(property "Power" "125mW"
+			(at 143.51 77.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
-			(uuid "c8211708-e6b3-40c3-8628-1456bfd32e5a")
+			(uuid "c8211708-e6b3-40c3-8628-1456bfd32e5c")
 		)
 		(pin "1"
-			(uuid "95a70fa7-d2c4-470b-a39c-35978ad72ad7")
+			(uuid "95a70fa7-d2c4-470b-a39c-35978ad72ad9")
 		)
 		(pin "3"
-			(uuid "0205484f-5b71-4213-9f3d-e445afb98657")
+			(uuid "0205484f-5b71-4213-9f3d-e445afb98659")
 		)
 		(pin "6"
-			(uuid "8e202151-8fd9-497c-9516-3f5d11b5d04d")
+			(uuid "8e202151-8fd9-497c-9516-3f5d11b5d04f")
 		)
 		(pin "4"
-			(uuid "103a8af8-7e9c-4b51-a081-5522b8e507e4")
+			(uuid "103a8af8-7e9c-4b51-a081-5522b8e507e6")
 		)
 		(pin "5"
-			(uuid "c2c7da1a-9150-43ca-b954-cde3a88d7276")
+			(uuid "c2c7da1a-9150-43ca-b954-cde3a88d7278")
 		)
 		(instances
 			(project "Interface"
@@ -18700,6 +19818,17 @@
 			)
 		)
 		(property "Description" "N-MOSFET transistor, gate/drain/source"
+			(at 222.25 219.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Voltage" "100V"
 			(at 222.25 219.71 0)
 			(hide yes)
 			(show_name no)
@@ -18793,6 +19922,17 @@
 				)
 			)
 		)
+		(property "Power" "125mW"
+			(at 210.82 219.71 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "90b6f8f9-35e6-40aa-9302-aba288f52906")
 		)
@@ -18865,6 +20005,17 @@
 			)
 		)
 		(property "Description" "N-MOSFET transistor, gate/drain/source"
+			(at 222.25 105.41 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Voltage" "100V"
 			(at 222.25 105.41 0)
 			(hide yes)
 			(show_name no)
@@ -18960,32 +20111,43 @@
 				)
 			)
 		)
+		(property "Power" "125mW"
+			(at 162.56 127 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
-			(uuid "5b74f031-d01c-48e1-a2b3-050f45adbf8a")
+			(uuid "5b74f031-d01c-48e1-a2b3-050f45adbf8d")
 		)
 		(pin "3"
-			(uuid "fc8a0055-2895-42b7-a573-05fce971e191")
+			(uuid "fc8a0055-2895-42b7-a573-05fce971e194")
 		)
 		(pin "7"
-			(uuid "0f7808d7-0d9c-4c8c-a919-7f407bfab577")
+			(uuid "0f7808d7-0d9c-4c8c-a919-7f407bfab57a")
 		)
 		(pin "4"
-			(uuid "e67978f9-5ccb-4804-a6a0-7194d999fb50")
+			(uuid "e67978f9-5ccb-4804-a6a0-7194d999fb53")
 		)
 		(pin "5"
-			(uuid "095253c0-b183-43ea-b3b1-bd1e3b19abe8")
+			(uuid "095253c0-b183-43ea-b3b1-bd1e3b19abeb")
 		)
 		(pin "6"
-			(uuid "46124f5a-f80c-4f93-9a2e-710ab18a7bef")
+			(uuid "46124f5a-f80c-4f93-9a2e-710ab18a7bf2")
 		)
 		(pin "8"
-			(uuid "aa93af64-208d-4298-931f-01ce8a23edd1")
+			(uuid "aa93af64-208d-4298-931f-01ce8a23edd4")
 		)
 		(pin "9"
-			(uuid "9efc676f-1799-4a55-9b57-ce258ef8d6f1")
+			(uuid "9efc676f-1799-4a55-9b57-ce258ef8d6f4")
 		)
 		(pin "2"
-			(uuid "6c4ba728-2ce1-4255-b366-fb00d89a18de")
+			(uuid "6c4ba728-2ce1-4255-b366-fb00d89a18e1")
 		)
 		(instances
 			(project "Interface"
@@ -19061,23 +20223,34 @@
 				)
 			)
 		)
+		(property "Power" "125mW"
+			(at 210.82 105.41 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "6"
-			(uuid "e2e81653-f07a-4d20-999a-561c33b733b3")
+			(uuid "e2e81653-f07a-4d20-999a-561c33b733b5")
 		)
 		(pin "3"
-			(uuid "790f8817-6a66-4467-9b8c-acbb9fd8db56")
+			(uuid "790f8817-6a66-4467-9b8c-acbb9fd8db58")
 		)
 		(pin "5"
-			(uuid "51a2f459-e6a5-4136-92ea-c52e0884dbd7")
+			(uuid "51a2f459-e6a5-4136-92ea-c52e0884dbd9")
 		)
 		(pin "4"
-			(uuid "0a692e97-937c-4501-bbe5-ec95ddb0c7aa")
+			(uuid "0a692e97-937c-4501-bbe5-ec95ddb0c7ac")
 		)
 		(pin "2"
-			(uuid "6d64a29b-06e1-46d6-9195-790df2f5145f")
+			(uuid "6d64a29b-06e1-46d6-9195-790df2f51461")
 		)
 		(pin "1"
-			(uuid "d21f5251-1601-441f-9999-c8f21a8d8227")
+			(uuid "d21f5251-1601-441f-9999-c8f21a8d8229")
 		)
 		(instances
 			(project "Interface"
@@ -19223,6 +20396,17 @@
 			)
 		)
 		(property "Description" "Resistor"
+			(at 215.9 191.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Power" "125mW"
 			(at 215.9 191.77 0)
 			(hide yes)
 			(show_name no)
@@ -19393,32 +20577,43 @@
 				)
 			)
 		)
+		(property "Power" "125mW"
+			(at 38.1 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "5"
-			(uuid "92c84d54-0466-4b41-b1df-e92c727b83e3")
+			(uuid "92c84d54-0466-4b41-b1df-e92c727b83e7")
 		)
 		(pin "1"
-			(uuid "68b598ad-8fbe-418b-b9e5-3390540d65d1")
+			(uuid "68b598ad-8fbe-418b-b9e5-3390540d65d5")
 		)
 		(pin "6"
-			(uuid "79f654ab-265a-4226-8f00-5f948adedec3")
+			(uuid "79f654ab-265a-4226-8f00-5f948adedec7")
 		)
 		(pin "2"
-			(uuid "f0f6fde7-90bf-4164-b716-04b1a97fbf33")
+			(uuid "f0f6fde7-90bf-4164-b716-04b1a97fbf37")
 		)
 		(pin "8"
-			(uuid "86baddbe-8d42-47c6-8ac2-04bba53a467a")
+			(uuid "86baddbe-8d42-47c6-8ac2-04bba53a467e")
 		)
 		(pin "3"
-			(uuid "cd5333a0-3a11-4720-a4da-b1384b7e6625")
+			(uuid "cd5333a0-3a11-4720-a4da-b1384b7e6629")
 		)
 		(pin "4"
-			(uuid "e2d7d0e1-9408-4eb5-8241-c02c8351b9f3")
+			(uuid "e2d7d0e1-9408-4eb5-8241-c02c8351b9f7")
 		)
 		(pin "7"
-			(uuid "cd3d975b-d1f3-407e-9592-a521c54e0c1f")
+			(uuid "cd3d975b-d1f3-407e-9592-a521c54e0c23")
 		)
 		(pin "9"
-			(uuid "d2b8d6c4-d89e-414d-ac54-1cf81c977c98")
+			(uuid "d2b8d6c4-d89e-414d-ac54-1cf81c977c9c")
 		)
 		(instances
 			(project "Interface"
@@ -19486,6 +20681,17 @@
 			)
 		)
 		(property "Description" "N-MOSFET transistor, gate/drain/source"
+			(at 101.6 137.16 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Voltage" "100V"
 			(at 101.6 137.16 0)
 			(hide yes)
 			(show_name no)
@@ -19750,7 +20956,7 @@
 	)
 	(symbol
 		(lib_id "power:PWR_FLAG")
-		(at 36.83 214.63 270)
+		(at 39.37 214.63 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -19761,7 +20967,7 @@
 		(fields_autoplaced yes)
 		(uuid "a86a97a1-5e35-4669-b48f-bbde53fa3cc2")
 		(property "Reference" "#FLG01"
-			(at 38.735 214.63 0)
+			(at 41.275 214.63 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19772,7 +20978,7 @@
 			)
 		)
 		(property "Value" "PWR_FLAG"
-			(at 40.005 214.63 90)
+			(at 42.545 214.63 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -19783,7 +20989,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 36.83 214.63 0)
+			(at 39.37 214.63 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19794,7 +21000,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 36.83 214.63 0)
+			(at 39.37 214.63 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19805,7 +21011,7 @@
 			)
 		)
 		(property "Description" "Special symbol for telling ERC where power comes from"
-			(at 36.83 214.63 0)
+			(at 39.37 214.63 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19915,7 +21121,6 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "ace1cd0a-1f9c-497f-b0af-ce1919e48eee")
 		(property "Reference" "D3"
 			(at 285.4325 74.5955 0)
@@ -19927,7 +21132,7 @@
 				)
 			)
 		)
-		(property "Value" "60V/3A"
+		(property "Value" "SB360"
 			(at 285.4325 77.0198 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19960,6 +21165,38 @@
 			)
 		)
 		(property "Description" "Schottky diode"
+			(at 285.75 80.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Voltage" "60V"
+			(at 290.322 76.962 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Power" ""
+			(at 285.75 80.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Dielectric" ""
 			(at 285.75 80.01 0)
 			(hide yes)
 			(show_name no)
@@ -20052,32 +21289,43 @@
 				)
 			)
 		)
+		(property "Power" "125mW"
+			(at 95.25 142.24 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "5"
-			(uuid "92c84d54-0466-4b41-b1df-e92c727b83e3")
+			(uuid "92c84d54-0466-4b41-b1df-e92c727b83e8")
 		)
 		(pin "1"
-			(uuid "68b598ad-8fbe-418b-b9e5-3390540d65d1")
+			(uuid "68b598ad-8fbe-418b-b9e5-3390540d65d6")
 		)
 		(pin "6"
-			(uuid "79f654ab-265a-4226-8f00-5f948adedec3")
+			(uuid "79f654ab-265a-4226-8f00-5f948adedec8")
 		)
 		(pin "2"
-			(uuid "f0f6fde7-90bf-4164-b716-04b1a97fbf33")
+			(uuid "f0f6fde7-90bf-4164-b716-04b1a97fbf38")
 		)
 		(pin "8"
-			(uuid "86baddbe-8d42-47c6-8ac2-04bba53a467a")
+			(uuid "86baddbe-8d42-47c6-8ac2-04bba53a467f")
 		)
 		(pin "3"
-			(uuid "cd5333a0-3a11-4720-a4da-b1384b7e6625")
+			(uuid "cd5333a0-3a11-4720-a4da-b1384b7e662a")
 		)
 		(pin "4"
-			(uuid "e2d7d0e1-9408-4eb5-8241-c02c8351b9f3")
+			(uuid "e2d7d0e1-9408-4eb5-8241-c02c8351b9f8")
 		)
 		(pin "7"
-			(uuid "cd3d975b-d1f3-407e-9592-a521c54e0c1f")
+			(uuid "cd3d975b-d1f3-407e-9592-a521c54e0c24")
 		)
 		(pin "9"
-			(uuid "d2b8d6c4-d89e-414d-ac54-1cf81c977c98")
+			(uuid "d2b8d6c4-d89e-414d-ac54-1cf81c977c9d")
 		)
 		(instances
 			(project "Interface"
@@ -20231,29 +21479,40 @@
 				)
 			)
 		)
+		(property "Power" "125mW"
+			(at 138.43 72.39 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "7"
-			(uuid "d3cfe5ff-573e-41b7-a205-edf3fab6561d")
+			(uuid "d3cfe5ff-573e-41b7-a205-edf3fab6561f")
 		)
 		(pin "3"
-			(uuid "8241b9c2-35fb-49df-9636-04245722cec4")
+			(uuid "8241b9c2-35fb-49df-9636-04245722cec6")
 		)
 		(pin "4"
-			(uuid "991f1515-db85-43c6-9068-980d8d9d6954")
+			(uuid "991f1515-db85-43c6-9068-980d8d9d6956")
 		)
 		(pin "2"
-			(uuid "4b00d85a-1731-4101-be4a-32207fa0aff7")
+			(uuid "4b00d85a-1731-4101-be4a-32207fa0aff9")
 		)
 		(pin "5"
-			(uuid "140ec391-9bf5-4dfe-b686-290fdb8a489a")
+			(uuid "140ec391-9bf5-4dfe-b686-290fdb8a489c")
 		)
 		(pin "6"
-			(uuid "87584ec6-f7ed-4720-bb9f-4466f89028f6")
+			(uuid "87584ec6-f7ed-4720-bb9f-4466f89028f8")
 		)
 		(pin "8"
-			(uuid "f50c7731-bf63-48da-8667-a7041d7c7029")
+			(uuid "f50c7731-bf63-48da-8667-a7041d7c702b")
 		)
 		(pin "1"
-			(uuid "7efe6896-2b84-4902-a64b-67e6f4963a39")
+			(uuid "7efe6896-2b84-4902-a64b-67e6f4963a3b")
 		)
 		(instances
 			(project "Interface"
@@ -20331,23 +21590,34 @@
 				)
 			)
 		)
+		(property "Power" "125mW"
+			(at 143.51 110.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
-			(uuid "c8211708-e6b3-40c3-8628-1456bfd32e5a")
+			(uuid "c8211708-e6b3-40c3-8628-1456bfd32e5d")
 		)
 		(pin "1"
-			(uuid "95a70fa7-d2c4-470b-a39c-35978ad72ad7")
+			(uuid "95a70fa7-d2c4-470b-a39c-35978ad72ada")
 		)
 		(pin "3"
-			(uuid "0205484f-5b71-4213-9f3d-e445afb98657")
+			(uuid "0205484f-5b71-4213-9f3d-e445afb9865a")
 		)
 		(pin "6"
-			(uuid "8e202151-8fd9-497c-9516-3f5d11b5d04d")
+			(uuid "8e202151-8fd9-497c-9516-3f5d11b5d050")
 		)
 		(pin "4"
-			(uuid "103a8af8-7e9c-4b51-a081-5522b8e507e4")
+			(uuid "103a8af8-7e9c-4b51-a081-5522b8e507e7")
 		)
 		(pin "5"
-			(uuid "c2c7da1a-9150-43ca-b954-cde3a88d7276")
+			(uuid "c2c7da1a-9150-43ca-b954-cde3a88d7279")
 		)
 		(instances
 			(project "Interface"
@@ -20437,85 +21707,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector_Generic:Conn_01x02")
-		(at 29.21 217.17 180)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "bac09fa1-4a0c-4a7f-a368-d278d6e07c85")
-		(property "Reference" "J1"
-			(at 29.21 210.312 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "Power In"
-			(at 29.21 211.6398 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Connector_Wire:SolderWire-0.25sqmm_1x02_P4.2mm_D0.65mm_OD1.7mm"
-			(at 29.21 217.17 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 29.21 217.17 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
-			(at 29.21 217.17 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "74c94f48-29e0-434e-8da8-ab994c1e79a8")
-		)
-		(pin "2"
-			(uuid "10a95b80-77e7-4252-bf62-eebfd7760049")
-		)
-		(instances
-			(project "Interface"
-				(path "/034a0452-4afb-46f9-9a89-048fb002831a"
-					(reference "J1")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Device:R_Network08_Split")
 		(at 95.25 43.18 180)
 		(unit 4)
@@ -20582,32 +21773,43 @@
 				)
 			)
 		)
+		(property "Power" "125mW"
+			(at 95.25 43.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "5"
-			(uuid "92c84d54-0466-4b41-b1df-e92c727b83e3")
+			(uuid "92c84d54-0466-4b41-b1df-e92c727b83e9")
 		)
 		(pin "1"
-			(uuid "68b598ad-8fbe-418b-b9e5-3390540d65d1")
+			(uuid "68b598ad-8fbe-418b-b9e5-3390540d65d7")
 		)
 		(pin "6"
-			(uuid "79f654ab-265a-4226-8f00-5f948adedec3")
+			(uuid "79f654ab-265a-4226-8f00-5f948adedec9")
 		)
 		(pin "2"
-			(uuid "f0f6fde7-90bf-4164-b716-04b1a97fbf33")
+			(uuid "f0f6fde7-90bf-4164-b716-04b1a97fbf39")
 		)
 		(pin "8"
-			(uuid "86baddbe-8d42-47c6-8ac2-04bba53a467a")
+			(uuid "86baddbe-8d42-47c6-8ac2-04bba53a4680")
 		)
 		(pin "3"
-			(uuid "cd5333a0-3a11-4720-a4da-b1384b7e6625")
+			(uuid "cd5333a0-3a11-4720-a4da-b1384b7e662b")
 		)
 		(pin "4"
-			(uuid "e2d7d0e1-9408-4eb5-8241-c02c8351b9f3")
+			(uuid "e2d7d0e1-9408-4eb5-8241-c02c8351b9f9")
 		)
 		(pin "7"
-			(uuid "cd3d975b-d1f3-407e-9592-a521c54e0c1f")
+			(uuid "cd3d975b-d1f3-407e-9592-a521c54e0c25")
 		)
 		(pin "9"
-			(uuid "d2b8d6c4-d89e-414d-ac54-1cf81c977c98")
+			(uuid "d2b8d6c4-d89e-414d-ac54-1cf81c977c9e")
 		)
 		(instances
 			(project "Interface"
@@ -20630,7 +21832,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "bb14e310-a29e-47cd-87e3-a2bc8834cb5a")
-		(property "Reference" "#PWR07"
+		(property "Reference" "#PWR05"
 			(at 38.1 121.92 0)
 			(hide yes)
 			(show_name no)
@@ -20690,7 +21892,7 @@
 		(instances
 			(project "Interface"
 				(path "/034a0452-4afb-46f9-9a89-048fb002831a"
-					(reference "#PWR07")
+					(reference "#PWR05")
 					(unit 1)
 				)
 			)
@@ -20839,29 +22041,40 @@
 				)
 			)
 		)
+		(property "Power" "125mW"
+			(at 90.17 104.14 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
-			(uuid "eb5435b3-c972-4173-ac20-a6783f49f099")
+			(uuid "eb5435b3-c972-4173-ac20-a6783f49f09b")
 		)
 		(pin "6"
-			(uuid "b59136db-52af-4187-a6f0-95491d286642")
+			(uuid "b59136db-52af-4187-a6f0-95491d286644")
 		)
 		(pin "8"
-			(uuid "82f10e1b-3671-4465-a06e-c31f3073f33b")
+			(uuid "82f10e1b-3671-4465-a06e-c31f3073f33d")
 		)
 		(pin "3"
-			(uuid "8ea86bc8-21ab-4d94-90cd-2496553b9f2c")
+			(uuid "8ea86bc8-21ab-4d94-90cd-2496553b9f2e")
 		)
 		(pin "4"
-			(uuid "b8c80e4f-ba0b-4372-87ee-b9d3dab7a212")
+			(uuid "b8c80e4f-ba0b-4372-87ee-b9d3dab7a214")
 		)
 		(pin "7"
-			(uuid "d7023668-2382-4c82-8f49-26a79ef5e866")
+			(uuid "d7023668-2382-4c82-8f49-26a79ef5e868")
 		)
 		(pin "5"
-			(uuid "a9d816f2-d34d-4c87-a237-3fddad42ca0d")
+			(uuid "a9d816f2-d34d-4c87-a237-3fddad42ca0f")
 		)
 		(pin "2"
-			(uuid "e69a009b-4eef-47dc-8267-c60717cd47f5")
+			(uuid "e69a009b-4eef-47dc-8267-c60717cd47f7")
 		)
 		(instances
 			(project "Interface"
@@ -20929,6 +22142,17 @@
 			)
 		)
 		(property "Description" "N-MOSFET transistor, gate/drain/source"
+			(at 160.02 39.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Voltage" "100V"
 			(at 160.02 39.37 0)
 			(hide yes)
 			(show_name no)
@@ -21194,32 +22418,43 @@
 				)
 			)
 		)
+		(property "Power" "125mW"
+			(at 224.79 93.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
-			(uuid "5b74f031-d01c-48e1-a2b3-050f45adbf8a")
+			(uuid "5b74f031-d01c-48e1-a2b3-050f45adbf8e")
 		)
 		(pin "3"
-			(uuid "fc8a0055-2895-42b7-a573-05fce971e191")
+			(uuid "fc8a0055-2895-42b7-a573-05fce971e195")
 		)
 		(pin "7"
-			(uuid "0f7808d7-0d9c-4c8c-a919-7f407bfab577")
+			(uuid "0f7808d7-0d9c-4c8c-a919-7f407bfab57b")
 		)
 		(pin "4"
-			(uuid "e67978f9-5ccb-4804-a6a0-7194d999fb50")
+			(uuid "e67978f9-5ccb-4804-a6a0-7194d999fb54")
 		)
 		(pin "5"
-			(uuid "095253c0-b183-43ea-b3b1-bd1e3b19abe8")
+			(uuid "095253c0-b183-43ea-b3b1-bd1e3b19abec")
 		)
 		(pin "6"
-			(uuid "46124f5a-f80c-4f93-9a2e-710ab18a7bef")
+			(uuid "46124f5a-f80c-4f93-9a2e-710ab18a7bf3")
 		)
 		(pin "8"
-			(uuid "aa93af64-208d-4298-931f-01ce8a23edd1")
+			(uuid "aa93af64-208d-4298-931f-01ce8a23edd5")
 		)
 		(pin "9"
-			(uuid "9efc676f-1799-4a55-9b57-ce258ef8d6f1")
+			(uuid "9efc676f-1799-4a55-9b57-ce258ef8d6f5")
 		)
 		(pin "2"
-			(uuid "6c4ba728-2ce1-4255-b366-fb00d89a18de")
+			(uuid "6c4ba728-2ce1-4255-b366-fb00d89a18e2")
 		)
 		(instances
 			(project "Interface"
@@ -21240,7 +22475,6 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "c28e0bfd-91d7-4bea-b779-e974c1a7fb43")
 		(property "Reference" "C7"
 			(at 259.461 37.2688 0)
@@ -21297,6 +22531,39 @@
 				)
 			)
 		)
+		(property "Voltage" "63V"
+			(at 259.334 41.91 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Power" ""
+			(at 256.54 39.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Dielectric" ""
+			(at 256.54 39.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "a8b2e24c-f063-4183-b102-2648902c742e")
 		)
@@ -21322,7 +22589,6 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "c381a5e2-21b1-4be5-aef6-8dec99224636")
 		(property "Reference" "C10"
 			(at 259.461 121.0888 0)
@@ -21379,6 +22645,39 @@
 				)
 			)
 		)
+		(property "Voltage" "63V"
+			(at 259.334 125.73 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Power" ""
+			(at 256.54 123.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Dielectric" ""
+			(at 256.54 123.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "bfde9b82-7f3e-4adc-9037-d62d801e33b7")
 		)
@@ -21404,7 +22703,6 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "c5a61d3d-4d73-429e-a716-0b2aa6489630")
 		(property "Reference" "C9"
 			(at 259.461 93.1488 0)
@@ -21451,6 +22749,39 @@
 			)
 		)
 		(property "Description" "Polarized capacitor"
+			(at 256.54 95.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Voltage" "63V"
+			(at 259.334 97.79 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Power" ""
+			(at 256.54 95.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Dielectric" ""
 			(at 256.54 95.25 0)
 			(hide yes)
 			(show_name no)
@@ -21541,29 +22872,40 @@
 				)
 			)
 		)
+		(property "Power" "125mW"
+			(at 138.43 138.43 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "7"
-			(uuid "d3cfe5ff-573e-41b7-a205-edf3fab6561d")
+			(uuid "d3cfe5ff-573e-41b7-a205-edf3fab65620")
 		)
 		(pin "3"
-			(uuid "8241b9c2-35fb-49df-9636-04245722cec4")
+			(uuid "8241b9c2-35fb-49df-9636-04245722cec7")
 		)
 		(pin "4"
-			(uuid "991f1515-db85-43c6-9068-980d8d9d6954")
+			(uuid "991f1515-db85-43c6-9068-980d8d9d6957")
 		)
 		(pin "2"
-			(uuid "4b00d85a-1731-4101-be4a-32207fa0aff7")
+			(uuid "4b00d85a-1731-4101-be4a-32207fa0affa")
 		)
 		(pin "5"
-			(uuid "140ec391-9bf5-4dfe-b686-290fdb8a489a")
+			(uuid "140ec391-9bf5-4dfe-b686-290fdb8a489d")
 		)
 		(pin "6"
-			(uuid "87584ec6-f7ed-4720-bb9f-4466f89028f6")
+			(uuid "87584ec6-f7ed-4720-bb9f-4466f89028f9")
 		)
 		(pin "8"
-			(uuid "f50c7731-bf63-48da-8667-a7041d7c7029")
+			(uuid "f50c7731-bf63-48da-8667-a7041d7c702c")
 		)
 		(pin "1"
-			(uuid "7efe6896-2b84-4902-a64b-67e6f4963a39")
+			(uuid "7efe6896-2b84-4902-a64b-67e6f4963a3c")
 		)
 		(instances
 			(project "Interface"
@@ -21641,20 +22983,31 @@
 				)
 			)
 		)
+		(property "Power" "125mW"
+			(at 217.17 44.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
-			(uuid "b1b1da15-b2bc-4026-b6a7-87db0d2cdde0")
+			(uuid "b1b1da15-b2bc-4026-b6a7-87db0d2cdde3")
 		)
 		(pin "2"
-			(uuid "85c3a5e7-39e1-48d1-853a-c9d915ef3805")
+			(uuid "85c3a5e7-39e1-48d1-853a-c9d915ef3808")
 		)
 		(pin "3"
-			(uuid "2d376ad9-723e-4aa3-8cc7-75e367b7f95f")
+			(uuid "2d376ad9-723e-4aa3-8cc7-75e367b7f962")
 		)
 		(pin "4"
-			(uuid "42378168-b585-4b82-b91d-43d7801b20a2")
+			(uuid "42378168-b585-4b82-b91d-43d7801b20a5")
 		)
 		(pin "5"
-			(uuid "5adb52d0-73b8-40b3-aa68-16a876c81230")
+			(uuid "5adb52d0-73b8-40b3-aa68-16a876c81233")
 		)
 		(instances
 			(project "Interface"
@@ -21808,29 +23161,40 @@
 				)
 			)
 		)
+		(property "Power" "125mW"
+			(at 90.17 38.1 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "6"
-			(uuid "9c48f9d6-a477-4cb3-9777-0a304d4ec332")
+			(uuid "9c48f9d6-a477-4cb3-9777-0a304d4ec334")
 		)
 		(pin "4"
-			(uuid "cb69f202-10e9-450a-9162-4534199d62f3")
+			(uuid "cb69f202-10e9-450a-9162-4534199d62f5")
 		)
 		(pin "5"
-			(uuid "02c3eb98-bd2e-4115-a7a1-3e7ccac47f84")
+			(uuid "02c3eb98-bd2e-4115-a7a1-3e7ccac47f86")
 		)
 		(pin "7"
-			(uuid "33d18499-d020-4ea2-84a5-e91e77c2c809")
+			(uuid "33d18499-d020-4ea2-84a5-e91e77c2c80b")
 		)
 		(pin "8"
-			(uuid "b616d5ac-46a9-49b9-93d8-2745843242f3")
+			(uuid "b616d5ac-46a9-49b9-93d8-2745843242f5")
 		)
 		(pin "3"
-			(uuid "4c6dd7bc-3a68-4952-9b7a-0e53d0ebaa1a")
+			(uuid "4c6dd7bc-3a68-4952-9b7a-0e53d0ebaa1c")
 		)
 		(pin "2"
-			(uuid "190c00ea-7799-429a-b73b-7ed35d5599a8")
+			(uuid "190c00ea-7799-429a-b73b-7ed35d5599aa")
 		)
 		(pin "1"
-			(uuid "a1f831e6-ef67-42e7-bec1-022529e0993a")
+			(uuid "a1f831e6-ef67-42e7-bec1-022529e0993c")
 		)
 		(instances
 			(project "Interface"
@@ -22007,7 +23371,7 @@
 	)
 	(symbol
 		(lib_id "Device:C_Polarized")
-		(at 317.5 39.37 0)
+		(at 317.5 123.19 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -22015,10 +23379,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "d33d9cbd-7760-4614-b3e0-1e46ea48ed6a")
-		(property "Reference" "C19"
-			(at 320.421 37.2688 0)
+		(property "Reference" "C22"
+			(at 320.421 121.0888 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -22029,7 +23392,7 @@
 			)
 		)
 		(property "Value" "330u"
-			(at 320.421 39.6931 0)
+			(at 320.421 123.5131 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -22040,7 +23403,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_THT:CP_Radial_D12.5mm_P5.00mm"
-			(at 318.4652 43.18 0)
+			(at 318.4652 127 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22051,7 +23414,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 317.5 39.37 0)
+			(at 317.5 123.19 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22062,7 +23425,40 @@
 			)
 		)
 		(property "Description" "Polarized capacitor"
-			(at 317.5 39.37 0)
+			(at 317.5 123.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Voltage" "63V"
+			(at 320.294 125.73 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Power" ""
+			(at 317.5 123.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Dielectric" ""
+			(at 317.5 123.19 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22081,7 +23477,7 @@
 		(instances
 			(project "Interface"
 				(path "/034a0452-4afb-46f9-9a89-048fb002831a"
-					(reference "C19")
+					(reference "C22")
 					(unit 1)
 				)
 			)
@@ -22097,7 +23493,6 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "d610119b-7bd0-4fe8-bacc-fa0934e1e492")
 		(property "Reference" "C14"
 			(at 269.621 121.9778 0)
@@ -22144,6 +23539,39 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
+			(at 266.7 123.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Dielectric" "X7R"
+			(at 266.7 123.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Voltage" "100V"
+			(at 269.494 126.746 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Power" ""
 			(at 266.7 123.19 0)
 			(hide yes)
 			(show_name no)
@@ -22392,32 +23820,43 @@
 				)
 			)
 		)
+		(property "Power" "125mW"
+			(at 162.56 27.94 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
-			(uuid "5b74f031-d01c-48e1-a2b3-050f45adbf8a")
+			(uuid "5b74f031-d01c-48e1-a2b3-050f45adbf8f")
 		)
 		(pin "3"
-			(uuid "fc8a0055-2895-42b7-a573-05fce971e191")
+			(uuid "fc8a0055-2895-42b7-a573-05fce971e196")
 		)
 		(pin "7"
-			(uuid "0f7808d7-0d9c-4c8c-a919-7f407bfab577")
+			(uuid "0f7808d7-0d9c-4c8c-a919-7f407bfab57c")
 		)
 		(pin "4"
-			(uuid "e67978f9-5ccb-4804-a6a0-7194d999fb50")
+			(uuid "e67978f9-5ccb-4804-a6a0-7194d999fb55")
 		)
 		(pin "5"
-			(uuid "095253c0-b183-43ea-b3b1-bd1e3b19abe8")
+			(uuid "095253c0-b183-43ea-b3b1-bd1e3b19abed")
 		)
 		(pin "6"
-			(uuid "46124f5a-f80c-4f93-9a2e-710ab18a7bef")
+			(uuid "46124f5a-f80c-4f93-9a2e-710ab18a7bf4")
 		)
 		(pin "8"
-			(uuid "aa93af64-208d-4298-931f-01ce8a23edd1")
+			(uuid "aa93af64-208d-4298-931f-01ce8a23edd6")
 		)
 		(pin "9"
-			(uuid "9efc676f-1799-4a55-9b57-ce258ef8d6f1")
+			(uuid "9efc676f-1799-4a55-9b57-ce258ef8d6f6")
 		)
 		(pin "2"
-			(uuid "6c4ba728-2ce1-4255-b366-fb00d89a18de")
+			(uuid "6c4ba728-2ce1-4255-b366-fb00d89a18e3")
 		)
 		(instances
 			(project "Interface"
@@ -22495,20 +23934,31 @@
 				)
 			)
 		)
+		(property "Power" "125mW"
+			(at 48.26 59.69 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
-			(uuid "89931d10-b955-4e2c-a6bf-8981bd32936d")
+			(uuid "89931d10-b955-4e2c-a6bf-8981bd32936f")
 		)
 		(pin "3"
-			(uuid "f804eb98-09fd-468b-ac98-94d6257b1c37")
+			(uuid "f804eb98-09fd-468b-ac98-94d6257b1c39")
 		)
 		(pin "5"
-			(uuid "ca43e4f7-e63c-4a17-865d-aa17b3eba9c7")
+			(uuid "ca43e4f7-e63c-4a17-865d-aa17b3eba9c9")
 		)
 		(pin "1"
-			(uuid "a740a36f-23bd-42b1-9148-aefaf0bfecab")
+			(uuid "a740a36f-23bd-42b1-9148-aefaf0bfecad")
 		)
 		(pin "4"
-			(uuid "239f5d86-d579-404d-85e0-c2de7966a0c4")
+			(uuid "239f5d86-d579-404d-85e0-c2de7966a0c6")
 		)
 		(instances
 			(project "Interface"
@@ -22586,6 +24036,17 @@
 				)
 			)
 		)
+		(property "Power" "125mW"
+			(at 224.79 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "610242ea-247f-4d4c-98f9-6c78beedb87d")
 		)
@@ -22611,7 +24072,6 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "e1517e36-294c-4943-ada4-c8b9a805db54")
 		(property "Reference" "D4"
 			(at 285.4325 102.5355 0)
@@ -22623,7 +24083,7 @@
 				)
 			)
 		)
-		(property "Value" "60V/3A"
+		(property "Value" "SB360"
 			(at 285.4325 104.9598 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22656,6 +24116,38 @@
 			)
 		)
 		(property "Description" "Schottky diode"
+			(at 285.75 107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Voltage" "60V"
+			(at 290.576 104.902 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Power" ""
+			(at 285.75 107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Dielectric" ""
 			(at 285.75 107.95 0)
 			(hide yes)
 			(show_name no)
@@ -22748,32 +24240,43 @@
 				)
 			)
 		)
+		(property "Power" "125mW"
+			(at 95.25 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "5"
-			(uuid "92c84d54-0466-4b41-b1df-e92c727b83e3")
+			(uuid "92c84d54-0466-4b41-b1df-e92c727b83ea")
 		)
 		(pin "1"
-			(uuid "68b598ad-8fbe-418b-b9e5-3390540d65d1")
+			(uuid "68b598ad-8fbe-418b-b9e5-3390540d65d8")
 		)
 		(pin "6"
-			(uuid "79f654ab-265a-4226-8f00-5f948adedec3")
+			(uuid "79f654ab-265a-4226-8f00-5f948adedeca")
 		)
 		(pin "2"
-			(uuid "f0f6fde7-90bf-4164-b716-04b1a97fbf33")
+			(uuid "f0f6fde7-90bf-4164-b716-04b1a97fbf3a")
 		)
 		(pin "8"
-			(uuid "86baddbe-8d42-47c6-8ac2-04bba53a467a")
+			(uuid "86baddbe-8d42-47c6-8ac2-04bba53a4681")
 		)
 		(pin "3"
-			(uuid "cd5333a0-3a11-4720-a4da-b1384b7e6625")
+			(uuid "cd5333a0-3a11-4720-a4da-b1384b7e662c")
 		)
 		(pin "4"
-			(uuid "e2d7d0e1-9408-4eb5-8241-c02c8351b9f3")
+			(uuid "e2d7d0e1-9408-4eb5-8241-c02c8351b9fa")
 		)
 		(pin "7"
-			(uuid "cd3d975b-d1f3-407e-9592-a521c54e0c1f")
+			(uuid "cd3d975b-d1f3-407e-9592-a521c54e0c26")
 		)
 		(pin "9"
-			(uuid "d2b8d6c4-d89e-414d-ac54-1cf81c977c98")
+			(uuid "d2b8d6c4-d89e-414d-ac54-1cf81c977c9f")
 		)
 		(instances
 			(project "Interface"
@@ -22950,7 +24453,6 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "e3deeeea-bab2-4bed-b866-56b1d5e43fbe")
 		(property "Reference" "C16"
 			(at 308.991 66.0978 0)
@@ -22997,6 +24499,39 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
+			(at 306.07 67.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Dielectric" "X7R"
+			(at 306.07 67.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Voltage" "100V"
+			(at 308.864 70.866 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Power" ""
 			(at 306.07 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -23245,23 +24780,34 @@
 				)
 			)
 		)
+		(property "Power" "125mW"
+			(at 143.51 176.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
-			(uuid "c8211708-e6b3-40c3-8628-1456bfd32e5a")
+			(uuid "c8211708-e6b3-40c3-8628-1456bfd32e5e")
 		)
 		(pin "1"
-			(uuid "95a70fa7-d2c4-470b-a39c-35978ad72ad7")
+			(uuid "95a70fa7-d2c4-470b-a39c-35978ad72adb")
 		)
 		(pin "3"
-			(uuid "0205484f-5b71-4213-9f3d-e445afb98657")
+			(uuid "0205484f-5b71-4213-9f3d-e445afb9865b")
 		)
 		(pin "6"
-			(uuid "8e202151-8fd9-497c-9516-3f5d11b5d04d")
+			(uuid "8e202151-8fd9-497c-9516-3f5d11b5d051")
 		)
 		(pin "4"
-			(uuid "103a8af8-7e9c-4b51-a081-5522b8e507e4")
+			(uuid "103a8af8-7e9c-4b51-a081-5522b8e507e8")
 		)
 		(pin "5"
-			(uuid "c2c7da1a-9150-43ca-b954-cde3a88d7276")
+			(uuid "c2c7da1a-9150-43ca-b954-cde3a88d727a")
 		)
 		(instances
 			(project "Interface"
@@ -23417,32 +24963,43 @@
 				)
 			)
 		)
+		(property "Power" "125mW"
+			(at 162.56 93.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
-			(uuid "5b74f031-d01c-48e1-a2b3-050f45adbf8a")
+			(uuid "5b74f031-d01c-48e1-a2b3-050f45adbf90")
 		)
 		(pin "3"
-			(uuid "fc8a0055-2895-42b7-a573-05fce971e191")
+			(uuid "fc8a0055-2895-42b7-a573-05fce971e197")
 		)
 		(pin "7"
-			(uuid "0f7808d7-0d9c-4c8c-a919-7f407bfab577")
+			(uuid "0f7808d7-0d9c-4c8c-a919-7f407bfab57d")
 		)
 		(pin "4"
-			(uuid "e67978f9-5ccb-4804-a6a0-7194d999fb50")
+			(uuid "e67978f9-5ccb-4804-a6a0-7194d999fb56")
 		)
 		(pin "5"
-			(uuid "095253c0-b183-43ea-b3b1-bd1e3b19abe8")
+			(uuid "095253c0-b183-43ea-b3b1-bd1e3b19abee")
 		)
 		(pin "6"
-			(uuid "46124f5a-f80c-4f93-9a2e-710ab18a7bef")
+			(uuid "46124f5a-f80c-4f93-9a2e-710ab18a7bf5")
 		)
 		(pin "8"
-			(uuid "aa93af64-208d-4298-931f-01ce8a23edd1")
+			(uuid "aa93af64-208d-4298-931f-01ce8a23edd7")
 		)
 		(pin "9"
-			(uuid "9efc676f-1799-4a55-9b57-ce258ef8d6f1")
+			(uuid "9efc676f-1799-4a55-9b57-ce258ef8d6f7")
 		)
 		(pin "2"
-			(uuid "6c4ba728-2ce1-4255-b366-fb00d89a18de")
+			(uuid "6c4ba728-2ce1-4255-b366-fb00d89a18e4")
 		)
 		(instances
 			(project "Interface"
@@ -23596,29 +25153,40 @@
 				)
 			)
 		)
+		(property "Power" "125mW"
+			(at 90.17 137.16 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
-			(uuid "eb5435b3-c972-4173-ac20-a6783f49f099")
+			(uuid "eb5435b3-c972-4173-ac20-a6783f49f09c")
 		)
 		(pin "6"
-			(uuid "b59136db-52af-4187-a6f0-95491d286642")
+			(uuid "b59136db-52af-4187-a6f0-95491d286645")
 		)
 		(pin "8"
-			(uuid "82f10e1b-3671-4465-a06e-c31f3073f33b")
+			(uuid "82f10e1b-3671-4465-a06e-c31f3073f33e")
 		)
 		(pin "3"
-			(uuid "8ea86bc8-21ab-4d94-90cd-2496553b9f2c")
+			(uuid "8ea86bc8-21ab-4d94-90cd-2496553b9f2f")
 		)
 		(pin "4"
-			(uuid "b8c80e4f-ba0b-4372-87ee-b9d3dab7a212")
+			(uuid "b8c80e4f-ba0b-4372-87ee-b9d3dab7a215")
 		)
 		(pin "7"
-			(uuid "d7023668-2382-4c82-8f49-26a79ef5e866")
+			(uuid "d7023668-2382-4c82-8f49-26a79ef5e869")
 		)
 		(pin "5"
-			(uuid "a9d816f2-d34d-4c87-a237-3fddad42ca0d")
+			(uuid "a9d816f2-d34d-4c87-a237-3fddad42ca10")
 		)
 		(pin "2"
-			(uuid "e69a009b-4eef-47dc-8267-c60717cd47f5")
+			(uuid "e69a009b-4eef-47dc-8267-c60717cd47f8")
 		)
 		(instances
 			(project "Interface"
@@ -23639,7 +25207,6 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "f6265819-7764-4377-8a0c-8805845285af")
 		(property "Reference" "C12"
 			(at 269.621 66.0978 0)
@@ -23686,6 +25253,39 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
+			(at 266.7 67.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Dielectric" "X7R"
+			(at 266.7 67.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Voltage" "100V"
+			(at 269.494 70.866 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Power" ""
 			(at 266.7 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -23767,6 +25367,17 @@
 		)
 		(property "Description" "Resistor"
 			(at 210.82 186.69 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Power" "125mW"
+			(at 210.82 186.69 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23858,32 +25469,43 @@
 				)
 			)
 		)
+		(property "Power" "125mW"
+			(at 224.79 60.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
-			(uuid "5b74f031-d01c-48e1-a2b3-050f45adbf8a")
+			(uuid "5b74f031-d01c-48e1-a2b3-050f45adbf91")
 		)
 		(pin "3"
-			(uuid "fc8a0055-2895-42b7-a573-05fce971e191")
+			(uuid "fc8a0055-2895-42b7-a573-05fce971e198")
 		)
 		(pin "7"
-			(uuid "0f7808d7-0d9c-4c8c-a919-7f407bfab577")
+			(uuid "0f7808d7-0d9c-4c8c-a919-7f407bfab57e")
 		)
 		(pin "4"
-			(uuid "e67978f9-5ccb-4804-a6a0-7194d999fb50")
+			(uuid "e67978f9-5ccb-4804-a6a0-7194d999fb57")
 		)
 		(pin "5"
-			(uuid "095253c0-b183-43ea-b3b1-bd1e3b19abe8")
+			(uuid "095253c0-b183-43ea-b3b1-bd1e3b19abef")
 		)
 		(pin "6"
-			(uuid "46124f5a-f80c-4f93-9a2e-710ab18a7bef")
+			(uuid "46124f5a-f80c-4f93-9a2e-710ab18a7bf6")
 		)
 		(pin "8"
-			(uuid "aa93af64-208d-4298-931f-01ce8a23edd1")
+			(uuid "aa93af64-208d-4298-931f-01ce8a23edd8")
 		)
 		(pin "9"
-			(uuid "9efc676f-1799-4a55-9b57-ce258ef8d6f1")
+			(uuid "9efc676f-1799-4a55-9b57-ce258ef8d6f8")
 		)
 		(pin "2"
-			(uuid "6c4ba728-2ce1-4255-b366-fb00d89a18de")
+			(uuid "6c4ba728-2ce1-4255-b366-fb00d89a18e5")
 		)
 		(instances
 			(project "Interface"
@@ -23961,6 +25583,17 @@
 				)
 			)
 		)
+		(property "Voltage" "100V"
+			(at 222.25 72.39 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "849fea9f-ff12-4c5e-b827-6a9ca2681024")
 		)
@@ -23989,7 +25622,6 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "f98d869e-b9f3-425f-8cdb-252609b360fb")
 		(property "Reference" "C1"
 			(at 156.591 43.2378 0)
@@ -24036,6 +25668,39 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
+			(at 153.67 44.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Dielectric" "X7R"
+			(at 153.67 44.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Voltage" "100V"
+			(at 156.464 48.006 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Power" ""
 			(at 153.67 44.45 0)
 			(hide yes)
 			(show_name no)
@@ -24296,29 +25961,40 @@
 				)
 			)
 		)
+		(property "Power" "125mW"
+			(at 33.02 104.14 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "6"
-			(uuid "9c48f9d6-a477-4cb3-9777-0a304d4ec332")
+			(uuid "9c48f9d6-a477-4cb3-9777-0a304d4ec335")
 		)
 		(pin "4"
-			(uuid "cb69f202-10e9-450a-9162-4534199d62f3")
+			(uuid "cb69f202-10e9-450a-9162-4534199d62f6")
 		)
 		(pin "5"
-			(uuid "02c3eb98-bd2e-4115-a7a1-3e7ccac47f84")
+			(uuid "02c3eb98-bd2e-4115-a7a1-3e7ccac47f87")
 		)
 		(pin "7"
-			(uuid "33d18499-d020-4ea2-84a5-e91e77c2c809")
+			(uuid "33d18499-d020-4ea2-84a5-e91e77c2c80c")
 		)
 		(pin "8"
-			(uuid "b616d5ac-46a9-49b9-93d8-2745843242f3")
+			(uuid "b616d5ac-46a9-49b9-93d8-2745843242f6")
 		)
 		(pin "3"
-			(uuid "4c6dd7bc-3a68-4952-9b7a-0e53d0ebaa1a")
+			(uuid "4c6dd7bc-3a68-4952-9b7a-0e53d0ebaa1d")
 		)
 		(pin "2"
-			(uuid "190c00ea-7799-429a-b73b-7ed35d5599a8")
+			(uuid "190c00ea-7799-429a-b73b-7ed35d5599ab")
 		)
 		(pin "1"
-			(uuid "a1f831e6-ef67-42e7-bec1-022529e0993a")
+			(uuid "a1f831e6-ef67-42e7-bec1-022529e0993d")
 		)
 		(instances
 			(project "Interface"
@@ -24396,20 +26072,31 @@
 				)
 			)
 		)
+		(property "Power" "125mW"
+			(at 49.53 26.67 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
-			(uuid "89931d10-b955-4e2c-a6bf-8981bd32936d")
+			(uuid "89931d10-b955-4e2c-a6bf-8981bd329370")
 		)
 		(pin "3"
-			(uuid "f804eb98-09fd-468b-ac98-94d6257b1c37")
+			(uuid "f804eb98-09fd-468b-ac98-94d6257b1c3a")
 		)
 		(pin "5"
-			(uuid "ca43e4f7-e63c-4a17-865d-aa17b3eba9c7")
+			(uuid "ca43e4f7-e63c-4a17-865d-aa17b3eba9ca")
 		)
 		(pin "1"
-			(uuid "a740a36f-23bd-42b1-9148-aefaf0bfecab")
+			(uuid "a740a36f-23bd-42b1-9148-aefaf0bfecae")
 		)
 		(pin "4"
-			(uuid "239f5d86-d579-404d-85e0-c2de7966a0c4")
+			(uuid "239f5d86-d579-404d-85e0-c2de7966a0c7")
 		)
 		(instances
 			(project "Interface"
@@ -24742,7 +26429,6 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "ffd7d460-af9f-4dda-a4e8-e671c755ca15")
 		(property "Reference" "C11"
 			(at 269.621 38.1578 0)
@@ -24789,6 +26475,39 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
+			(at 266.7 39.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Dielectric" "X7R"
+			(at 266.7 39.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Voltage" "100V"
+			(at 269.494 42.926 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Power" ""
 			(at 266.7 39.37 0)
 			(hide yes)
 			(show_name no)

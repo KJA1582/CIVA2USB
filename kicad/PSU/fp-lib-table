@@ -1,4 +1,7 @@
 (fp_lib_table
 	(version 7)
 	(lib (name "WURTH") (type "KiCad") (uri "${KIPRJMOD}/Heatsink/WURTH.pretty") (options "") (descr ""))
+	(lib (name "REC30K-2405SZ") (type "KiCad") (uri "${KIPRJMOD}/REC30K-2405SZ") (options "") (descr ""))
+	(lib (name "REC30K-2412DZ") (type "KiCad") (uri "${KIPRJMOD}/REC30K-2412DZ") (options "") (descr ""))
+	(lib (name "TO254P483X1016X1944-3B") (type "KiCad") (uri "${KIPRJMOD}/IRLB3813PBF") (options "") (descr ""))
 )

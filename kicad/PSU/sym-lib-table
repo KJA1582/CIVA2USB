@@ -1,0 +1,6 @@
+(sym_lib_table
+	(version 7)
+	(lib (name "REC30K-2405SZ") (type "KiCad") (uri "${KIPRJMOD}/REC30K-2405SZ/REC30K-2405SZ.kicad_sym") (options "") (descr ""))
+	(lib (name "REC30K-2412DZ") (type "KiCad") (uri "${KIPRJMOD}/REC30K-2412DZ/REC30K-2412DZ.kicad_sym") (options "") (descr ""))
+	(lib (name "IRLB3813") (type "KiCad") (uri "${KIPRJMOD}/IRLB3813PBF/IRLB3813.kicad_sym") (options "") (descr ""))
+)

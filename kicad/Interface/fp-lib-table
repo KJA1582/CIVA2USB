@@ -1,0 +1,9 @@
+(fp_lib_table
+	(version 7)
+	(lib (name "Cliff") (type "KiCad") (uri "${KIPRJMOD}/Cliff") (options "") (descr ""))
+	(lib (name "LCA110") (type "KiCad") (uri "${KIPRJMOD}/LCA110") (options "") (descr ""))
+	(lib (name "R-78CK3.3-0.5") (type "KiCad") (uri "${KIPRJMOD}/R-78CK3.3-0.5") (options "") (descr ""))
+	(lib (name "R-78CK12-0.5") (type "KiCad") (uri "${KIPRJMOD}/R-78CK12-0.5") (options "") (descr ""))
+	(lib (name "R-78K5.0-2.0") (type "KiCad") (uri "${KIPRJMOD}/R-78K5.0-2.0") (options "") (descr ""))
+	(lib (name "R-78K12-1.0") (type "KiCad") (uri "${KIPRJMOD}/R-78K12-1.0") (options "") (descr ""))
+)
