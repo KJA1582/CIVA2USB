@@ -1,0 +1,217 @@
+(footprint "Fuse_Littelfuse_473Series"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Fuse, TE5, Littelfuse/Wickmann, No. 460, No560,")
+	(tags "Fuse TE5 Littelfuse/Wickmann No. 460 No560 ")
+	(property "Reference" "REF**"
+		(at 2.65 -2.95 0)
+		(layer "F.SilkS")
+		(uuid "64e7d00e-34a7-4214-a8a8-6e7243ce4fd4")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "Fuse_Littelfuse_473Series"
+		(at 2.35 3.1 0)
+		(layer "F.Fab")
+		(uuid "11c539a6-203e-4c11-aef4-cb9ffec5e156")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "b2be168c-ac25-4650-8a32-3b4d4031e0fd")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "e31e7445-68e4-444a-922d-4bbbb7e82a52")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr through_hole)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start -1.83 -2.12)
+		(end -1.83 2.12)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "0cf9c027-51d9-42f8-8fb5-cf717ed1d27b")
+	)
+	(fp_line
+		(start -1.83 -2.12)
+		(end 10.33 -2.12)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "6e876b6e-2044-4677-8b92-1d5794189ce4")
+	)
+	(fp_line
+		(start 10.33 2.12)
+		(end -1.83 2.12)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "f055a48c-f98a-4509-8a4a-12e0b00ad8ff")
+	)
+	(fp_line
+		(start 10.33 2.12)
+		(end 10.33 -2.12)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "5f773ba4-b7d7-4367-9f65-c0be885984b0")
+	)
+	(fp_line
+		(start -1.96 -2.25)
+		(end -1.96 2.25)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "f9a74323-3ec6-4224-ab1c-6429b67eedf7")
+	)
+	(fp_line
+		(start -1.96 -2.25)
+		(end 10.46 -2.25)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "18a9e5cf-b2fc-488d-955a-36cfb1ccd1f5")
+	)
+	(fp_line
+		(start 10.46 2.25)
+		(end -1.96 2.25)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "0b2f571f-e281-4d60-88ab-ebaebaf0e298")
+	)
+	(fp_line
+		(start 10.46 2.25)
+		(end 10.46 -2.25)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "f608b280-5391-43f1-988c-ee4f7cf486a1")
+	)
+	(fp_line
+		(start -1.71 -2)
+		(end -1.71 2)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "d68b35d8-09c6-4b8a-8c2c-c9e364dd93a1")
+	)
+	(fp_line
+		(start -1.71 2)
+		(end 10.21 2)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "7da46ae4-22ad-44c0-bdc3-975def501843")
+	)
+	(fp_line
+		(start 10.21 -2)
+		(end -1.71 -2)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "2b13dcf6-d68f-4a32-b33e-63874cbc5bfd")
+	)
+	(fp_line
+		(start 10.21 2)
+		(end 10.21 -2)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "f4aeae44-6eb6-43c3-8e65-182a1f4cb9c2")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 2.75 -1.25 0)
+		(layer "F.Fab")
+		(uuid "e312feab-8d9f-46c4-82e0-18234df1d618")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(pad "1" thru_hole circle
+		(at 0 0)
+		(size 2 2)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "8eedaca3-705c-480a-8f28-92d1523460ff")
+	)
+	(pad "2" thru_hole circle
+		(at 8.5 0)
+		(size 2 2)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "c4f123cb-28d3-4a45-8d49-0515e0fc4c70")
+	)
+	(embedded_fonts no)
+	(model "${KIPRJMOD}/047302.5MAT1L/047302.5MRT1L.stp"
+		(offset
+			(xyz 4.25 0 2)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz -0 -0 -0)
+		)
+	)
+)

@@ -2626,6 +2626,269 @@
 			)
 		)
 	)
+	(footprint "047302.5MAT1L:Fuse_Littelfuse_473Series"
+		(layer "F.Cu")
+		(uuid "087946e3-0aa8-4087-a5bb-42adff23bc9e")
+		(at 129.493 148.833)
+		(descr "Fuse, TE5, Littelfuse/Wickmann, No. 460, No560,")
+		(tags "Fuse TE5 Littelfuse/Wickmann No. 460 No560 ")
+		(property "Reference" "F1"
+			(at 2.65 -2.95 0)
+			(layer "F.SilkS")
+			(uuid "2e062dd5-b9c2-4870-872d-97472e712f49")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "Fuse"
+			(at 2.35 3.1 0)
+			(layer "F.Fab")
+			(uuid "d68f7420-2543-472b-84eb-8d2659e48957")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "cea12318-f642-4d22-926f-92c9eecd293f")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "Fuse"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "89bb72e6-b8e3-463f-afe4-ca003ae5f357")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Voltage" ""
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b35664de-3c82-41a2-8c74-10cc408125fa")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Power" ""
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ef34235f-94b3-4594-b418-9e30c295b2e5")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Dielectric" ""
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ae2b0c42-b01e-4620-91f4-92033d390df9")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "*Fuse*")
+		(path "/0b2b5ba1-653b-4cb9-8720-ab7b63715c9b")
+		(sheetname "/")
+		(sheetfile "Interface.kicad_sch")
+		(attr through_hole)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start -1.83 -2.12)
+			(end -1.83 2.12)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "d854c043-3d51-42d9-8380-4cbdb869145a")
+		)
+		(fp_line
+			(start -1.83 -2.12)
+			(end 10.33 -2.12)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "091b73a6-986f-4427-9a6c-aced4db60973")
+		)
+		(fp_line
+			(start 10.33 2.12)
+			(end -1.83 2.12)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "ab316c78-bbe9-4b07-b6e8-f3826823dd8a")
+		)
+		(fp_line
+			(start 10.33 2.12)
+			(end 10.33 -2.12)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "5be0fe58-163b-4664-859c-a0b24eadf6a6")
+		)
+		(fp_line
+			(start -1.96 -2.25)
+			(end -1.96 2.25)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "F.CrtYd")
+			(uuid "c171939c-3f71-416c-a042-52512daecc2e")
+		)
+		(fp_line
+			(start -1.96 -2.25)
+			(end 10.46 -2.25)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "F.CrtYd")
+			(uuid "25934271-ba00-44ad-a105-df4111dfa6b7")
+		)
+		(fp_line
+			(start 10.46 2.25)
+			(end -1.96 2.25)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "F.CrtYd")
+			(uuid "ec6026d9-9d12-4cde-ad09-a6c4804b8c9c")
+		)
+		(fp_line
+			(start 10.46 2.25)
+			(end 10.46 -2.25)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "F.CrtYd")
+			(uuid "b75599a7-c073-4925-9d5d-9fac64a7ce81")
+		)
+		(fp_line
+			(start -1.71 -2)
+			(end -1.71 2)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "e997dd2e-5e3c-4564-80fe-721853b0686a")
+		)
+		(fp_line
+			(start -1.71 2)
+			(end 10.21 2)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "97c5c35b-8a3a-4a22-9d6e-05ea59e9c591")
+		)
+		(fp_line
+			(start 10.21 -2)
+			(end -1.71 -2)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "e54a2073-69e5-4b09-8a51-0b6e1ca537ee")
+		)
+		(fp_line
+			(start 10.21 2)
+			(end 10.21 -2)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "233d5b79-1c0a-436d-b2ee-c41904e49626")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 2.75 -1.25 0)
+			(layer "F.Fab")
+			(uuid "3b9be146-14e7-49b7-a9df-42be6ac98e8d")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(pad "1" thru_hole circle
+			(at 0 0)
+			(size 2 2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "+28V")
+			(pintype "passive")
+			(uuid "eb7d61e4-b186-4146-9db8-a675cef3d1b7")
+		)
+		(pad "2" thru_hole circle
+			(at 8.5 0)
+			(size 2 2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "Net-(F1-Pad2)")
+			(pintype "passive")
+			(uuid "ebe28885-2818-40ce-9153-20ecb2df672e")
+		)
+		(embedded_fonts no)
+		(model "${KIPRJMOD}/047302.5MAT1L/047302.5MRT1L.stp"
+			(offset
+				(xyz 4.25 0 2)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -0 -0 -0)
+			)
+		)
+	)
 	(footprint "Diode_THT:D_DO-201AD_P12.70mm_Horizontal"
 		(layer "F.Cu")
 		(uuid "0e1142cd-3037-4404-8d79-9686c8cc11af")
@@ -18972,7 +19235,7 @@
 			)
 		)
 		(property ki_fp_filters "R?Array?SIP*")
-		(path "/b35116bd-c883-4ad4-b89b-538262d6fb7b")
+		(path "/330f4651-755b-4cfa-a5d9-8b40d67aefa6")
 		(sheetname "/")
 		(sheetfile "Interface.kicad_sch")
 		(units
@@ -19224,7 +19487,7 @@
 			)
 		)
 		(property ki_fp_filters "R?Array?SIP*")
-		(path "/9a0161d2-528f-41d7-8b99-842f78e889c1")
+		(path "/b590a5a0-ead0-48f0-af51-a8e3d1e499fc")
 		(sheetname "/")
 		(sheetfile "Interface.kicad_sch")
 		(units
@@ -24849,7 +25112,7 @@
 			(drill oval 3.4 0.8)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "+28V")
+			(net "Net-(F1-Pad2)")
 			(pintype "passive")
 			(uuid "2882610f-1c6c-4add-8556-ef1e79f0d0aa")
 		)
@@ -24950,7 +25213,7 @@
 			)
 		)
 		(property ki_fp_filters "R?Array?SIP*")
-		(path "/7f56c060-7a53-4230-acf4-c58474ab5947")
+		(path "/4839d4bb-88f4-45f0-a9a8-c0cd1e6c5f1e")
 		(sheetname "/")
 		(sheetfile "Interface.kicad_sch")
 		(units
@@ -26216,7 +26479,7 @@
 			)
 		)
 		(property ki_fp_filters "R?Array?SIP*")
-		(path "/521b4926-2aef-4cc3-97ba-6d8e175bf81b")
+		(path "/cb253b97-07dd-4ace-9efe-913d3dc783e0")
 		(sheetname "/")
 		(sheetfile "Interface.kicad_sch")
 		(units
@@ -29092,7 +29355,7 @@
 			)
 		)
 		(property ki_fp_filters "R?Array?SIP*")
-		(path "/833980d2-f05b-42c1-9a4b-e32bf0ed6409")
+		(path "/f550a99a-efcd-4067-849c-a1bb92eb97b3")
 		(sheetname "/")
 		(sheetfile "Interface.kicad_sch")
 		(units
