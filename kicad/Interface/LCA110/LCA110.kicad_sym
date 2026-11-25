@@ -1,0 +1,250 @@
+
+(kicad_symbol_lib (version 20211014) (generator kicad_symbol_editor)
+  (symbol "LCA110" (pin_names (offset 1.016)) (in_bom yes) (on_board yes)
+    (property "Reference" "K" (id 0) (at -7.62 10.668 0)
+      (effects (font (size 1.27 1.27)) (justify bottom left))
+    )
+    (property "Value" "LCA110" (id 1) (at -7.62 -15.24 0)
+      (effects (font (size 1.27 1.27)) (justify bottom left))
+    )
+    (property "Footprint" "LCA110:RELAY_LCA110" (id 2) (at 0 0 0)
+      (effects (font (size 1.27 1.27)) (justify bottom) hide)
+    )
+    (property "Datasheet" "https://s3.amazonaws.com/snapeda/datasheet/LCA110L_IXYS.pdf" (id 3) (at 0 0 0)
+      (effects (font (size 1.27 1.27)) (justify bottom) hide)
+    )
+    (property "DATASHEET_URL" "https://s3.amazonaws.com/snapeda/datasheet/LCA110L_IXYS.pdf" (id 4) (at 0 0 0)
+      (effects (font (size 1.27 1.27)) (justify bottom) hide)
+    )
+    (property "DESCRIPTION" "Solid State Photo-Coupled Relay (Photorelay) SPST-NO (1 Form A) 6-DIP (0.300\", 7.62mm)" (id 5) (at 0 0 0)
+      (effects (font (size 1.27 1.27)) (justify bottom) hide)
+    )
+    (property "MANUFACTURER" "IXYS Integrated" (id 6) (at 0 0 0)
+      (effects (font (size 1.27 1.27)) (justify bottom) hide)
+    )
+    (property "MAXIMUM_PACKAGE_HEIGHT" "4.064 mm" (id 7) (at 0 0 0)
+      (effects (font (size 1.27 1.27)) (justify bottom) hide)
+    )
+    (property "MPN" "LCA110" (id 8) (at 0 0 0)
+      (effects (font (size 1.27 1.27)) (justify bottom) hide)
+    )
+    (property "PARTREV" "R06" (id 9) (at 0 0 0)
+      (effects (font (size 1.27 1.27)) (justify bottom) hide)
+    )
+    (property "SOURCE_URL" "https://www.snapeda.com/parts/LCA110L/IXYS/view-part/" (id 10) (at 0 0 0)
+      (effects (font (size 1.27 1.27)) (justify bottom) hide)
+    )
+    (property "STANDARD" "Manufacturer Recommendations" (id 11) (at 0 0 0)
+      (effects (font (size 1.27 1.27)) (justify bottom) hide)
+    )
+    (symbol "LCA110_0_0"
+      (polyline
+        (pts (xy -2.54 2.54) (xy -2.54 -2.54)) (stroke (width 0.1524))
+      )
+      (polyline
+        (pts (xy -2.54 -2.54) (xy -7.62 -2.54)) (stroke (width 0.1524))
+      )
+      (polyline
+        (pts (xy -2.54 2.54) (xy -7.62 2.54)) (stroke (width 0.1524))
+      )
+      (polyline
+        (pts (xy 3.302 5.842) (xy 3.302 5.08)) (stroke (width 0.254))
+      )
+      (polyline
+        (pts (xy 3.302 5.08) (xy 3.302 4.318)) (stroke (width 0.254))
+      )
+      (polyline
+        (pts (xy 3.302 8.255) (xy 3.302 7.62)) (stroke (width 0.254))
+      )
+      (polyline
+        (pts (xy 3.302 7.62) (xy 3.302 6.985)) (stroke (width 0.254))
+      )
+      (polyline
+        (pts (xy 3.302 5.08) (xy 5.08 5.08)) (stroke (width 0.1524))
+      )
+      (polyline
+        (pts (xy 5.08 5.08) (xy 5.08 2.54)) (stroke (width 0.1524))
+      )
+      (polyline
+        (pts (xy 3.302 3.175) (xy 3.302 2.54)) (stroke (width 0.254))
+      )
+      (polyline
+        (pts (xy 3.302 2.54) (xy 3.302 1.905)) (stroke (width 0.254))
+      )
+      (polyline
+        (pts (xy 2.54 7.62) (xy 2.54 5.08)) (stroke (width 0.254))
+      )
+      (polyline
+        (pts (xy 2.54 5.08) (xy 2.54 2.54)) (stroke (width 0.254))
+      )
+      (polyline
+        (pts (xy 5.08 2.54) (xy 3.302 2.54)) (stroke (width 0.1524))
+      )
+      (polyline
+        (pts
+          (xy 3.556 5.08)
+          (xy 4.572 5.842)
+          (xy 4.572 4.318)
+          (xy 3.556 5.08)
+        )
+        (stroke (width 0.1524)) (fill (type outline))
+      )
+      (polyline
+        (pts (xy 7.62 7.62) (xy 3.302 7.62)) (stroke (width 0.1524))
+      )
+      (polyline
+        (pts (xy 3.302 -4.318) (xy 3.302 -5.08)) (stroke (width 0.254))
+      )
+      (polyline
+        (pts (xy 3.302 -5.08) (xy 3.302 -5.842)) (stroke (width 0.254))
+      )
+      (polyline
+        (pts (xy 3.302 -1.905) (xy 3.302 -2.54)) (stroke (width 0.254))
+      )
+      (polyline
+        (pts (xy 3.302 -2.54) (xy 3.302 -3.175)) (stroke (width 0.254))
+      )
+      (polyline
+        (pts (xy 3.302 -5.08) (xy 5.08 -5.08)) (stroke (width 0.1524))
+      )
+      (polyline
+        (pts (xy 3.302 -6.985) (xy 3.302 -7.62)) (stroke (width 0.254))
+      )
+      (polyline
+        (pts (xy 3.302 -7.62) (xy 3.302 -8.255)) (stroke (width 0.254))
+      )
+      (polyline
+        (pts (xy 2.54 -2.54) (xy 2.54 -5.08)) (stroke (width 0.254))
+      )
+      (polyline
+        (pts (xy 2.54 -5.08) (xy 2.54 -7.62)) (stroke (width 0.254))
+      )
+      (polyline
+        (pts (xy 7.62 -7.62) (xy 3.302 -7.62)) (stroke (width 0.1524))
+      )
+      (polyline
+        (pts
+          (xy 3.556 -5.08)
+          (xy 4.572 -4.318)
+          (xy 4.572 -5.842)
+          (xy 3.556 -5.08)
+        )
+        (stroke (width 0.1524)) (fill (type outline))
+      )
+      (polyline
+        (pts (xy 5.08 -2.54) (xy 3.302 -2.54)) (stroke (width 0.1524))
+      )
+      (polyline
+        (pts (xy 5.08 -2.54) (xy 5.08 -5.08)) (stroke (width 0.1524))
+      )
+      (polyline
+        (pts (xy 5.08 2.54) (xy 5.08 0.0)) (stroke (width 0.1524))
+      )
+      (polyline
+        (pts (xy 5.08 0.0) (xy 5.08 -2.54)) (stroke (width 0.1524))
+      )
+      (polyline
+        (pts (xy 2.54 5.08) (xy 1.27 5.08)) (stroke (width 0.1524))
+      )
+      (polyline
+        (pts (xy 1.27 5.08) (xy 1.27 -5.08)) (stroke (width 0.1524))
+      )
+      (polyline
+        (pts (xy 1.27 -5.08) (xy 2.54 -5.08)) (stroke (width 0.1524))
+      )
+      (circle (center 5.08 2.54) (radius 0.3592)
+        (stroke (width 0.0)) (fill (type none))
+      )
+      (circle (center 5.08 -2.54) (radius 0.3592)
+        (stroke (width 0.0)) (fill (type none))
+      )
+      (polyline
+        (pts (xy -1.27 1.27) (xy 0.254 0.508)) (stroke (width 0.1524))
+      )
+      (polyline
+        (pts (xy 0.254 0.508) (xy -1.016 0.508)) (stroke (width 0.1524))
+      )
+      (polyline
+        (pts (xy -1.016 0.508) (xy 0.254 -0.254)) (stroke (width 0.1524))
+      )
+      (polyline
+        (pts
+          (xy 0.0 -0.508)
+          (xy 0.508 0.0)
+          (xy 0.762 -0.762)
+          (xy 0.0 -0.508)
+        )
+        (stroke (width 0.1524)) (fill (type outline))
+      )
+      (circle (center 5.08 0.0) (radius 0.3592)
+        (stroke (width 0.0)) (fill (type none))
+      )
+      (polyline
+        (pts
+          (xy -2.54 -0.508)
+          (xy -3.302 0.508)
+          (xy -1.778 0.508)
+          (xy -2.54 -0.508)
+        )
+        (stroke (width 0.1524)) (fill (type outline))
+      )
+      (polyline
+        (pts (xy -3.302 -0.508) (xy -1.778 -0.508)) (stroke (width 0.1524))
+      )
+      (polyline
+        (pts (xy 5.08 0.0) (xy 7.62 0.0)) (stroke (width 0.1524))
+      )
+      (rectangle (start -7.62 -12.7) (end 7.62 10.16)
+        (stroke (width 0.254)) (fill (type background))
+      )
+      (pin passive line (at -12.7 2.54 0) (length 5.08)
+        (name "~"
+          (effects (font (size 1.016 1.016)))
+        )
+        (number "1"
+          (effects (font (size 1.016 1.016)))
+        )
+      )
+      (pin passive line (at -12.7 -2.54 0) (length 5.08)
+        (name "~"
+          (effects (font (size 1.016 1.016)))
+        )
+        (number "2"
+          (effects (font (size 1.016 1.016)))
+        )
+      )
+      (pin passive line (at 12.7 -7.62 180.0) (length 5.08)
+        (name "~"
+          (effects (font (size 1.016 1.016)))
+        )
+        (number "4"
+          (effects (font (size 1.016 1.016)))
+        )
+      )
+      (pin passive line (at 12.7 0.0 180.0) (length 5.08)
+        (name "~"
+          (effects (font (size 1.016 1.016)))
+        )
+        (number "5"
+          (effects (font (size 1.016 1.016)))
+        )
+      )
+      (pin passive line (at 12.7 7.62 180.0) (length 5.08)
+        (name "~"
+          (effects (font (size 1.016 1.016)))
+        )
+        (number "6"
+          (effects (font (size 1.016 1.016)))
+        )
+      )
+      (pin passive line (at -12.7 -10.16 0) (length 5.08)
+        (name "NC"
+          (effects (font (size 1.016 1.016)))
+        )
+        (number "3"
+          (effects (font (size 1.016 1.016)))
+        )
+      )
+    )
+  )
+)
