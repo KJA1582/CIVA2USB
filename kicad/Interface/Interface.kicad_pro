@@ -78,7 +78,7 @@
       ],
       "drc_exclusions": [
         [
-          "clearance|176514000|100298794|45f0fbac-0ac5-4f0c-9a79-5d07c590e220|309a0e9a-dd8f-4a9d-afff-c8a4138496f5",
+          "clearance|176514000|100648794|309a0e9a-dd8f-4a9d-afff-c8a4138496f5|45f0fbac-0ac5-4f0c-9a79-5d07c590e220",
           ""
         ],
         [
@@ -86,7 +86,7 @@
           ""
         ],
         [
-          "clearance|176514000|97148794|34779ef6-6cc6-43bb-8fa9-6441e2e586d6|2ea58493-f03c-4ef0-ae9b-636be791a1a1",
+          "clearance|176514000|96798794|2ea58493-f03c-4ef0-ae9b-636be791a1a1|34779ef6-6cc6-43bb-8fa9-6441e2e586d6",
           ""
         ],
         [
@@ -273,7 +273,7 @@
           "drill": 0.0
         },
         {
-          "diameter": 0.45,
+          "diameter": 0.5,
           "drill": 0.3
         }
       ],
