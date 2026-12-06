@@ -191,8 +191,8 @@ int8_t STORAGE_Init_FS(uint8_t lun)
 int8_t STORAGE_GetCapacity_FS(uint8_t lun, uint32_t *block_num, uint16_t *block_size)
 {
   /* USER CODE BEGIN 3 */
-  *block_num = VDISK_TOTAL;
-  *block_size = 512;
+  *block_num = VD_SECTORS;
+  *block_size = VD_SECTOR_SIZE;
   return (USBD_OK);
   /* USER CODE END 3 */
 }
@@ -229,7 +229,7 @@ int8_t STORAGE_IsWriteProtected_FS(uint8_t lun)
 int8_t STORAGE_Read_FS(uint8_t lun, uint8_t *buf, uint32_t blk_addr, uint16_t blk_len)
 {
   /* USER CODE BEGIN 6 */
-  vdisk_read(blk_addr, buf, blk_len);
+  vdisk_read(buf, blk_addr, blk_len);
   return (USBD_OK);
   /* USER CODE END 6 */
 }
@@ -242,7 +242,7 @@ int8_t STORAGE_Read_FS(uint8_t lun, uint8_t *buf, uint32_t blk_addr, uint16_t bl
 int8_t STORAGE_Write_FS(uint8_t lun, uint8_t *buf, uint32_t blk_addr, uint16_t blk_len)
 {
   /* USER CODE BEGIN 7 */
-  vdisk_write(blk_addr, buf, blk_len);
+  vdisk_write(buf, blk_addr, blk_len);
   return (USBD_OK);
   /* USER CODE END 7 */
 }

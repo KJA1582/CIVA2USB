@@ -51,37 +51,26 @@
 /* Private function prototypes -----------------------------------------------*/
 void SystemClock_Config(void);
 /* USER CODE BEGIN PFP */
-
+static uint8_t image_valid(void);
+static void jump_to_app(void);
 /* USER CODE END PFP */
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
-static int dfu_requested(void)
-{
-  RCC->APB1ENR |= RCC_APB1ENR_PWREN;
-  PWR->CR |= PWR_CR_DBP;
-  if (RTC->BKP0R == DFU_MAGIC)
-  {
-    RTC->BKP0R = 0;
-    return 1;
-  }
-  return HAL_GPIO_ReadPin(DFU_BTN_GPIO_Port, DFU_BTN_Pin) == GPIO_PIN_RESET;
-}
-
-static int app_valid(void)
+static uint8_t image_valid(void)
 {
   uint32_t sp = *(volatile uint32_t *)APP_BASE;
-  uint32_t rv = *(volatile uint32_t *)(APP_BASE + 4);
-  return sp >= SRAM_START_ADDR && sp <= SRAM_END_ADDR &&
-          (rv & 1) && rv > APP_BASE && rv < FLASH_BASE_ADDR + FLASH_TOTAL;
+  uint32_t rv = *(volatile uint32_t *)(APP_BASE + 4U);
+
+  return vdisk_vector_ok(sp, rv);
 }
 
 static void jump_to_app(void)
 {
   uint32_t sp = *(volatile uint32_t *)APP_BASE;
-  uint32_t rv = *(volatile uint32_t *)(APP_BASE + 4);
-  HAL_GPIO_DeInit(USB_PIN_GPIO_Port, USB_PIN_Pin);
-  HAL_GPIO_DeInit(DFU_BTN_GPIO_Port, DFU_BTN_Pin);
+  uint32_t rv = *(volatile uint32_t *)(APP_BASE + 4U);
+
+  HAL_GPIO_DeInit(GPIOB, GPIO_PIN_8 | GPIO_PIN_9);
   HAL_RCC_DeInit();
   HAL_DeInit();
   SysTick->CTRL = 0;
@@ -89,8 +78,8 @@ static void jump_to_app(void)
   SysTick->VAL = 0;
   NVIC->ICER[0] = 0xFFFFFFFFUL;
   NVIC->ICPR[0] = 0xFFFFFFFFUL;
-  __set_MSP(sp);
-  ((void (*)(void))rv)();
+  __asm volatile("msr msp, %0\n\tbx %1" : : "r"(sp), "r"(rv) : "memory");
+__builtin_unreachable();
 }
 /* USER CODE END 0 */
 
@@ -124,7 +113,14 @@ int main(void)
   /* Initialize all configured peripherals */
   MX_GPIO_Init();
   /* USER CODE BEGIN 2 */
-  if (!dfu_requested() && app_valid()) {
+  __HAL_RCC_PWR_CLK_ENABLE();
+  HAL_PWR_EnableBkUpAccess();
+  uint8_t dfu_magic = (RTC->BKP0R == DFU_MAGIC);
+  RTC->BKP0R = 0;
+  uint8_t dfu_btn = (HAL_GPIO_ReadPin(DFU_BTN_GPIO_Port, DFU_BTN_Pin) == GPIO_PIN_RESET);
+
+  if (!dfu_magic && !dfu_btn && image_valid())
+  {
     jump_to_app();
   }
   MX_USB_DEVICE_Init();

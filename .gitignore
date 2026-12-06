@@ -5,6 +5,8 @@ Gerber/
 *.lck
 _autosave*
 *.spec
+*.FCBak
+*.kicad_prl
 
 build/
 dist/

@@ -1,257 +1,313 @@
 #include <string.h>
 #include "main.h"
-#include "boot_cfg.h"
 #include "vdisk.h"
 
-#define FILE_NAME   "FIRMWAREBIN"          /* 8.3 name, FIRMWARE.BIN */
-#define QUIET_MS    500UL
+#define UF2_MAGIC0    0x0A324655UL
+#define UF2_MAGIC1    0x9E5D5157UL
+#define UF2_MAGICE    0x0AB16F30UL
+#define UF2_FLAG_FAM  0x00002000UL
+#define UF2_FAMILY    0x647824B6UL
+#define UF2_PAYLOAD   256UL
+#define UF2_MAXBLK    (APP_SIZE / UF2_PAYLOAD)
+#define UF2_PER_PAGE  (APP_PAGE_SIZE / UF2_PAYLOAD)
+#define APP_PAGES     (APP_SIZE / APP_PAGE_SIZE)
 
-#define APP_SECTORS (APP_SIZE / SEC_SZ)
-#define APP_PAGES   (APP_SIZE / PAGE_SZ)
+volatile uint32_t vd_err;
+volatile uint32_t vd_seen;
+volatile uint32_t vd_total;
+volatile uint8_t vd_complete;
 
-static uint32_t secmap[(APP_SECTORS + 31) / 32];
-static uint32_t pagemap[(APP_PAGES + 31) / 32];
-static uint32_t file_size;
-static uint32_t last_ms;
-static uint8_t started, err, done;
+static uint8_t seen[(UF2_MAXBLK + 7UL) / 8UL];
+static uint8_t page_done[APP_PAGES];
+static uint8_t first_blk[UF2_PAYLOAD];
+static uint32_t seen_n;
+static uint32_t total;
+static uint8_t started;
+static uint8_t page0_blank;
+static uint32_t last_write_tick;
 
-static int bget(const uint32_t *m, uint32_t i)
+uint8_t vdisk_vector_ok(uint32_t sp, uint32_t rv)
 {
-  return (m[i >> 5] >> (i & 31)) & 1;
-}
-
-static void bset(uint32_t *m, uint32_t i)
-{
-  m[i >> 5] |= 1UL << (i & 31);
-}
-
-static void put16(uint8_t *p, uint16_t v)
-{
-  p[0] = (uint8_t)v;
-  p[1] = (uint8_t)(v >> 8);
-}
-
-static uint16_t rd16(const uint8_t *p)
-{
-  return (uint16_t)(p[0] | (p[1] << 8));
-}
-
-static uint32_t rd32(const uint8_t *p)
-{
-  return rd16(p) | ((uint32_t)rd16(p + 2) << 16);
-}
-
-static int erase_raw(uint32_t addr)
-{
-  FLASH_EraseInitTypeDef e = { .TypeErase = FLASH_TYPEERASE_PAGES, .PageAddress = addr, .NbPages = 1 };
-  uint32_t pe;
-  return HAL_FLASHEx_Erase(&e, &pe) == HAL_OK;
-}
-
-static int touch_page(uint32_t page)
-{
-  if (bget(pagemap, page))
-  {
-    return 1;
-  }
-  if (!erase_raw(APP_BASE + page * PAGE_SZ))
+  if (sp <= SRAM_BASE_ADDR || sp > SRAM_END_ADDR)
   {
     return 0;
   }
-  bset(pagemap, page);
+  if ((rv & 1UL) == 0)
+  {
+    return 0;
+  }
+  if (rv < APP_BASE || rv >= APP_BASE + APP_SIZE)
+  {
+    return 0;
+  }
   return 1;
 }
 
-static int prog_sector(uint32_t idx, const uint8_t *b)
+static int flash_erase_page(uint32_t addr)
 {
-  uint32_t addr = APP_BASE + idx * SEC_SZ;
-  for (uint32_t i = 0; i < SEC_SZ; i += 2)
+  FLASH_EraseInitTypeDef e;
+  uint32_t page_err = 0;
+  HAL_StatusTypeDef st;
+
+  e.TypeErase = FLASH_TYPEERASE_PAGES;
+  e.PageAddress = addr;
+  e.NbPages = 1;
+  HAL_FLASH_Unlock();
+  st = HAL_FLASHEx_Erase(&e, &page_err);
+  HAL_FLASH_Lock();
+  return (st == HAL_OK) ? 0 : -1;
+}
+
+static int flash_program(uint32_t addr, const uint8_t *src, uint32_t len)
+{
+  int rc = 0;
+
+  HAL_FLASH_Unlock();
+  for (uint32_t i = 0; i < len; i += 2)
   {
-    uint16_t hw = rd16(b + i);
-    if (hw == 0xFFFF)
-    {
-      continue;
-    }
+    uint16_t hw = (uint16_t)(src[i] | ((uint16_t)src[i + 1] << 8));
+
     if (HAL_FLASH_Program(FLASH_TYPEPROGRAM_HALFWORD, addr + i, hw) != HAL_OK)
     {
-      return 0;
+      rc = -1;
+      break;
     }
   }
-  return 1;
-}
-
-/* erase the vector page so a broken image is never started */
-static void fail(void)
-{
-  if (err)
-  {
-    return;
-  }
-  err = 1;
-  HAL_FLASH_Unlock();
-  erase_raw(APP_BASE);
   HAL_FLASH_Lock();
+  return rc;
 }
 
-static void check_done(void)
+static int erase_page0(void)
 {
-  if (done || err || !file_size)
+  if (page0_blank)
   {
-    return;
+    return 0;
   }
-  uint32_t n = (file_size + SEC_SZ - 1) / SEC_SZ;
-  for (uint32_t i = 0; i < n; i++)
+  if (flash_erase_page(APP_BASE) != 0)
   {
-    if (!bget(secmap, i))
-    {
-      return;
-    }
+    return -1;
   }
-  done = 1;
+  page0_blank = 1;
+  return 0;
 }
 
-static void data_write(uint32_t idx, const uint8_t *b)
+static void uf2_reset(void)
 {
-  if (err || idx >= APP_SECTORS)
+  memset(seen, 0, sizeof(seen));
+  memset(page_done, 0, sizeof(page_done));
+  seen_n = 0;
+  total = 0;
+  started = 0;
+  vd_seen = 0;
+  vd_total = 0;
+}
+
+static void uf2_abort(uint32_t code)
+{
+  erase_page0();
+  uf2_reset();
+  vd_err = code;
+}
+
+static void uf2_finish(void)
+{
+  uint32_t sp;
+  uint32_t rv;
+
+  memcpy(&sp, first_blk, 4);
+  memcpy(&rv, first_blk + 4, 4);
+  if (!vdisk_vector_ok(sp, rv))
+  {
+    uf2_abort(4);
+    return;
+  }
+  page0_blank = 0;
+  if (flash_program(APP_BASE, first_blk, UF2_PAYLOAD) != 0)
+  {
+    uf2_abort(3);
+    return;
+  }
+  vd_complete = 1;
+}
+
+static void uf2_block(const uint8_t *b)
+{
+  uint32_t w[8];
+  uint32_t endm;
+  uint32_t addr;
+  uint32_t idx;
+  uint32_t pg;
+
+  memcpy(w, b, sizeof(w));
+  memcpy(&endm, b + 508, 4);
+  if (w[0] != UF2_MAGIC0 || w[1] != UF2_MAGIC1 || endm != UF2_MAGICE)
   {
     return;
   }
-  if (bget(secmap, idx))
+  if ((w[2] & UF2_FLAG_FAM) == 0 || w[7] != UF2_FAMILY || w[4] != UF2_PAYLOAD)
   {
-    if (memcmp((const void *)(APP_BASE + idx * SEC_SZ), b, SEC_SZ))
-    {
-      fail();
-    }
     return;
   }
-  HAL_FLASH_Unlock();
-  int ok = 1;
+  if (vd_complete)
+  {
+    return;
+  }
+  addr = w[3];
+  if (addr < APP_BASE || addr >= APP_BASE + APP_SIZE ||
+      ((addr - APP_BASE) % UF2_PAYLOAD) != 0)
+  {
+    uf2_abort(1);
+    return;
+  }
+  if (w[6] == 0 || w[6] > UF2_MAXBLK)
+  {
+    uf2_abort(5);
+    return;
+  }
+  if (started && w[6] != total)
+  {
+    uf2_reset();
+  }
   if (!started)
   {
+    if (erase_page0() != 0)
+    {
+      vd_err = 2;
+      return;
+    }
     started = 1;
-    ok = touch_page(0);
+    total = w[6];
+    vd_total = total;
+    page_done[0] = 1;
   }
-  if (ok)
+  idx = (addr - APP_BASE) / UF2_PAYLOAD;
+  if (idx >= total)
   {
-    ok = touch_page(idx * SEC_SZ / PAGE_SZ) && prog_sector(idx, b);
+    uf2_abort(6);
+    return;
   }
-  HAL_FLASH_Lock();
-  if (ok)
+  if (seen[idx / 8] & (1U << (idx % 8)))
   {
-    bset(secmap, idx);
+    return;
+  }
+  if (idx == 0)
+  {
+    memcpy(first_blk, b + 32, UF2_PAYLOAD);
   }
   else
   {
-    fail();
-  }
-}
-
-static void root_write(const uint8_t *b)
-{
-  for (uint32_t i = 0; i < SEC_SZ; i += 32)
-  {
-    const uint8_t *e = b + i;
-    if (memcmp(e, FILE_NAME, 11) != 0 || (e[11] & 0x18))
+    pg = idx / UF2_PER_PAGE;
+    if (!page_done[pg])
     {
-      continue;
-    }
-    uint32_t sz = rd32(e + 28);
-    if (sz == 0)
-    {
-      continue;
-    }
-    if (rd16(e + 26) != 2 || sz > APP_SIZE)
-    {
-      fail();
-    }
-    else
-    {
-      file_size = sz;
-    }
-  }
-}
-
-static void boot_sector(uint8_t *b)
-{
-  static const uint8_t head[11] = { 0xEB, 0x3C, 0x90, 'C', 'D', 'U', 'B', 'O', 'O', 'T', ' ' };
-  memcpy(b, head, sizeof head);
-  put16(b + 11, SEC_SZ);
-  b[13] = SPC;
-  put16(b + 14, RSVD);
-  b[16] = NFATS;
-  put16(b + 17, ROOT_ENT);
-  put16(b + 19, VDISK_TOTAL);
-  b[21] = 0xF8;
-  put16(b + 22, FATSZ);
-  put16(b + 24, 32);
-  put16(b + 26, 64);
-  b[36] = 0x80;
-  b[38] = 0x29;
-  put16(b + 39, 0x1234);
-  put16(b + 41, 0x5678);
-  memcpy(b + 43, "CDU BOOT   ", 11);
-  memcpy(b + 54, "FAT12   ", 8);
-  b[510] = 0x55;
-  b[511] = 0xAA;
-}
-
-void vdisk_read(uint32_t lba, uint8_t *buf, uint32_t cnt)
-{
-  for (; cnt; cnt--, lba++, buf += SEC_SZ)
-  {
-    memset(buf, 0, SEC_SZ);
-    if (lba == 0)
-    {
-      boot_sector(buf);
-    }
-    else if (lba < ROOT0)
-    {
-      if (((lba - FAT0) % FATSZ) == 0)
+      if (flash_erase_page(APP_BASE + pg * APP_PAGE_SIZE) != 0)
       {
-        buf[0] = 0xF8;
-        buf[1] = 0xFF;
-        buf[2] = 0xFF;
+        uf2_abort(2);
+        return;
       }
+      page_done[pg] = 1;
     }
-    else if (lba == ROOT0)
+    if (pg == 0)
     {
-      memcpy(buf, "CDU BOOT   ", 11);
-      buf[11] = 0x08;
+      page0_blank = 0;
     }
-    else if (lba >= DATA0)
+    if (flash_program(addr, b + 32, UF2_PAYLOAD) != 0)
     {
-      uint32_t idx = lba - DATA0;
-      if (idx < APP_SECTORS && bget(secmap, idx))
-      {
-        memcpy(buf, (const void *)(APP_BASE + idx * SEC_SZ), SEC_SZ);
-      }
+      uf2_abort(3);
+      return;
     }
+  }
+  seen[idx / 8] |= (uint8_t)(1U << (idx % 8));
+  seen_n++;
+  vd_seen = seen_n;
+  if (seen_n == total)
+  {
+    uf2_finish();
   }
 }
 
-void vdisk_write(uint32_t lba, const uint8_t *buf, uint32_t cnt)
+static void put16(uint8_t *p, uint32_t off, uint16_t v)
 {
-  for (; cnt; cnt--, lba++, buf += SEC_SZ)
+  p[off] = (uint8_t)(v & 0xFF);
+  p[off + 1] = (uint8_t)(v >> 8);
+}
+
+static void read_sector(uint8_t *p, uint32_t lba)
+{
+  memset(p, 0, VD_SECTOR_SIZE);
+  if (lba == 0)
   {
-    last_ms = HAL_GetTick();
-    if (lba >= DATA0)
+    p[0] = 0xEB;
+    p[1] = 0x3C;
+    p[2] = 0x90;
+    memcpy(p + 3, "CDUBOOT ", 8);
+    put16(p, 11, (uint16_t)VD_SECTOR_SIZE);
+    p[13] = (uint8_t)VD_SPC;
+    put16(p, 14, 1);
+    p[16] = (uint8_t)VD_FATS;
+    put16(p, 17, (uint16_t)VD_ROOT_ENTRIES);
+    put16(p, 19, (uint16_t)VD_SECTORS);
+    p[21] = 0xF8;
+    put16(p, 22, (uint16_t)VD_FAT_SECTORS);
+    put16(p, 24, 63);
+    put16(p, 26, 255);
+    p[36] = 0x80;
+    p[38] = 0x29;
+    p[39] = 0x42;
+    p[40] = 0x00;
+    p[41] = 0x42;
+    p[42] = 0x00;
+    memcpy(p + 43, "CDU BOOT   ", 11);
+    memcpy(p + 54, "FAT12   ", 8);
+    p[510] = 0x55;
+    p[511] = 0xAA;
+  }
+  else if (lba < VD_ROOT_START)
+  {
+    if (((lba - VD_FAT_START) % VD_FAT_SECTORS) == 0)
     {
-      data_write(lba - DATA0, buf);
+      p[0] = 0xF8;
+      p[1] = 0xFF;
+      p[2] = 0xFF;
     }
-    else if (lba >= ROOT0)
+  }
+  else if (lba == VD_ROOT_START)
+  {
+    memcpy(p, "CDU BOOT   ", 11);
+    p[11] = 0x08;
+  }
+}
+
+void vdisk_read(uint8_t *buf, uint32_t lba, uint16_t count)
+{
+  for (uint32_t i = 0; i < count; i++)
+  {
+    read_sector(buf + i * VD_SECTOR_SIZE, lba + i);
+  }
+}
+
+void vdisk_write(const uint8_t *buf, uint32_t lba, uint16_t count)
+{
+  last_write_tick = HAL_GetTick();
+  for (uint32_t i = 0; i < count; i++)
+  {
+    if (lba + i >= VD_DATA_START)
     {
-      root_write(buf);
+      uf2_block(buf + i * VD_SECTOR_SIZE);
     }
-    check_done();
   }
 }
 
 void vdisk_poll(void)
 {
-  if (done && (HAL_GetTick() - last_ms) > QUIET_MS)
+  if (!vd_complete)
   {
-    HAL_GPIO_WritePin(USB_PIN_GPIO_Port, USB_PIN_Pin, GPIO_PIN_RESET);
-    HAL_Delay(200);
-    NVIC_SystemReset();
+    return;
   }
+  if ((HAL_GetTick() - last_write_tick) < BL_RESET_QUIET_MS)
+  {
+    return;
+  }
+  HAL_GPIO_WritePin(USB_PIN_GPIO_Port, USB_PIN_Pin, GPIO_PIN_RESET);
+  HAL_Delay(BL_PIN_LOW_MS);
+  NVIC_SystemReset();
 }
