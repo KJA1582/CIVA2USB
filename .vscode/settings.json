@@ -1,3 +1,22 @@
 {
-  "cSpell.words": ["ARINC", "BCDLR", "CIVA", "COMPA", "Delco", "OCIE", "PORTB", "prescaler", "TCCR", "TIMSK", "vect"]
+  "cSpell.words": [
+    "ARINC",
+    "BCDLR",
+    "CIVA",
+    "COMPA",
+    "compatiblelicenses",
+    "creativecommons",
+    "Delco",
+    "DSRTK",
+    "OCIE",
+    "PORTB",
+    "prescaler",
+    "STBY",
+    "sublicensable",
+    "TCCR",
+    "TIMSK",
+    "vect",
+    "waivable"
+  ],
+  "cmake.ignoreCMakeListsMissing": true
 }
