@@ -66,3 +66,10 @@ target_link_libraries(${CMAKE_PROJECT_NAME}
 
     # Add user defined libraries
 )
+
+# Create Firmware bin file
+add_custom_command(TARGET ${CMAKE_PROJECT_NAME} POST_BUILD
+    COMMAND ${CMAKE_OBJCOPY} -O binary $<TARGET_FILE:${CMAKE_PROJECT_NAME}> ${CMAKE_BINARY_DIR}/FIRMWARE.BIN
+    COMMAND python ${CMAKE_SOURCE_DIR}/bin2uf2.py ${CMAKE_BINARY_DIR}/FIRMWARE.BIN ${CMAKE_BINARY_DIR}/FIRMWARE.UF2
+    COMMENT "Creating FIRMWARE.BIN and FIRMWARE.UF2"
+)
