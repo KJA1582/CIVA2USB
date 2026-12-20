@@ -7,6 +7,13 @@
         "command": "${workspaceFolder}\\packet analyser\\dist\\P1375_Carousel_CDU_ARINC561_Receiver.exe",
         "args": [],
         "problemMatcher": []
+      },
+      {
+        "label": "HID Builder",
+        "type": "process",
+        "command": "${workspaceFolder}\\hid builder\\dist\\HID_Descriptor_Builder.exe",
+        "args": [],
+        "problemMatcher": []
       }
     ]
 }
