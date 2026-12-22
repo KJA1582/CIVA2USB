@@ -10,6 +10,14 @@
 			"starm-clangd",
 			"--query-driver=${env:CUBE_BUNDLE_PATH}/st-arm-clang/21.1.1+st.7/bin/starm-clang*",
 			"--query-driver=${env:CUBE_BUNDLE_PATH}/st-arm-clang/21.1.1+st.7/bin/starm-clang++*"
+		],
+		"cSpell.words": [
+			"arinc",
+			"cubemx",
+			"libob",
+			"OBJCOPY",
+			"usbd",
+			"USBD"
 		]
 	}
 }

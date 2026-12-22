@@ -57,6 +57,7 @@ void EXTI4_15_IRQHandler(void);
 void TIM2_IRQHandler(void);
 void TIM6_DAC_IRQHandler(void);
 void TIM7_IRQHandler(void);
+void TIM14_IRQHandler(void);
 void USB_IRQHandler(void);
 /* USER CODE BEGIN EFP */
 
