@@ -18,6 +18,7 @@ function Home() {
   const { device, error, connect, send } = useHid();
   const sent = useRef<Partial<Record<Label, string>>>({});
   const latest = useRef(panel);
+  // eslint-disable-next-line react-hooks/refs
   latest.current = panel;
 
   const sendLabel = async (label: Label, quiet = false) => {
