@@ -1,0 +1,113 @@
+body {
+  margin: 0;
+  background: #c9cbc4;
+  color: #1c1e1b;
+  font:
+    500 17px 'Barlow Condensed',
+    sans-serif;
+}
+main {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px;
+  padding: 24px;
+}
+.cdu {
+  width: min(600px, 100%);
+  height: auto;
+  user-select: none;
+}
+.face {
+  fill: #555a55;
+  stroke: #2b2e2b;
+  stroke-width: 6;
+}
+.screw circle {
+  fill: #9a9e96;
+}
+.screw path {
+  stroke: #333;
+  stroke-width: 3;
+}
+.window {
+  fill: #0d0b09;
+  stroke: #262826;
+  stroke-width: 4;
+}
+.cell {
+  fill: transparent;
+}
+.cell.active {
+  stroke: #8fd0ff;
+  stroke-width: 2;
+}
+.seg {
+  stroke: #261b12;
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.seg.on {
+  stroke: #ffb04a;
+  filter: drop-shadow(0 0 4px #ff8a1f);
+}
+text {
+  fill: #eceee6;
+  font-size: 18px;
+  font-weight: 600;
+  text-anchor: middle;
+}
+[role='button'] {
+  cursor: pointer;
+}
+[role='button']:focus-visible rect {
+  stroke: #8fd0ff;
+  stroke-width: 3;
+}
+.lamp rect {
+  fill: #2a2c29;
+  stroke: #1a1b19;
+  stroke-width: 2;
+}
+.lamp text {
+  fill: #85887f;
+}
+.lamp.lit rect {
+  fill: #ffc55c;
+}
+.lamp.lit text {
+  fill: #241500;
+}
+.key rect {
+  fill: #222422;
+  stroke: #111;
+  stroke-width: 3;
+}
+.key:active rect {
+  fill: #454845;
+}
+aside {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 260px;
+}
+button {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 12px;
+  font: inherit;
+  cursor: pointer;
+}
+button:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+p[role='alert'] {
+  margin: 0;
+  color: #8c1d18;
+}
+pre {
+  margin: 0;
+  font-size: 13px;
+}
