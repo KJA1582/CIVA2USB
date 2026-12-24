@@ -1,143 +1,212 @@
 import type { Field, Flag, Panel } from './arinc';
+import type { Controls, SetControls } from './controls';
+import { Face, Knob, type Position } from './parts';
+import { press } from './press';
 
 export type Cursor = { field: Field; i: number };
 
 type Props = {
   panel: Panel;
   cursor: Cursor;
+  controls: Controls;
+  set: SetControls;
   select: (c: Cursor) => void;
   toggle: (k: Flag | 'north' | 'south' | 'east' | 'west') => void;
   type: (c: string) => void;
+  clear: () => void;
 };
 
-// segments a..g
-const SEG: Record<string, string> = {
-  '0': 'abcdef',
-  '1': 'bc',
-  '2': 'abged',
-  '3': 'abgcd',
-  '4': 'fgbc',
-  '5': 'afgcd',
-  '6': 'afgedc',
-  '7': 'abc',
-  '8': 'abcdefg',
-  '9': 'abcdfg',
-  L: 'fed',
-  R: 'efabg',
-  ' ': '',
+const DATA: Position[] = [
+  [['TK/GS'], 79, 656, -145],
+  [['HDG', 'DA'], 42, 598, -108],
+  [['XTK', 'TKE'], 46, 555, -72],
+  [['POS'], 68, 532, -36],
+  [['WAY', 'PT'], 123, 494, 0],
+  [['DIS/TIME'], 199, 532, 36],
+  [['WIND'], 208, 567, 72],
+  [['DSRTK/STS'], 231, 609, 108],
+];
+// Hard wired marks, lit by the data selector, not by the data. CIVASEG . has zero width. ° is the same dot, moved up
+const MARKS: Record<Field, Record<number, string>> = {
+  left: { 1: '°', 2: '.', 3: '.', 4: '°' },
+  right: { 2: '°', 4: '.', 5: '°' },
+  fromTo: {},
 };
-const PATH: Record<string, string> = {
-  a: 'M6 4H24',
-  b: 'M26 6V23',
-  c: 'M26 27V44',
-  d: 'M6 46H24',
-  e: 'M4 27V44',
-  f: 'M4 6V23',
-  g: 'M6 25H24',
-};
-const KEYS = [
-  ['1', '2 N', '3'],
-  ['4 W', '5', '6 E'],
-  ['7', '8 S', '9'],
-  ['L', '0', 'R'],
+const RAISE = { dx: '0.11em', dy: '-0.78em' };
+// Lit mark positions (digit index) per data selector position, same order as DATA
+const POS = { left: [1, 3], right: [2, 4] };
+const LIT: Record<'left' | 'right', number[]>[] = [
+  { left: [3, 4], right: [] }, // TK/GS
+  { left: [3, 4], right: [5] }, // HDG/DA
+  { left: [2], right: [5] }, // XTK/TKE
+  POS, // POS
+  POS, // WAY PT
+  { left: [], right: [4] }, // DIS/TIME
+  { left: [4], right: [] }, // WIND
+  { left: [4], right: [] }, // DSRTK/STS
+];
+const X = { left: [84, 116, 156, 188, 229], right: [330, 362, 394, 440, 472, 509], fromTo: [261, 297] };
+// key, x, y, main text, small text, small dx, small dy
+const KEYS: [string, number, number, string, string?, number?, number?][] = [
+  ['1', 358, 417, '1'],
+  ['2', 432, 417, '2', 'N', 0, -14],
+  ['3', 506, 417, '3'],
+  ['4', 358, 491, '4', 'W', -16, 5],
+  ['5', 432, 491, '5'],
+  ['6', 506, 491, '6', 'E', 16, 5],
+  ['7', 358, 565, '7', 'L/L', 0, 21],
+  ['8', 432, 565, '8', 'S', 0, 21],
+  ['9', 506, 565, '9', 'DME', 0, 21],
+  ['0', 357, 639, '0'],
 ];
 
-function press(fn: () => void, label: string) {
-  return {
-    role: 'button',
-    tabIndex: 0,
-    'aria-label': label,
-    onClick: fn,
-    onKeyDown: (e: React.KeyboardEvent) => {
-      if (e.key === 'Enter') {
-        fn();
-      }
-    },
-  };
-}
+export function Cdu({ panel, cursor, controls: c, set, select, toggle, type, clear }: Props) {
+  // MSU OFF cuts CDU power. Only BAT and WARN can light then.
+  const power = c.msu !== 0;
+  const digits = (field: Field, y: number) =>
+    panel[field].map((d, i) => {
+      const x = X[field][i];
+      const active = cursor.field === field && cursor.i === i;
+      const lit = power && field !== 'fromTo' && LIT[c.data][field].includes(i);
+      return (
+        <g key={field + i} {...press(() => select({ field, i }), `${field} digit ${i + 1}: ${d}`)}>
+          <rect x={x - 15} y={y - 43} width="30" height="50" className={active ? 'cell active' : 'cell'} />
+          <text x={x} y={y} className="digit ghost">
+            8
+          </text>
+          <text x={x} y={y} className="digit">
+            {power ? d : ''}
+          </text>
+          {MARKS[field][i] && (
+            <text x={x} y={y} className={lit ? 'digit' : 'digit ghost'}>
+              <tspan fillOpacity="0">8</tspan>
+              {MARKS[field][i] === '°' ? (
+                // dx follows the italic slant
+                <tspan dx={RAISE.dx} dy={RAISE.dy}>
+                  .
+                </tspan>
+              ) : (
+                '.'
+              )}
+            </text>
+          )}
+        </g>
+      );
+    });
 
-export function Cdu({ panel, cursor, select, toggle, type }: Props) {
-  const digits = (field: Field, x: number, y: number, gap = 0) =>
-    panel[field].map((c, i) => (
-      <g
-        key={field + i}
-        transform={`translate(${x + i * 40 + (i ? gap : 0)} ${y})`}
-        {...press(() => select({ field, i }), `${field} digit ${i + 1}: ${c}`)}
-      >
-        <rect
-          x="-4"
-          y="-4"
-          width="38"
-          height="58"
-          rx="3"
-          className={cursor.field === field && cursor.i === i ? 'cell active' : 'cell'}
-        />
-        {Object.keys(PATH).map((s) => (
-          <path key={s} d={PATH[s]} className={SEG[c]?.includes(s) ? 'seg on' : 'seg'} />
-        ))}
-      </g>
-    ));
+  const mark = (text: string, x: number, y: number, lit: boolean) => (
+    <text x={x} y={y} className={power && lit ? 'mark lit' : 'mark'}>
+      {text}
+    </text>
+  );
+  const hemi = (k: 'north' | 'south' | 'east' | 'west', text: string, x: number, y: number) => (
+    <g {...press(() => toggle(k), text)}>
+      <rect x={x - 11} y={y - 17} width="22" height="22" className="cell" />
+      {mark(text, x, y, panel[k])}
+    </g>
+  );
 
-  const lamp = (k: Parameters<Props['toggle']>[0], text: string, x: number, y: number, w = 76) => (
-    <g className={panel[k] ? 'lamp lit' : 'lamp'} {...press(() => toggle(k), `${text} ${panel[k] ? 'on' : 'off'}`)}>
-      <rect x={x} y={y} width={w} height="30" rx="3" />
-      <text x={x + w / 2} y={y + 21}>
-        {text}
-      </text>
+  const button = (
+    label: string,
+    x: number,
+    y: number,
+    w: number,
+    lit: boolean,
+    fn: () => void,
+    lines: string[],
+    color = ''
+  ) => (
+    <g className={`btn ${color} ${lit ? 'lit' : ''}`} {...press(fn, label)}>
+      <rect x={x} y={y} width={w} height="55" />
+      {lines.map((l, n) => (
+        <text key={l} x={x + w / 2} y={y + 34 + (n - (lines.length - 1) / 2) * 17}>
+          {l}
+        </text>
+      ))}
     </g>
   );
 
   return (
-    <svg viewBox="0 0 600 620" className="cdu">
-      <rect x="4" y="4" width="592" height="612" rx="14" className="face" />
-      {[
-        [22, 22],
-        [578, 22],
-        [22, 598],
-        [578, 598],
-      ].map(([x, y]) => (
-        <g key={`${x}${y}`} className="screw">
-          <circle cx={x} cy={y} r="8" />
-          <path d={`M${x - 5} ${y - 5}l10 10`} />
+    <svg viewBox="8 218 605 500" className="cdu">
+      <Face
+        y={218}
+        h={500}
+        screws={[
+          [26, 281],
+          [594, 281],
+          [26, 654],
+          [594, 654],
+        ]}
+      />
+
+      <rect x="58" y="236" width="228" height="77" className="window" />
+      <rect x="300" y="236" width="266" height="77" className="window" />
+      {digits('left', 292)}
+      {digits('right', 292)}
+      {hemi('north', 'N', 272, 266)}
+      {hemi('south', 'S', 272, 293)}
+      {hemi('east', 'E', 550, 266)}
+      {hemi('west', 'W', 550, 293)}
+
+      {button('Hold', 66, 332, 53, power && panel.hold, () => toggle('hold'), ['HOLD'])}
+      {button('Remote', 141, 332, 53, power && panel.remote, () => toggle('remote'), ['RE-', 'MOTE'])}
+      {button('Insert', 236, 332, 80, power && panel.insert, () => toggle('insert'), ['INSERT'])}
+      {button('Alert', 358, 332, 53, power && panel.alert, () => toggle('alert'), ['ALERT'])}
+      {button('Battery', 432, 332, 53, c.bat, () => set({ bat: !c.bat }), ['BAT'], 'red')}
+      {button('Warn', 506, 332, 53, c.warn, () => set({ warn: !c.warn }), ['WARN'], 'red')}
+
+      <g role="img" aria-label={`Waypoint selector: ${c.wpt}`}>
+        <rect x="78" y="401" width="109" height="60" className="window" />
+        <text x="132" y="422" className="wheel">
+          {c.wpt}
+        </text>
+        <path d="M103 431h58" stroke="#8d8e96" strokeWidth="6" />
+      </g>
+
+      {[...'FROM'].map((l, n) => (
+        <text key={l} x="219" y={421 + n * 16}>
+          {l}
+        </text>
+      ))}
+      <rect x="234" y="402" width="89" height="76" className="window" />
+      {digits('fromTo', 461)}
+      <text x="333" y="437">
+        T
+      </text>
+      <text x="333" y="453">
+        O
+      </text>
+      {button('Waypoint change', 272, 493, 53, power && c.wptChg, () => set({ wptChg: !c.wptChg }), ['WY PT', 'CHG'])}
+
+      {KEYS.map(([k, x, y, main, small, dx = 0, dy = 0]) => (
+        <g key={k} className="btn" {...press(() => type(k), `Key ${k}`)}>
+          <rect x={x} y={y} width="53" height="56" />
+          <text x={x + 26 - dx / 3} y={y + 37 - dy / 3} className="big">
+            {main}
+          </text>
+          {small && (
+            <text x={x + 26 + dx} y={y + 29 + dy} className="small">
+              {small}
+            </text>
+          )}
         </g>
       ))}
+      {button('Clear', 446, 640, 80, false, clear, ['CLEAR'])}
 
-      <rect x="30" y="46" width="240" height="78" rx="6" className="window" />
-      <rect x="290" y="46" width="280" height="78" rx="6" className="window" />
-      {digits('left', 53, 60)}
-      {digits('right', 313, 60)}
-      {lamp('north', 'N', 90, 134, 50)}
-      {lamp('south', 'S', 160, 134, 50)}
-      {lamp('east', 'E', 370, 134, 50)}
-      {lamp('west', 'W', 440, 134, 50)}
+      <Knob x={118} y={581} positions={DATA} value={c.data} cap="DIM" />
 
-      <rect x="236" y="182" width="128" height="78" rx="6" className="window" />
-      <text x="256" y="278">
-        FROM
-      </text>
-      <text x="340" y="278">
-        TO
-      </text>
-      {digits('fromTo', 251, 196, 24)}
-      {lamp('insert', 'INSERT', 40, 190)}
-      {lamp('alert', 'ALERT', 130, 190)}
-      {lamp('hold', 'HOLD', 394, 190)}
-      {lamp('remote', 'REMOTE', 484, 190)}
-
-      {KEYS.flatMap((row, r) =>
-        row.map((k, col) => (
-          <g key={k} className="key" {...press(() => type(k[0]), `Key ${k}`)}>
-            <rect x={198 + col * 70} y={298 + r * 70} width="62" height="62" rx="7" />
-            <text x={229 + col * 70} y={337 + r * 70}>
-              {k}
-            </text>
-          </g>
-        ))
-      )}
-      <g className="key" {...press(() => type(' '), 'Blank digit')}>
-        <rect x="420" y="508" width="100" height="62" rx="7" />
-        <text x="470" y="547">
-          BLANK
+      {['AUTO', 'MAN'].map((l, i) => (
+        <g key={l}>
+          <text x={i ? 292 : 170} y="652">
+            {l}
+          </text>
+        </g>
+      ))}
+      <path d="M238 657v16" className="pointer" transform={`rotate(${c.mode ? 48 : -48} 238 687)`} />
+      <g>
+        <circle cx="238" cy="687" r="22" className="knob" />
+        <text x="238" y="691" style={{ fontSize: 11 }}>
+          TEST
         </text>
       </g>
     </svg>

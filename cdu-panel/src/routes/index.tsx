@@ -2,6 +2,8 @@ import { createFileRoute } from '@tanstack/react-router';
 import { useEffect, useRef, useState } from 'react';
 import { EMPTY, REPORT_ID, allowed, report, type Label, type Panel } from '../arinc';
 import { Cdu, type Cursor } from '../Cdu';
+import { CONTROLS, type SetControls } from '../controls';
+import { Msu } from '../Msu';
 import { useHid } from '../useHid';
 
 export const Route = createFileRoute('/')({ component: Home });
@@ -12,6 +14,8 @@ const hex = (d: number[]) => d.map((b) => b.toString(16).padStart(2, '0').toUppe
 function Home() {
   const [panel, setPanel] = useState<Panel>(EMPTY);
   const [cursor, setCursor] = useState<Cursor>({ field: 'left', i: 0 });
+  const [controls, setControls] = useState(CONTROLS);
+  const set: SetControls = (c) => setControls((old) => ({ ...old, ...c }));
   const [auto, setAuto] = useState(true);
   const [repeat, setRepeat] = useState(false);
   const [log, setLog] = useState<string[]>([]);
@@ -75,24 +79,39 @@ function Home() {
     return () => window.removeEventListener('keydown', onKey);
   });
 
-  const check = (text: string, value: boolean, set: (v: boolean) => void) => (
+  const check = (text: string, value: boolean, _set: (v: boolean) => void) => (
     <label>
-      <input type="checkbox" checked={value} onChange={(e) => set(e.target.checked)} /> {text}
+      <input type="checkbox" checked={value} onChange={(e) => _set(e.target.checked)} /> {text}
     </label>
   );
 
   return (
     <main>
-      <Cdu
-        panel={panel}
-        cursor={cursor}
-        select={setCursor}
-        type={type}
-        toggle={(k) => setPanel((p) => ({ ...p, [k]: !p[k] }))}
-      />
+      <div className="panels">
+        <Msu controls={controls} set={set} />
+        <Cdu
+          panel={panel}
+          cursor={cursor}
+          controls={controls}
+          set={set}
+          select={setCursor}
+          type={type}
+          clear={() => {
+            const { field } = cursor;
+            setPanel((p) => ({ ...p, [field]: p[field].map(() => ' ') }));
+            setCursor({ field, i: 0 });
+          }}
+          toggle={(k) => setPanel((p) => ({ ...p, [k]: !p[k] }))}
+        />
+      </div>
       <aside>
         <button onClick={connect}>{device ? 'Connected' : 'Connect CDU'}</button>
         {error && <p role="alert">{error}</p>}
+        {['L', 'R', ' '].map((c) => (
+          <button key={c} onClick={() => type(c)}>
+            {c === ' ' ? 'Blank digit' : `Enter ${c}`}
+          </button>
+        ))}
         {check('Send on change', auto, setAuto)}
         {check('Repeat every 200 ms', repeat, setRepeat)}
         {check('Block insert in POS', panel.blockInsert, (v) => setPanel({ ...panel, blockInsert: v }))}

@@ -1,10 +1,11 @@
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
 body {
   margin: 0;
   background: #c9cbc4;
-  color: #1c1e1b;
+  color: #111;
   font:
-    500 17px 'Barlow Condensed',
-    sans-serif;
+    16px 'Share Tech Mono',
+    monospace;
 }
 main {
   display: flex;
@@ -13,78 +14,123 @@ main {
   gap: 24px;
   padding: 24px;
 }
+.panels {
+  display: flex;
+  flex-direction: column;
+  width: min(606px, 100%);
+  background: #141414;
+  padding: 4px;
+  gap: 5px;
+  box-sizing: content-box;
+}
 .cdu {
-  width: min(600px, 100%);
+  display: block;
+  width: 100%;
   height: auto;
   user-select: none;
 }
+text {
+  font:
+    19px 'Share Tech Mono',
+    monospace;
+  fill: #111;
+  text-anchor: middle;
+}
+.small {
+  font-size: 16px;
+}
 .face {
-  fill: #555a55;
-  stroke: #2b2e2b;
-  stroke-width: 6;
+  fill: #b9babf;
+}
+.rail {
+  fill: #7a7b83;
 }
 .screw circle {
-  fill: #9a9e96;
+  fill: #f2f2f0;
+  stroke: #8d8e96;
+  stroke-width: 3;
 }
 .screw path {
-  stroke: #333;
+  stroke: #55565c;
   stroke-width: 3;
 }
 .window {
-  fill: #0d0b09;
-  stroke: #262826;
-  stroke-width: 4;
+  fill: #17100f;
 }
 .cell {
   fill: transparent;
 }
 .cell.active {
   stroke: #8fd0ff;
-  stroke-width: 2;
+  stroke-width: 1.5;
 }
-.seg {
-  stroke: #261b12;
-  stroke-width: 5;
+.digit {
+  font:
+    italic 46px 'CIVASEG-Classic-MINI',
+    monospace;
+  fill: #ffb04a;
+}
+.digit.ghost,
+.mark {
+  fill: #33240f;
+}
+.mark {
+  font-size: 20px;
+}
+.mark.lit {
+  fill: #ffb04a;
+}
+.wheel {
+  fill: #fff;
+  font-size: 22px;
+}
+.btn rect {
+  fill: #f0f0ec;
+  stroke: #6b6248;
+  stroke-width: 3;
+}
+.btn.lit rect {
+  fill: #ffc55c;
+}
+.btn.red.lit rect {
+  fill: #ff5a45;
+}
+.btn:active rect {
+  fill: #c9c9c4;
+}
+.big {
+  font-size: 27px;
+}
+.knob {
+  fill: #f2f2f0;
+  stroke: #8d8e96;
+  stroke-width: 3;
+}
+.pointer {
+  stroke: #111;
+  stroke-width: 8;
   stroke-linecap: round;
 }
-.seg.on {
-  stroke: #ffb04a;
-  filter: drop-shadow(0 0 4px #ff8a1f);
+.lamp circle {
+  stroke: #6b6650;
+  stroke-width: 2;
+  fill: #78a880;
 }
-text {
-  fill: #eceee6;
-  font-size: 18px;
-  font-weight: 600;
-  text-anchor: middle;
+.lamp.red circle {
+  fill: #a86462;
+}
+.lamp.lit circle {
+  fill: #4dff7a;
+}
+.lamp.red.lit circle {
+  fill: #ff3b2a;
 }
 [role='button'] {
   cursor: pointer;
+  outline: none;
 }
-[role='button']:focus-visible rect {
-  stroke: #8fd0ff;
-  stroke-width: 3;
-}
-.lamp rect {
-  fill: #2a2c29;
-  stroke: #1a1b19;
-  stroke-width: 2;
-}
-.lamp text {
-  fill: #85887f;
-}
-.lamp.lit rect {
-  fill: #ffc55c;
-}
-.lamp.lit text {
-  fill: #241500;
-}
-.key rect {
-  fill: #222422;
-  stroke: #111;
-  stroke-width: 3;
-}
-.key:active rect {
-  fill: #454845;
+[role='button']:focus-visible {
+  outline: 2px solid #2f8fe0;
 }
 aside {
   display: flex;

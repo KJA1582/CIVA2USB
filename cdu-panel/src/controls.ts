@@ -1,0 +1,18 @@
+// Local state only. Not yet linked to reports.
+export const CONTROLS = {
+  data: 3, // index into DATA
+  mode: 0, // index into MODES
+  msu: 3, // index into MSU
+  wpt: 0,
+  wptChg: false,
+  bat: false,
+  warn: false,
+  msuBat: false,
+  readyNav: false,
+};
+export type Controls = typeof CONTROLS;
+export type SetControls = (c: Partial<Controls>) => void;
+
+export const DATA = ['TK/GS', 'HDG/DA', 'XTK/TKE', 'POS', 'WAY PT', 'DIS/TIME', 'WIND', 'DSRTK/STS'];
+export const MODES = ['AUTO', 'MAN'];
+export const MSU = ['OFF', 'STBY', 'ALIGN', 'NAV', 'ATT'];
