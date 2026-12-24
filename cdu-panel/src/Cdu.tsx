@@ -32,7 +32,7 @@ const MARKS: Record<Field, Record<number, string>> = {
   right: { 2: '°', 4: '.', 5: '°' },
   fromTo: {},
 };
-const RAISE = { dx: '0.11em', dy: '-0.78em' };
+const RAISE = { dx: '0.11em', dy: '-0.88em' };
 // Lit mark positions (digit index) per data selector position, same order as DATA
 const POS = { left: [1, 3], right: [2, 4] };
 const LIT: Record<'left' | 'right', number[]>[] = [
@@ -45,7 +45,7 @@ const LIT: Record<'left' | 'right', number[]>[] = [
   { left: [4], right: [] }, // WIND
   { left: [4], right: [] }, // DSRTK/STS
 ];
-const X = { left: [84, 116, 156, 188, 229], right: [330, 362, 394, 440, 472, 509], fromTo: [261, 297] };
+const X = { left: [83, 122, 161, 200, 239], right: [321, 360, 399, 438, 477, 516], fromTo: [261, 297] };
 // key, x, y, main text, small text, small dx, small dy
 const KEYS: [string, number, number, string, string?, number?, number?][] = [
   ['1', 358, 417, '1'],
