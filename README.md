@@ -118,7 +118,7 @@ Clock is reused from the incoming ARINC.
 |g|Input Signal 28V|PS_ON signal|
 
 
-#### J2 (KPT 18-32, Z pos)
+#### J2 (KPT 18-32, X pos)
 
 |Pin|Type|Usage|
 |-|-|-|
