@@ -7957,7 +7957,7 @@
 	)
 	(text "PWM Fan"
 		(exclude_from_sim no)
-		(at 218.948 176.276 0)
+		(at 218.948 180.086 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -8004,6 +8004,12 @@
 			)
 		)
 		(uuid "f8213836-3af1-4d1f-a0d5-d32f023046bd")
+	)
+	(junction
+		(at 224.79 184.15)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "09fd8d15-b631-42f9-b1e2-1b335590a146")
 	)
 	(junction
 		(at 162.56 66.04)
@@ -8198,7 +8204,7 @@
 		(uuid "582fbb89-feaf-4feb-b1e2-4050953bb38b")
 	)
 	(junction
-		(at 224.79 213.36)
+		(at 224.79 217.17)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "5a46903c-4d9a-4ca6-9fb6-0ab344678261")
@@ -8268,6 +8274,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "62d30c30-95f8-41a5-bdac-1e0e002188b0")
+	)
+	(junction
+		(at 203.2 223.52)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "63f3a131-cbfb-421c-9069-bca601743293")
 	)
 	(junction
 		(at 370.84 233.68)
@@ -8618,7 +8630,7 @@
 		(uuid "c5f171ce-5fce-4787-9c33-71ffa02c21f3")
 	)
 	(junction
-		(at 215.9 186.69)
+		(at 215.9 190.5)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "c6bdad03-84df-465b-93c2-55ae5e2861e8")
@@ -8660,7 +8672,7 @@
 		(uuid "ce5f2055-ef88-4a6d-a088-72b7e37f9872")
 	)
 	(junction
-		(at 215.9 229.87)
+		(at 215.9 233.68)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "d17fc30d-7a75-4164-ae2b-34df00d8a348")
@@ -8696,7 +8708,7 @@
 		(uuid "dd91fba3-4ccb-4897-91af-90da1ba77e14")
 	)
 	(junction
-		(at 215.9 219.71)
+		(at 215.9 223.52)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "ddc97927-a7af-4ea0-bc93-2c342942497b")
@@ -8708,7 +8720,7 @@
 		(uuid "de6af7ac-c3cb-422a-9ad4-5e1018e5be79")
 	)
 	(junction
-		(at 215.9 196.85)
+		(at 215.9 200.66)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "df336d68-c9b2-432a-a0bb-652742e953a7")
@@ -9245,7 +9257,7 @@
 	)
 	(wire
 		(pts
-			(xy 215.9 196.85) (xy 215.9 195.58)
+			(xy 215.9 200.66) (xy 215.9 199.39)
 		)
 		(stroke
 			(width 0)
@@ -9675,7 +9687,7 @@
 	)
 	(wire
 		(pts
-			(xy 224.79 212.09) (xy 224.79 213.36)
+			(xy 224.79 215.9) (xy 224.79 217.17)
 		)
 		(stroke
 			(width 0)
@@ -9755,7 +9767,7 @@
 	)
 	(wire
 		(pts
-			(xy 224.79 180.34) (xy 226.06 180.34)
+			(xy 224.79 184.15) (xy 226.06 184.15)
 		)
 		(stroke
 			(width 0)
@@ -9985,7 +9997,7 @@
 	)
 	(wire
 		(pts
-			(xy 224.79 191.77) (xy 224.79 196.85)
+			(xy 224.79 195.58) (xy 224.79 200.66)
 		)
 		(stroke
 			(width 0)
@@ -10055,7 +10067,7 @@
 	)
 	(wire
 		(pts
-			(xy 224.79 213.36) (xy 224.79 214.63)
+			(xy 224.79 217.17) (xy 224.79 218.44)
 		)
 		(stroke
 			(width 0)
@@ -10175,6 +10187,16 @@
 	)
 	(wire
 		(pts
+			(xy 224.79 182.88) (xy 224.79 184.15)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "46ee987a-2510-4ea0-b305-1d8e9a715c19")
+	)
+	(wire
+		(pts
 			(xy 289.56 107.95) (xy 306.07 107.95)
 		)
 		(stroke
@@ -10215,7 +10237,7 @@
 	)
 	(wire
 		(pts
-			(xy 224.79 229.87) (xy 224.79 224.79)
+			(xy 224.79 233.68) (xy 224.79 228.6)
 		)
 		(stroke
 			(width 0)
@@ -10225,7 +10247,7 @@
 	)
 	(wire
 		(pts
-			(xy 215.9 229.87) (xy 224.79 229.87)
+			(xy 215.9 233.68) (xy 224.79 233.68)
 		)
 		(stroke
 			(width 0)
@@ -10295,7 +10317,7 @@
 	)
 	(wire
 		(pts
-			(xy 224.79 203.2) (xy 224.79 204.47)
+			(xy 224.79 207.01) (xy 224.79 208.28)
 		)
 		(stroke
 			(width 0)
@@ -10725,7 +10747,7 @@
 	)
 	(wire
 		(pts
-			(xy 214.63 219.71) (xy 215.9 219.71)
+			(xy 214.63 223.52) (xy 215.9 223.52)
 		)
 		(stroke
 			(width 0)
@@ -10895,7 +10917,7 @@
 	)
 	(wire
 		(pts
-			(xy 224.79 213.36) (xy 226.06 213.36)
+			(xy 224.79 217.17) (xy 226.06 217.17)
 		)
 		(stroke
 			(width 0)
@@ -10985,7 +11007,7 @@
 	)
 	(wire
 		(pts
-			(xy 205.74 186.69) (xy 207.01 186.69)
+			(xy 205.74 190.5) (xy 207.01 190.5)
 		)
 		(stroke
 			(width 0)
@@ -11035,7 +11057,7 @@
 	)
 	(wire
 		(pts
-			(xy 215.9 219.71) (xy 215.9 220.98)
+			(xy 215.9 223.52) (xy 215.9 224.79)
 		)
 		(stroke
 			(width 0)
@@ -11295,6 +11317,16 @@
 	)
 	(wire
 		(pts
+			(xy 224.79 173.99) (xy 224.79 175.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "79c55803-83dd-4b21-8819-10c87ea98ecd")
+	)
+	(wire
+		(pts
 			(xy 162.56 88.9) (xy 162.56 90.17)
 		)
 		(stroke
@@ -11515,7 +11547,7 @@
 	)
 	(wire
 		(pts
-			(xy 215.9 186.69) (xy 217.17 186.69)
+			(xy 215.9 190.5) (xy 217.17 190.5)
 		)
 		(stroke
 			(width 0)
@@ -11785,7 +11817,7 @@
 	)
 	(wire
 		(pts
-			(xy 215.9 229.87) (xy 215.9 231.14)
+			(xy 215.9 233.68) (xy 215.9 234.95)
 		)
 		(stroke
 			(width 0)
@@ -11975,6 +12007,16 @@
 	)
 	(wire
 		(pts
+			(xy 203.2 213.36) (xy 203.2 214.63)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "996041fc-213a-4e03-b047-53dc6b8a609c")
+	)
+	(wire
+		(pts
 			(xy 256.54 119.38) (xy 256.54 118.11)
 		)
 		(stroke
@@ -12045,7 +12087,7 @@
 	)
 	(wire
 		(pts
-			(xy 215.9 219.71) (xy 217.17 219.71)
+			(xy 215.9 223.52) (xy 217.17 223.52)
 		)
 		(stroke
 			(width 0)
@@ -12292,6 +12334,16 @@
 			(type default)
 		)
 		(uuid "a5d1413c-c441-417f-a163-02220d548b26")
+	)
+	(wire
+		(pts
+			(xy 203.2 222.25) (xy 203.2 223.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a5f9c109-12db-4d22-b818-a03a2755438f")
 	)
 	(wire
 		(pts
@@ -13015,7 +13067,7 @@
 	)
 	(wire
 		(pts
-			(xy 215.9 196.85) (xy 215.9 198.12)
+			(xy 215.9 200.66) (xy 215.9 201.93)
 		)
 		(stroke
 			(width 0)
@@ -13115,7 +13167,7 @@
 	)
 	(wire
 		(pts
-			(xy 214.63 186.69) (xy 215.9 186.69)
+			(xy 214.63 190.5) (xy 215.9 190.5)
 		)
 		(stroke
 			(width 0)
@@ -13685,7 +13737,7 @@
 	)
 	(wire
 		(pts
-			(xy 215.9 228.6) (xy 215.9 229.87)
+			(xy 215.9 232.41) (xy 215.9 233.68)
 		)
 		(stroke
 			(width 0)
@@ -13775,7 +13827,7 @@
 	)
 	(wire
 		(pts
-			(xy 205.74 219.71) (xy 207.01 219.71)
+			(xy 201.93 223.52) (xy 203.2 223.52)
 		)
 		(stroke
 			(width 0)
@@ -13995,7 +14047,7 @@
 	)
 	(wire
 		(pts
-			(xy 224.79 180.34) (xy 224.79 181.61)
+			(xy 224.79 184.15) (xy 224.79 185.42)
 		)
 		(stroke
 			(width 0)
@@ -14065,7 +14117,7 @@
 	)
 	(wire
 		(pts
-			(xy 224.79 196.85) (xy 215.9 196.85)
+			(xy 224.79 200.66) (xy 215.9 200.66)
 		)
 		(stroke
 			(width 0)
@@ -14205,7 +14257,17 @@
 	)
 	(wire
 		(pts
-			(xy 215.9 186.69) (xy 215.9 187.96)
+			(xy 203.2 223.52) (xy 207.01 223.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fc9221c9-2dca-44b0-baa9-601038c33a4f")
+	)
+	(wire
+		(pts
+			(xy 215.9 190.5) (xy 215.9 191.77)
 		)
 		(stroke
 			(width 0)
@@ -15227,7 +15289,7 @@
 	)
 	(global_label "ST_FAN_PWM"
 		(shape input)
-		(at 205.74 186.69 180)
+		(at 205.74 190.5 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -15237,7 +15299,7 @@
 		)
 		(uuid "7f26f5bd-4f13-4846-89c0-b4ae44ccb4ad")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 190.962 186.69 0)
+			(at 190.962 190.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16259,7 +16321,7 @@
 	)
 	(global_label "FAN_TACH"
 		(shape input)
-		(at 205.74 219.71 180)
+		(at 201.93 223.52 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -16269,7 +16331,7 @@
 		)
 		(uuid "daab57e9-9ce1-4c9c-b616-01f0d65af93d")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 193.6228 219.71 0)
+			(at 189.8128 223.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16379,7 +16441,7 @@
 	)
 	(global_label "FAN_PWM"
 		(shape input)
-		(at 226.06 180.34 0)
+		(at 226.06 184.15 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -16389,7 +16451,7 @@
 		)
 		(uuid "e0b2abd8-0671-434c-933f-e4ae15b54a87")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 237.6933 180.34 0)
+			(at 237.6933 184.15 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16619,7 +16681,7 @@
 	)
 	(global_label "ST_FAN_TACH"
 		(shape input)
-		(at 226.06 213.36 0)
+		(at 226.06 217.17 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -16629,7 +16691,7 @@
 		)
 		(uuid "fcc9a3ac-04eb-4c93-ab7c-4ae7b875d4d8")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 241.3219 213.36 0)
+			(at 241.3219 217.17 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16782,6 +16844,154 @@
 			(project "Interface"
 				(path "/034a0452-4afb-46f9-9a89-048fb002831a"
 					(reference "R23")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 224.79 179.07 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "02420624-2262-4820-bd86-1080657b4cc0")
+		(property "Reference" "R49"
+			(at 226.568 177.8578 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "4.7k"
+			(at 226.568 180.2821 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical"
+			(at 223.012 179.07 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 224.79 179.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 224.79 179.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Voltage" "250V"
+			(at 224.79 179.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Power" "250mW"
+			(at 224.79 179.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Dielectric" ""
+			(at 224.79 179.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Amperage" ""
+			(at 224.79 179.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Reichelt PN" "1/4W 100K"
+			(at 224.79 179.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Tolerance" "5%"
+			(at 224.79 179.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "28cd893b-b884-442f-8685-10bfd2d2d5b7")
+		)
+		(pin "1"
+			(uuid "715602a5-f357-4045-a2b3-5c22651284b6")
+		)
+		(instances
+			(project "Interface"
+				(path "/034a0452-4afb-46f9-9a89-048fb002831a"
+					(reference "R49")
 					(unit 1)
 				)
 			)
@@ -16947,7 +17157,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "06f601e6-a2bc-41b7-8dd3-5c29224e8dfc")
-		(property "Reference" "#PWR061"
+		(property "Reference" "#PWR063"
 			(at 320.04 187.96 0)
 			(hide yes)
 			(show_name no)
@@ -17007,7 +17217,7 @@
 		(instances
 			(project "Interface"
 				(path "/034a0452-4afb-46f9-9a89-048fb002831a"
-					(reference "#PWR061")
+					(reference "#PWR063")
 					(unit 1)
 				)
 			)
@@ -17306,7 +17516,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "08fc32b4-9caf-49ee-9ee4-f4c9de739fbd")
-		(property "Reference" "#PWR050"
+		(property "Reference" "#PWR052"
 			(at 256.54 80.01 0)
 			(hide yes)
 			(show_name no)
@@ -17366,7 +17576,7 @@
 		(instances
 			(project "Interface"
 				(path "/034a0452-4afb-46f9-9a89-048fb002831a"
-					(reference "#PWR050")
+					(reference "#PWR052")
 					(unit 1)
 				)
 			)
@@ -17950,7 +18160,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 215.9 191.77 0)
+		(at 215.9 195.58 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -17960,8 +18170,8 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "0e48dcf0-89a3-42cf-babf-d13e360a61f6")
-		(property "Reference" "R43"
-			(at 221.0605 191.77 90)
+		(property "Reference" "R44"
+			(at 221.0605 195.58 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -17971,7 +18181,7 @@
 			)
 		)
 		(property "Value" "100k"
-			(at 218.6362 191.77 90)
+			(at 218.6362 195.58 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -17981,7 +18191,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical"
-			(at 214.122 191.77 90)
+			(at 214.122 195.58 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17992,7 +18202,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 215.9 191.77 0)
+			(at 215.9 195.58 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18003,7 +18213,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 215.9 191.77 0)
+			(at 215.9 195.58 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18014,7 +18224,7 @@
 			)
 		)
 		(property "Voltage" "250V"
-			(at 215.9 191.77 0)
+			(at 215.9 195.58 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18025,7 +18235,7 @@
 			)
 		)
 		(property "Power" "250mW"
-			(at 215.9 191.77 0)
+			(at 215.9 195.58 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18036,7 +18246,7 @@
 			)
 		)
 		(property "Dielectric" ""
-			(at 215.9 191.77 0)
+			(at 215.9 195.58 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18047,7 +18257,7 @@
 			)
 		)
 		(property "Amperage" ""
-			(at 215.9 191.77 0)
+			(at 215.9 195.58 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18058,7 +18268,7 @@
 			)
 		)
 		(property "Reichelt PN" "1/4W 100K"
-			(at 215.9 191.77 0)
+			(at 215.9 195.58 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18069,7 +18279,7 @@
 			)
 		)
 		(property "Tolerance" "5%"
-			(at 215.9 191.77 0)
+			(at 215.9 195.58 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18088,7 +18298,7 @@
 		(instances
 			(project "Interface"
 				(path "/034a0452-4afb-46f9-9a89-048fb002831a"
-					(reference "R43")
+					(reference "R44")
 					(unit 1)
 				)
 			)
@@ -18254,7 +18464,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "1015e396-e542-4031-8ac5-bfa1ce21dad9")
-		(property "Reference" "#PWR038"
+		(property "Reference" "#PWR039"
 			(at 215.9 123.19 0)
 			(hide yes)
 			(show_name no)
@@ -18314,7 +18524,7 @@
 		(instances
 			(project "Interface"
 				(path "/034a0452-4afb-46f9-9a89-048fb002831a"
-					(reference "#PWR038")
+					(reference "#PWR039")
 					(unit 1)
 				)
 			)
@@ -18332,7 +18542,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "11437088-a637-4f31-aa61-09067769bae0")
-		(property "Reference" "R49"
+		(property "Reference" "R51"
 			(at 227.838 26.7278 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18462,7 +18672,7 @@
 		(instances
 			(project "Interface"
 				(path "/034a0452-4afb-46f9-9a89-048fb002831a"
-					(reference "R49")
+					(reference "R51")
 					(unit 1)
 				)
 			)
@@ -18762,7 +18972,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 215.9 231.14 0)
+		(at 215.9 234.95 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -18772,8 +18982,8 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "14b6382b-bee9-4004-bd87-b960fc6379eb")
-		(property "Reference" "#PWR040"
-			(at 215.9 237.49 0)
+		(property "Reference" "#PWR041"
+			(at 215.9 241.3 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18784,7 +18994,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 215.9 235.2731 0)
+			(at 215.9 239.0831 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -18794,7 +19004,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_THT:R_Array_SIP8"
-			(at 215.9 231.14 0)
+			(at 215.9 234.95 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18805,7 +19015,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 215.9 231.14 0)
+			(at 215.9 234.95 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18816,7 +19026,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 215.9 231.14 0)
+			(at 215.9 234.95 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18832,7 +19042,7 @@
 		(instances
 			(project "Interface"
 				(path "/034a0452-4afb-46f9-9a89-048fb002831a"
-					(reference "#PWR040")
+					(reference "#PWR041")
 					(unit 1)
 				)
 			)
@@ -20062,7 +20272,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "1ee74c04-9af2-44c9-813c-28b2f06ddfa0")
-		(property "Reference" "#PWR045"
+		(property "Reference" "#PWR047"
 			(at 226.06 26.67 0)
 			(hide yes)
 			(show_name no)
@@ -20122,7 +20332,7 @@
 		(instances
 			(project "Interface"
 				(path "/034a0452-4afb-46f9-9a89-048fb002831a"
-					(reference "#PWR045")
+					(reference "#PWR047")
 					(unit 1)
 				)
 			)
@@ -20584,7 +20794,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "220016fe-3eb8-4716-a31f-95b13085de18")
-		(property "Reference" "R54"
+		(property "Reference" "R56"
 			(at 316.23 218.3595 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20712,7 +20922,7 @@
 		(instances
 			(project "Interface"
 				(path "/034a0452-4afb-46f9-9a89-048fb002831a"
-					(reference "R54")
+					(reference "R56")
 					(unit 1)
 				)
 			)
@@ -21110,7 +21320,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "28fce178-3900-440c-a8b7-d5b8c08a93ed")
-		(property "Reference" "#PWR064"
+		(property "Reference" "#PWR066"
 			(at 375.92 111.76 0)
 			(hide yes)
 			(show_name no)
@@ -21170,7 +21380,7 @@
 		(instances
 			(project "Interface"
 				(path "/034a0452-4afb-46f9-9a89-048fb002831a"
-					(reference "#PWR064")
+					(reference "#PWR066")
 					(unit 1)
 				)
 			)
@@ -21188,7 +21398,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "292b0abb-6b5b-4284-9b14-d1b3821bef87")
-		(property "Reference" "#PWR041"
+		(property "Reference" "#PWR042"
 			(at 217.17 57.15 0)
 			(hide yes)
 			(show_name no)
@@ -21248,7 +21458,7 @@
 		(instances
 			(project "Interface"
 				(path "/034a0452-4afb-46f9-9a89-048fb002831a"
-					(reference "#PWR041")
+					(reference "#PWR042")
 					(unit 1)
 				)
 			)
@@ -21411,7 +21621,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "2a8f5418-b617-456a-a0c7-90977638e98d")
-		(property "Reference" "R52"
+		(property "Reference" "R54"
 			(at 278.13 228.854 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21539,7 +21749,7 @@
 		(instances
 			(project "Interface"
 				(path "/034a0452-4afb-46f9-9a89-048fb002831a"
-					(reference "R52")
+					(reference "R54")
 					(unit 1)
 				)
 			)
@@ -21547,7 +21757,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 215.9 198.12 0)
+		(at 215.9 201.93 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -21557,8 +21767,8 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "2b406608-b921-4190-ab6c-00945caf57f5")
-		(property "Reference" "#PWR039"
-			(at 215.9 204.47 0)
+		(property "Reference" "#PWR040"
+			(at 215.9 208.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21569,7 +21779,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 215.9 202.2531 0)
+			(at 215.9 206.0631 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -21579,7 +21789,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_THT:R_Array_SIP8"
-			(at 215.9 198.12 0)
+			(at 215.9 201.93 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21590,7 +21800,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 215.9 198.12 0)
+			(at 215.9 201.93 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21601,7 +21811,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 215.9 198.12 0)
+			(at 215.9 201.93 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21617,7 +21827,7 @@
 		(instances
 			(project "Interface"
 				(path "/034a0452-4afb-46f9-9a89-048fb002831a"
-					(reference "#PWR039")
+					(reference "#PWR040")
 					(unit 1)
 				)
 			)
@@ -22008,7 +22218,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "33fe0235-6a5d-4f42-8385-2bbae04da0d5")
-		(property "Reference" "R36"
+		(property "Reference" "R37"
 			(at 210.82 67.2295 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22136,7 +22346,7 @@
 		(instances
 			(project "Interface"
 				(path "/034a0452-4afb-46f9-9a89-048fb002831a"
-					(reference "R36")
+					(reference "R37")
 					(unit 1)
 				)
 			)
@@ -22294,7 +22504,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "351c7585-b9b1-46ab-9c6a-f52c97b99f3f")
-		(property "Reference" "R45"
+		(property "Reference" "R46"
 			(at 218.948 43.2378 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22424,7 +22634,7 @@
 		(instances
 			(project "Interface"
 				(path "/034a0452-4afb-46f9-9a89-048fb002831a"
-					(reference "R45")
+					(reference "R46")
 					(unit 1)
 				)
 			)
@@ -23474,7 +23684,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "448764e3-3e16-47c1-93a0-8678d863f2f4")
-		(property "Reference" "#PWR046"
+		(property "Reference" "#PWR048"
 			(at 233.68 142.24 0)
 			(hide yes)
 			(show_name no)
@@ -23534,7 +23744,7 @@
 		(instances
 			(project "Interface"
 				(path "/034a0452-4afb-46f9-9a89-048fb002831a"
-					(reference "#PWR046")
+					(reference "#PWR048")
 					(unit 1)
 				)
 			)
@@ -24271,7 +24481,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "4bf9e48f-50ba-44bc-b383-555f54c2153e")
-		(property "Reference" "R50"
+		(property "Reference" "R52"
 			(at 235.458 158.8078 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24390,7 +24600,7 @@
 		(instances
 			(project "Interface"
 				(path "/034a0452-4afb-46f9-9a89-048fb002831a"
-					(reference "R50")
+					(reference "R52")
 					(unit 1)
 				)
 			)
@@ -25075,7 +25285,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 210.82 219.71 90)
+		(at 210.82 223.52 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -25085,8 +25295,8 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "5245aace-bcdc-4fba-9d3f-2be7cc02aa5e")
-		(property "Reference" "R39"
-			(at 210.82 214.5495 90)
+		(property "Reference" "R40"
+			(at 210.82 218.3595 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -25096,7 +25306,7 @@
 			)
 		)
 		(property "Value" "100k"
-			(at 210.82 216.9738 90)
+			(at 210.82 220.7838 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -25106,7 +25316,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical"
-			(at 210.82 221.488 90)
+			(at 210.82 225.298 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25117,7 +25327,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 210.82 219.71 0)
+			(at 210.82 223.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25128,7 +25338,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 210.82 219.71 0)
+			(at 210.82 223.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25139,7 +25349,7 @@
 			)
 		)
 		(property "Voltage" "250V"
-			(at 210.82 219.71 0)
+			(at 210.82 223.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25150,7 +25360,7 @@
 			)
 		)
 		(property "Power" "250mW"
-			(at 210.82 219.71 0)
+			(at 210.82 223.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25161,7 +25371,7 @@
 			)
 		)
 		(property "Dielectric" ""
-			(at 210.82 219.71 0)
+			(at 210.82 223.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25172,7 +25382,7 @@
 			)
 		)
 		(property "Amperage" ""
-			(at 210.82 219.71 0)
+			(at 210.82 223.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25183,7 +25393,7 @@
 			)
 		)
 		(property "Reichelt PN" "1/4W 100K"
-			(at 210.82 219.71 0)
+			(at 210.82 223.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25194,7 +25404,7 @@
 			)
 		)
 		(property "Tolerance" "5%"
-			(at 210.82 219.71 0)
+			(at 210.82 223.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25213,7 +25423,7 @@
 		(instances
 			(project "Interface"
 				(path "/034a0452-4afb-46f9-9a89-048fb002831a"
-					(reference "R39")
+					(reference "R40")
 					(unit 1)
 				)
 			)
@@ -25376,7 +25586,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "538aa569-b481-42e1-82a4-87ccbce76edd")
-		(property "Reference" "R55"
+		(property "Reference" "R57"
 			(at 316.23 228.854 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25504,7 +25714,7 @@
 		(instances
 			(project "Interface"
 				(path "/034a0452-4afb-46f9-9a89-048fb002831a"
-					(reference "R55")
+					(reference "R57")
 					(unit 1)
 				)
 			)
@@ -25652,7 +25862,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 215.9 224.79 0)
+		(at 215.9 228.6 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -25662,8 +25872,8 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "56593d2c-dec1-4d2a-a1eb-e59995ea23b0")
-		(property "Reference" "R44"
-			(at 217.678 223.5778 0)
+		(property "Reference" "R45"
+			(at 217.678 227.3878 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -25674,7 +25884,7 @@
 			)
 		)
 		(property "Value" "47k"
-			(at 217.678 226.0021 0)
+			(at 217.678 229.8121 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -25685,7 +25895,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical"
-			(at 214.122 224.79 90)
+			(at 214.122 228.6 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25696,7 +25906,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 215.9 224.79 0)
+			(at 215.9 228.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25707,7 +25917,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 215.9 224.79 0)
+			(at 215.9 228.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25718,7 +25928,7 @@
 			)
 		)
 		(property "Power" "250mW"
-			(at 215.9 224.79 0)
+			(at 215.9 228.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25729,7 +25939,7 @@
 			)
 		)
 		(property "Reichelt PN" "1/4W 47K"
-			(at 215.9 224.79 0)
+			(at 215.9 228.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25740,7 +25950,7 @@
 			)
 		)
 		(property "Voltage" "250V"
-			(at 215.9 224.79 0)
+			(at 215.9 228.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25751,7 +25961,7 @@
 			)
 		)
 		(property "Tolerance" "5%"
-			(at 215.9 224.79 0)
+			(at 215.9 228.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25762,7 +25972,7 @@
 			)
 		)
 		(property "EMPTY" ""
-			(at 215.9 224.79 0)
+			(at 215.9 228.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25781,7 +25991,7 @@
 		(instances
 			(project "Interface"
 				(path "/034a0452-4afb-46f9-9a89-048fb002831a"
-					(reference "R44")
+					(reference "R45")
 					(unit 1)
 				)
 			)
@@ -27260,7 +27470,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "65a60fe1-a27f-49fd-8a5d-685bed319b80")
-		(property "Reference" "#PWR049"
+		(property "Reference" "#PWR051"
 			(at 256.54 64.77 0)
 			(hide yes)
 			(show_name no)
@@ -27320,7 +27530,7 @@
 		(instances
 			(project "Interface"
 				(path "/034a0452-4afb-46f9-9a89-048fb002831a"
-					(reference "#PWR049")
+					(reference "#PWR051")
 					(unit 1)
 				)
 			)
@@ -28065,7 +28275,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "6f9799a4-0702-48ec-908b-db1fc14be802")
-		(property "Reference" "#PWR052"
+		(property "Reference" "#PWR054"
 			(at 256.54 107.95 0)
 			(hide yes)
 			(show_name no)
@@ -28125,7 +28335,7 @@
 		(instances
 			(project "Interface"
 				(path "/034a0452-4afb-46f9-9a89-048fb002831a"
-					(reference "#PWR052")
+					(reference "#PWR054")
 					(unit 1)
 				)
 			)
@@ -28143,7 +28353,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "6fdfbdb6-e813-4775-a070-c5d683a1fdaa")
-		(property "Reference" "R40"
+		(property "Reference" "R41"
 			(at 212.09 34.2095 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -28271,7 +28481,7 @@
 		(instances
 			(project "Interface"
 				(path "/034a0452-4afb-46f9-9a89-048fb002831a"
-					(reference "R40")
+					(reference "R41")
 					(unit 1)
 				)
 			)
@@ -28945,7 +29155,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "76590452-54dc-41b4-b238-6650dd3035ae")
-		(property "Reference" "#PWR054"
+		(property "Reference" "#PWR056"
 			(at 256.54 135.89 0)
 			(hide yes)
 			(show_name no)
@@ -29005,7 +29215,7 @@
 		(instances
 			(project "Interface"
 				(path "/034a0452-4afb-46f9-9a89-048fb002831a"
-					(reference "#PWR054")
+					(reference "#PWR056")
 					(unit 1)
 				)
 			)
@@ -29023,7 +29233,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "773feb1e-17f2-4f01-ad71-9ae62ecdd45b")
-		(property "Reference" "#PWR047"
+		(property "Reference" "#PWR049"
 			(at 256.54 36.83 0)
 			(hide yes)
 			(show_name no)
@@ -29083,7 +29293,7 @@
 		(instances
 			(project "Interface"
 				(path "/034a0452-4afb-46f9-9a89-048fb002831a"
-					(reference "#PWR047")
+					(reference "#PWR049")
 					(unit 1)
 				)
 			)
@@ -29676,7 +29886,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "7d83f55e-66ea-40c7-8b9d-e534ef6e7974")
-		(property "Reference" "#PWR056"
+		(property "Reference" "#PWR058"
 			(at 311.15 210.82 0)
 			(hide yes)
 			(show_name no)
@@ -29736,7 +29946,7 @@
 		(instances
 			(project "Interface"
 				(path "/034a0452-4afb-46f9-9a89-048fb002831a"
-					(reference "#PWR056")
+					(reference "#PWR058")
 					(unit 1)
 				)
 			)
@@ -30582,7 +30792,7 @@
 	)
 	(symbol
 		(lib_id "Transistor_FET:Q_NMOS_GDS")
-		(at 222.25 186.69 0)
+		(at 222.25 190.5 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -30593,7 +30803,7 @@
 		(fields_autoplaced yes)
 		(uuid "89fb8c91-96ae-45f8-b508-0b918473b30f")
 		(property "Reference" "Q16"
-			(at 227.457 185.4778 0)
+			(at 227.457 189.2878 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -30604,7 +30814,7 @@
 			)
 		)
 		(property "Value" "IRL540NPBF"
-			(at 227.457 187.9021 0)
+			(at 227.457 191.7121 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -30615,7 +30825,7 @@
 			)
 		)
 		(property "Footprint" "Package_TO_SOT_THT:TO-220-3_Vertical"
-			(at 227.33 184.15 0)
+			(at 227.33 187.96 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -30626,7 +30836,7 @@
 			)
 		)
 		(property "Datasheet" "${KIPRJMOD}/../datasheets/infineon-irl540npbf-datasheet-en.pdf"
-			(at 222.25 186.69 0)
+			(at 222.25 190.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -30637,7 +30847,7 @@
 			)
 		)
 		(property "Description" "N-MOSFET transistor, gate/drain/source"
-			(at 222.25 186.69 0)
+			(at 222.25 190.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -30648,7 +30858,7 @@
 			)
 		)
 		(property "Voltage" "100V"
-			(at 222.25 186.69 0)
+			(at 222.25 190.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -30659,7 +30869,7 @@
 			)
 		)
 		(property "Amperage" "36A"
-			(at 222.25 186.69 0)
+			(at 222.25 190.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -30670,7 +30880,7 @@
 			)
 		)
 		(property "Power" "140W"
-			(at 222.25 186.69 0)
+			(at 222.25 190.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -30681,7 +30891,7 @@
 			)
 		)
 		(property "Reichelt PN" "IRL 540N"
-			(at 222.25 186.69 0)
+			(at 222.25 190.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -30692,7 +30902,7 @@
 			)
 		)
 		(property "EMPTY" ""
-			(at 222.25 186.69 0)
+			(at 222.25 190.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -32323,7 +32533,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "9a373ec7-7054-4e86-865b-9bf0eb6985e7")
-		(property "Reference" "R46"
+		(property "Reference" "R47"
 			(at 226.568 59.7478 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -32453,7 +32663,7 @@
 		(instances
 			(project "Interface"
 				(path "/034a0452-4afb-46f9-9a89-048fb002831a"
-					(reference "R46")
+					(reference "R47")
 					(unit 1)
 				)
 			)
@@ -32604,7 +32814,7 @@
 	)
 	(symbol
 		(lib_id "Transistor_FET:Q_NMOS_GDS")
-		(at 222.25 219.71 0)
+		(at 222.25 223.52 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -32615,7 +32825,7 @@
 		(fields_autoplaced yes)
 		(uuid "9c2a242c-5768-4cc3-80b9-07283fc4a41f")
 		(property "Reference" "Q17"
-			(at 227.457 218.4978 0)
+			(at 227.457 222.3078 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -32626,7 +32836,7 @@
 			)
 		)
 		(property "Value" "IRL540NPBF"
-			(at 227.457 220.9221 0)
+			(at 227.457 224.7321 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -32637,7 +32847,7 @@
 			)
 		)
 		(property "Footprint" "Package_TO_SOT_THT:TO-220-3_Vertical"
-			(at 227.33 217.17 0)
+			(at 227.33 220.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -32648,7 +32858,7 @@
 			)
 		)
 		(property "Datasheet" "${KIPRJMOD}/../datasheets/infineon-irl540npbf-datasheet-en.pdf"
-			(at 222.25 219.71 0)
+			(at 222.25 223.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -32659,7 +32869,7 @@
 			)
 		)
 		(property "Description" "N-MOSFET transistor, gate/drain/source"
-			(at 222.25 219.71 0)
+			(at 222.25 223.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -32670,7 +32880,7 @@
 			)
 		)
 		(property "Voltage" "100V"
-			(at 222.25 219.71 0)
+			(at 222.25 223.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -32681,7 +32891,7 @@
 			)
 		)
 		(property "Amperage" "36A"
-			(at 222.25 219.71 0)
+			(at 222.25 223.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -32692,7 +32902,7 @@
 			)
 		)
 		(property "Power" "140W"
-			(at 222.25 219.71 0)
+			(at 222.25 223.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -32703,7 +32913,7 @@
 			)
 		)
 		(property "Reichelt PN" "IRL 540N"
-			(at 222.25 219.71 0)
+			(at 222.25 223.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -32714,7 +32924,7 @@
 			)
 		)
 		(property "EMPTY" ""
-			(at 222.25 219.71 0)
+			(at 222.25 223.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -33186,7 +33396,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "9fb56636-0d57-45f5-ac3a-5b76ae4d3076")
-		(property "Reference" "#PWR057"
+		(property "Reference" "#PWR059"
 			(at 317.5 36.83 0)
 			(hide yes)
 			(show_name no)
@@ -33246,7 +33456,7 @@
 		(instances
 			(project "Interface"
 				(path "/034a0452-4afb-46f9-9a89-048fb002831a"
-					(reference "#PWR057")
+					(reference "#PWR059")
 					(unit 1)
 				)
 			)
@@ -33264,7 +33474,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "9fff0d2e-85ff-4b99-bf68-b9c8e276e829")
-		(property "Reference" "#PWR059"
+		(property "Reference" "#PWR061"
 			(at 317.5 92.71 0)
 			(hide yes)
 			(show_name no)
@@ -33324,7 +33534,7 @@
 		(instances
 			(project "Interface"
 				(path "/034a0452-4afb-46f9-9a89-048fb002831a"
-					(reference "#PWR059")
+					(reference "#PWR061")
 					(unit 1)
 				)
 			)
@@ -33708,7 +33918,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "a4d287f9-e471-4e02-b933-2700f485cfca")
-		(property "Reference" "#PWR043"
+		(property "Reference" "#PWR044"
 			(at 224.79 92.71 0)
 			(hide yes)
 			(show_name no)
@@ -33768,7 +33978,7 @@
 		(instances
 			(project "Interface"
 				(path "/034a0452-4afb-46f9-9a89-048fb002831a"
-					(reference "#PWR043")
+					(reference "#PWR044")
 					(unit 1)
 				)
 			)
@@ -33786,7 +33996,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "a5195a01-b1f2-4028-9b9a-1cedd514ae3d")
-		(property "Reference" "#PWR063"
+		(property "Reference" "#PWR065"
 			(at 370.84 241.3 0)
 			(hide yes)
 			(show_name no)
@@ -33846,7 +34056,7 @@
 		(instances
 			(project "Interface"
 				(path "/034a0452-4afb-46f9-9a89-048fb002831a"
-					(reference "#PWR063")
+					(reference "#PWR065")
 					(unit 1)
 				)
 			)
@@ -33864,7 +34074,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "a525ff6b-0432-42ef-876b-0945564563a2")
-		(property "Reference" "#PWR048"
+		(property "Reference" "#PWR050"
 			(at 256.54 52.07 0)
 			(hide yes)
 			(show_name no)
@@ -33924,7 +34134,7 @@
 		(instances
 			(project "Interface"
 				(path "/034a0452-4afb-46f9-9a89-048fb002831a"
-					(reference "#PWR048")
+					(reference "#PWR050")
 					(unit 1)
 				)
 			)
@@ -34021,7 +34231,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "a9769c0c-840d-4c78-b702-dac3d07d7ec5")
-		(property "Reference" "#PWR051"
+		(property "Reference" "#PWR053"
 			(at 256.54 92.71 0)
 			(hide yes)
 			(show_name no)
@@ -34081,7 +34291,7 @@
 		(instances
 			(project "Interface"
 				(path "/034a0452-4afb-46f9-9a89-048fb002831a"
-					(reference "#PWR051")
+					(reference "#PWR053")
 					(unit 1)
 				)
 			)
@@ -34245,7 +34455,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "aa76bb11-c3f9-43f2-9716-91b5859849e2")
-		(property "Reference" "R51"
+		(property "Reference" "R53"
 			(at 278.13 218.3595 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -34373,7 +34583,7 @@
 		(instances
 			(project "Interface"
 				(path "/034a0452-4afb-46f9-9a89-048fb002831a"
-					(reference "R51")
+					(reference "R53")
 					(unit 1)
 				)
 			)
@@ -34759,7 +34969,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "afccb2be-97a2-4d24-8215-57f75f34690c")
-		(property "Reference" "R37"
+		(property "Reference" "R38"
 			(at 210.82 100.2495 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -34887,7 +35097,7 @@
 		(instances
 			(project "Interface"
 				(path "/034a0452-4afb-46f9-9a89-048fb002831a"
-					(reference "R37")
+					(reference "R38")
 					(unit 1)
 				)
 			)
@@ -35061,7 +35271,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "bb1a5749-533c-4bd7-8a8a-3dd15dc42727")
-		(property "Reference" "#PWR036"
+		(property "Reference" "#PWR037"
 			(at 205.74 172.72 0)
 			(hide yes)
 			(show_name no)
@@ -35121,7 +35331,7 @@
 		(instances
 			(project "Interface"
 				(path "/034a0452-4afb-46f9-9a89-048fb002831a"
-					(reference "#PWR036")
+					(reference "#PWR037")
 					(unit 1)
 				)
 			)
@@ -35139,7 +35349,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "bbabd807-9b1a-47f7-879e-30648e53e91c")
-		(property "Reference" "#PWR055"
+		(property "Reference" "#PWR057"
 			(at 299.72 250.19 0)
 			(hide yes)
 			(show_name no)
@@ -35199,7 +35409,7 @@
 		(instances
 			(project "Interface"
 				(path "/034a0452-4afb-46f9-9a89-048fb002831a"
-					(reference "#PWR055")
+					(reference "#PWR057")
 					(unit 1)
 				)
 			)
@@ -35920,7 +36130,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "c2bcac27-4bd5-4823-85fd-5022773aeb9c")
-		(property "Reference" "R56"
+		(property "Reference" "R58"
 			(at 348.488 174.0478 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -36061,7 +36271,7 @@
 		(instances
 			(project "Interface"
 				(path "/034a0452-4afb-46f9-9a89-048fb002831a"
-					(reference "R56")
+					(reference "R58")
 					(unit 1)
 				)
 			)
@@ -36519,7 +36729,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "c8df21f2-2f58-499b-9480-119a465fba7f")
-		(property "Reference" "#PWR058"
+		(property "Reference" "#PWR060"
 			(at 317.5 64.77 0)
 			(hide yes)
 			(show_name no)
@@ -36579,7 +36789,7 @@
 		(instances
 			(project "Interface"
 				(path "/034a0452-4afb-46f9-9a89-048fb002831a"
-					(reference "#PWR058")
+					(reference "#PWR060")
 					(unit 1)
 				)
 			)
@@ -36743,7 +36953,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "cb40a869-f57a-4717-834c-cb4aa2212206")
-		(property "Reference" "R47"
+		(property "Reference" "R48"
 			(at 226.568 92.7678 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -36873,7 +37083,7 @@
 		(instances
 			(project "Interface"
 				(path "/034a0452-4afb-46f9-9a89-048fb002831a"
-					(reference "R47")
+					(reference "R48")
 					(unit 1)
 				)
 			)
@@ -37291,7 +37501,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "cf51258d-31ae-4481-86d7-53b64b00e787")
-		(property "Reference" "#PWR060"
+		(property "Reference" "#PWR062"
 			(at 317.5 120.65 0)
 			(hide yes)
 			(show_name no)
@@ -37351,7 +37561,7 @@
 		(instances
 			(project "Interface"
 				(path "/034a0452-4afb-46f9-9a89-048fb002831a"
-					(reference "#PWR060")
+					(reference "#PWR062")
 					(unit 1)
 				)
 			)
@@ -37624,6 +37834,84 @@
 			(project "Interface"
 				(path "/034a0452-4afb-46f9-9a89-048fb002831a"
 					(reference "SW2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+28V")
+		(at 224.79 173.99 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "cf673d2f-6d1d-4b3e-929e-aee03d6e6a24")
+		(property "Reference" "#PWR045"
+			(at 224.79 177.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+5V"
+			(at 224.79 169.8569 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 231.14 172.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 231.14 172.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+28V\""
+			(at 224.79 173.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "fbf38a81-8769-4ed6-8911-02639decb8f3")
+		)
+		(instances
+			(project "Interface"
+				(path "/034a0452-4afb-46f9-9a89-048fb002831a"
+					(reference "#PWR045")
 					(unit 1)
 				)
 			)
@@ -38825,7 +39113,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 224.79 208.28 180)
+		(at 224.79 212.09 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -38835,8 +39123,8 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "e0efdae1-cccf-4792-8b61-f5ee47789bca")
-		(property "Reference" "R48"
-			(at 226.568 207.0678 0)
+		(property "Reference" "R50"
+			(at 226.568 210.8778 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -38847,7 +39135,7 @@
 			)
 		)
 		(property "Value" "10k"
-			(at 226.568 209.4921 0)
+			(at 226.568 213.3021 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -38858,7 +39146,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical"
-			(at 226.568 208.28 90)
+			(at 226.568 212.09 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -38869,7 +39157,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 224.79 208.28 0)
+			(at 224.79 212.09 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -38880,7 +39168,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 224.79 208.28 0)
+			(at 224.79 212.09 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -38891,7 +39179,7 @@
 			)
 		)
 		(property "Power" "250mW"
-			(at 224.79 208.28 0)
+			(at 224.79 212.09 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -38902,7 +39190,7 @@
 			)
 		)
 		(property "Reichelt PN" "1/4W 10K"
-			(at 224.79 208.28 0)
+			(at 224.79 212.09 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -38913,7 +39201,7 @@
 			)
 		)
 		(property "Voltage" "250V"
-			(at 224.79 208.28 0)
+			(at 224.79 212.09 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -38924,7 +39212,7 @@
 			)
 		)
 		(property "Tolerance" "5%"
-			(at 224.79 208.28 0)
+			(at 224.79 212.09 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -38935,7 +39223,7 @@
 			)
 		)
 		(property "EMPTY" ""
-			(at 224.79 208.28 0)
+			(at 224.79 212.09 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -38954,7 +39242,7 @@
 		(instances
 			(project "Interface"
 				(path "/034a0452-4afb-46f9-9a89-048fb002831a"
-					(reference "R48")
+					(reference "R50")
 					(unit 1)
 				)
 			)
@@ -39116,7 +39404,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "e1fb63e6-0962-4838-8388-3311ac14dbd7")
-		(property "Reference" "#PWR062"
+		(property "Reference" "#PWR064"
 			(at 365.76 121.92 0)
 			(hide yes)
 			(show_name no)
@@ -39176,7 +39464,7 @@
 		(instances
 			(project "Interface"
 				(path "/034a0452-4afb-46f9-9a89-048fb002831a"
-					(reference "#PWR062")
+					(reference "#PWR064")
 					(unit 1)
 				)
 			)
@@ -39194,7 +39482,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "e2339bfd-fe9f-43e7-ba8f-e59253593a7e")
-		(property "Reference" "#PWR042"
+		(property "Reference" "#PWR043"
 			(at 224.79 59.69 0)
 			(hide yes)
 			(show_name no)
@@ -39254,7 +39542,7 @@
 		(instances
 			(project "Interface"
 				(path "/034a0452-4afb-46f9-9a89-048fb002831a"
-					(reference "#PWR042")
+					(reference "#PWR043")
 					(unit 1)
 				)
 			)
@@ -39953,7 +40241,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "eb88ce63-7ec5-497c-a76b-e6cc590b8db6")
-		(property "Reference" "R42"
+		(property "Reference" "R43"
 			(at 217.678 109.2778 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -40083,7 +40371,7 @@
 		(instances
 			(project "Interface"
 				(path "/034a0452-4afb-46f9-9a89-048fb002831a"
-					(reference "R42")
+					(reference "R43")
 					(unit 1)
 				)
 			)
@@ -40091,7 +40379,7 @@
 	)
 	(symbol
 		(lib_id "power:+3V3")
-		(at 224.79 203.2 0)
+		(at 224.79 207.01 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -40101,8 +40389,8 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "ee24f933-3f29-475d-aaaf-78302a55cfdb")
-		(property "Reference" "#PWR044"
-			(at 224.79 207.01 0)
+		(property "Reference" "#PWR046"
+			(at 224.79 210.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -40113,7 +40401,7 @@
 			)
 		)
 		(property "Value" "+3V3"
-			(at 224.79 199.0669 0)
+			(at 224.79 202.8769 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -40123,7 +40411,7 @@
 			)
 		)
 		(property "Footprint" "Package_DIP:DIP-24_W7.62mm"
-			(at 224.79 203.2 0)
+			(at 224.79 207.01 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -40134,7 +40422,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 224.79 203.2 0)
+			(at 224.79 207.01 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -40145,7 +40433,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+3V3\""
-			(at 224.79 203.2 0)
+			(at 224.79 207.01 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -40161,7 +40449,7 @@
 		(instances
 			(project "Interface"
 				(path "/034a0452-4afb-46f9-9a89-048fb002831a"
-					(reference "#PWR044")
+					(reference "#PWR046")
 					(unit 1)
 				)
 			)
@@ -40257,7 +40545,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "f19ae34f-2e49-4e55-b2eb-e92aafd77c91")
-		(property "Reference" "R53"
+		(property "Reference" "R55"
 			(at 315.468 212.1478 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -40387,7 +40675,7 @@
 		(instances
 			(project "Interface"
 				(path "/034a0452-4afb-46f9-9a89-048fb002831a"
-					(reference "R53")
+					(reference "R55")
 					(unit 1)
 				)
 			)
@@ -40405,7 +40693,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "f32428b0-f79c-49ee-9bcb-26f3f2afd525")
-		(property "Reference" "R41"
+		(property "Reference" "R42"
 			(at 217.678 76.2578 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -40535,7 +40823,7 @@
 		(instances
 			(project "Interface"
 				(path "/034a0452-4afb-46f9-9a89-048fb002831a"
-					(reference "R41")
+					(reference "R42")
 					(unit 1)
 				)
 			)
@@ -40838,7 +41126,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 210.82 186.69 90)
+		(at 210.82 190.5 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -40848,8 +41136,8 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "f6ec164c-3940-4dd6-91a7-c028f656d342")
-		(property "Reference" "R38"
-			(at 210.82 181.5295 90)
+		(property "Reference" "R39"
+			(at 210.82 185.3395 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -40859,7 +41147,7 @@
 			)
 		)
 		(property "Value" "100"
-			(at 210.82 183.9538 90)
+			(at 210.82 187.7638 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -40869,7 +41157,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical"
-			(at 210.82 188.468 90)
+			(at 210.82 192.278 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -40880,7 +41168,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 210.82 186.69 0)
+			(at 210.82 190.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -40891,7 +41179,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 210.82 186.69 0)
+			(at 210.82 190.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -40902,7 +41190,7 @@
 			)
 		)
 		(property "Power" "250mW"
-			(at 210.82 186.69 90)
+			(at 210.82 190.5 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -40913,7 +41201,7 @@
 			)
 		)
 		(property "Reichelt PN" "1/4W 100"
-			(at 210.82 186.69 90)
+			(at 210.82 190.5 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -40924,7 +41212,7 @@
 			)
 		)
 		(property "Voltage" "250V"
-			(at 210.82 186.69 90)
+			(at 210.82 190.5 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -40935,7 +41223,7 @@
 			)
 		)
 		(property "Tolerance" "5%"
-			(at 210.82 186.69 90)
+			(at 210.82 190.5 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -40946,7 +41234,7 @@
 			)
 		)
 		(property "EMPTY" ""
-			(at 210.82 186.69 90)
+			(at 210.82 190.5 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -40965,7 +41253,7 @@
 		(instances
 			(project "Interface"
 				(path "/034a0452-4afb-46f9-9a89-048fb002831a"
-					(reference "R38")
+					(reference "R39")
 					(unit 1)
 				)
 			)
@@ -41044,6 +41332,154 @@
 			(project "Interface"
 				(path "/034a0452-4afb-46f9-9a89-048fb002831a"
 					(reference "#PWR08")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 203.2 218.44 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "f7765b3d-69b6-41ee-a01e-d34ed6161d6e")
+		(property "Reference" "R36"
+			(at 204.978 217.2278 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "10k"
+			(at 204.978 219.6521 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical"
+			(at 201.422 218.44 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 203.2 218.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 203.2 218.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Voltage" "250V"
+			(at 203.2 218.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Power" "250mW"
+			(at 203.2 218.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Dielectric" ""
+			(at 203.2 218.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Amperage" ""
+			(at 203.2 218.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Reichelt PN" "1/4W 100K"
+			(at 203.2 218.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Tolerance" "5%"
+			(at 203.2 218.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "6cf00527-f9ca-4663-bbaf-612405f0cb01")
+		)
+		(pin "1"
+			(uuid "1306abf4-4901-4523-9bd2-3057b15db749")
+		)
+		(instances
+			(project "Interface"
+				(path "/034a0452-4afb-46f9-9a89-048fb002831a"
+					(reference "R36")
 					(unit 1)
 				)
 			)
@@ -41686,7 +42122,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "fc87802b-effc-4497-9b56-88fa3f7c8c12")
-		(property "Reference" "#PWR037"
+		(property "Reference" "#PWR038"
 			(at 215.9 90.17 0)
 			(hide yes)
 			(show_name no)
@@ -41746,7 +42182,7 @@
 		(instances
 			(project "Interface"
 				(path "/034a0452-4afb-46f9-9a89-048fb002831a"
-					(reference "#PWR037")
+					(reference "#PWR038")
 					(unit 1)
 				)
 			)
@@ -41764,7 +42200,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "fcf63e91-b386-4f60-846f-ea924ccbda94")
-		(property "Reference" "#PWR053"
+		(property "Reference" "#PWR055"
 			(at 256.54 120.65 0)
 			(hide yes)
 			(show_name no)
@@ -41824,7 +42260,7 @@
 		(instances
 			(project "Interface"
 				(path "/034a0452-4afb-46f9-9a89-048fb002831a"
-					(reference "#PWR053")
+					(reference "#PWR055")
 					(unit 1)
 				)
 			)
@@ -42124,6 +42560,84 @@
 			(project "Interface"
 				(path "/034a0452-4afb-46f9-9a89-048fb002831a"
 					(reference "#PWR04")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+12V")
+		(at 203.2 213.36 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "ffa23aac-b929-431a-b7b6-635f7809b0ab")
+		(property "Reference" "#PWR036"
+			(at 203.2 217.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+12V-FAN"
+			(at 203.2 209.2269 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 203.2 213.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 203.2 213.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+12V\""
+			(at 203.2 213.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "19cb8210-882a-41c5-a41c-64c65a4b7b12")
+		)
+		(instances
+			(project "Interface"
+				(path "/034a0452-4afb-46f9-9a89-048fb002831a"
+					(reference "#PWR036")
 					(unit 1)
 				)
 			)

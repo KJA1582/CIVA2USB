@@ -17,7 +17,7 @@ BreakBeforeBinaryOperators: NonAssignment
 AlignOperands: Align
 AlignTrailingComments: true
 AlignAfterOpenBracket: Align
-IndentCaseLabels: false
+IndentCaseLabels: true
 KeepEmptyLinesAtTheStartOfBlocks: true
 MaxEmptyLinesToKeep: 2
 ReflowComments: false
