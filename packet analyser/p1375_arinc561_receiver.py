@@ -807,11 +807,11 @@ def decode_capture(
         if not candidates:
             continue
 
-        # Default to requested phase when not in debug mode.
-        # In diagnostic phase mode choose the least-saturated result.
-        best = max(
+        # Always decode using the requested DATA phase.
+        # Other phases are diagnostic candidates only.
+        best = min(
             candidates,
-            key=lambda x: x["score"],
+            key=lambda x: abs(x["phase"] - args.data_phase),
         )
 
         bits = best["bits"]
