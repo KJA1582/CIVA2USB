@@ -1,4 +1,4 @@
-// Local state only. Not yet linked to reports.
+// bat, msuBat, warn, readyNav, psOn, backlight and fan are sent in report 9. The rest is local only.
 export const CONTROLS = {
   data: 3, // index into DATA
   mode: 0, // index into MODES
@@ -9,6 +9,9 @@ export const CONTROLS = {
   warn: false,
   msuBat: false,
   readyNav: false,
+  psOn: false,
+  backlight: 0, // 0..255
+  fan: 100, // percent
 };
 export type Controls = typeof CONTROLS;
 export type SetControls = (c: Partial<Controls>) => void;

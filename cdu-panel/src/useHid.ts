@@ -51,12 +51,13 @@ export function useHid() {
       .catch(fail);
 
   const send = useCallback(
-    async (id: number, data: number[]) => {
+    async (id: number, data: number[], feature = false) => {
       if (!device) {
         return false;
       }
       try {
-        await device.sendReport(id, new Uint8Array(data));
+        const bytes = new Uint8Array(data);
+        await (feature ? device.sendFeatureReport(id, bytes) : device.sendReport(id, bytes));
         return true;
       } catch (e) {
         fail(e);

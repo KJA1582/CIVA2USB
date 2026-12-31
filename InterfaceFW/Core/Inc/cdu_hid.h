@@ -3,6 +3,7 @@
 
 #include <stdint.h>
 
+void CduHid_Init(void);
 void CduHid_Receive(const uint8_t *report);
 void CduHid_Poll(void);
 

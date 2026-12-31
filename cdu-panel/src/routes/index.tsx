@@ -1,8 +1,9 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { useEffect, useRef, useState } from 'react';
 import { EMPTY, REPORT_ID, allowed, report, type Label, type Panel } from '../arinc';
+import { BOARD_ID, SYSTEM_ID, boardReport } from '../board';
 import { Cdu, type Cursor } from '../Cdu';
-import { CONTROLS, type SetControls } from '../controls';
+import { CONTROLS, type Controls, type SetControls } from '../controls';
 import { Msu } from '../Msu';
 import { useHid } from '../useHid';
 
@@ -10,6 +11,12 @@ export const Route = createFileRoute('/')({ component: Home });
 
 const LABELS: Label[] = ['001', '004', '002'];
 const hex = (d: number[]) => d.map((b) => b.toString(16).padStart(2, '0').toUpperCase()).join(' ');
+
+type Output = { name: string; id: number; data: number[] };
+const outputs = (p: Panel, c: Controls): Output[] => [
+  ...LABELS.map((l) => ({ name: `label ${l}`, id: REPORT_ID[l], data: report(l, p) })),
+  { name: 'board outputs', id: BOARD_ID, data: boardReport(c) },
+];
 
 function Home() {
   const [panel, setPanel] = useState<Panel>(EMPTY);
@@ -20,16 +27,16 @@ function Home() {
   const [repeat, setRepeat] = useState(false);
   const [log, setLog] = useState<string[]>([]);
   const { device, error, connect, send } = useHid();
-  const sent = useRef<Partial<Record<Label, string>>>({});
-  const latest = useRef(panel);
+  const sent = useRef<Record<number, string>>({});
+  const current = outputs(panel, controls);
+  const latest = useRef(current);
   // eslint-disable-next-line react-hooks/refs
-  latest.current = panel;
+  latest.current = current;
 
-  const sendLabel = async (label: Label, quiet = false) => {
-    const data = report(label, latest.current);
-    if ((await send(REPORT_ID[label], data)) && !quiet) {
+  const sendOutput = async ({ name, id, data }: Output, quiet = false) => {
+    if ((await send(id, data)) && !quiet) {
       const time = new Date().toLocaleTimeString('de-DE');
-      setLog((l) => [`${time}  Label ${label}  ${hex(data)}`, ...l].slice(0, 8));
+      setLog((l) => [`${time}  ${name}  ${hex(data)}`, ...l].slice(0, 8));
     }
   };
 
@@ -41,20 +48,20 @@ function Home() {
     if (!auto || !device) {
       return;
     }
-    for (const label of LABELS) {
-      const key = hex(report(label, panel));
-      if (sent.current[label] !== key) {
-        sent.current[label] = key;
-        sendLabel(label);
+    for (const o of latest.current) {
+      const key = hex(o.data);
+      if (sent.current[o.id] !== key) {
+        sent.current[o.id] = key;
+        sendOutput(o);
       }
     }
-  }, [panel, auto, device]);
+  }, [panel, controls, auto, device]);
 
   useEffect(() => {
     if (!repeat) {
       return;
     }
-    const t = setInterval(() => LABELS.forEach((l) => sendLabel(l, true)), 200);
+    const t = setInterval(() => latest.current.forEach((o) => sendOutput(o, true)), 200);
     return () => clearInterval(t);
   }, [repeat, send]);
 
@@ -85,6 +92,20 @@ function Home() {
     </label>
   );
 
+  const slider = (text: string, value: number, max: number, _set: (v: number) => void) => (
+    <label>
+      {text}: {Math.round((value * 100) / max)} %
+      <br />
+      <input type="range" min={0} max={max} value={value} onChange={(e) => _set(Number(e.target.value))} />
+    </label>
+  );
+
+  const bootloader = async () => {
+    if (window.confirm('Restart the CDU in bootloader mode?')) {
+      await send(SYSTEM_ID, [1], true);
+    }
+  };
+
   return (
     <main>
       <div className="panels">
@@ -112,17 +133,23 @@ function Home() {
             {c === ' ' ? 'Blank digit' : `Enter ${c}`}
           </button>
         ))}
+        {check('PS_ON', controls.psOn, (psOn) => set({ psOn }))}
+        {slider('Backlight', controls.backlight, 255, (backlight) => set({ backlight }))}
+        {slider('Fan', controls.fan, 100, (fan) => set({ fan }))}
         {check('Send on change', auto, setAuto)}
         {check('Repeat every 200 ms', repeat, setRepeat)}
         {check('Block insert in POS', panel.blockInsert, (v) => setPanel({ ...panel, blockInsert: v }))}
         {check('Exit insert', panel.exitInsert, (v) => setPanel({ ...panel, exitInsert: v }))}
-        {LABELS.map((l) => (
-          <button key={l} disabled={!device} onClick={() => sendLabel(l)}>
-            Send label {l}
-            <code>{hex(report(l, panel))}</code>
+        {current.map((o) => (
+          <button key={o.id} disabled={!device} onClick={() => sendOutput(o)}>
+            Send {o.name}
+            <code>{hex(o.data)}</code>
           </button>
         ))}
         <button onClick={() => setPanel(EMPTY)}>Clear panel</button>
+        <button disabled={!device} onClick={bootloader}>
+          Enter bootloader
+        </button>
         <pre>{log.join('\n')}</pre>
       </aside>
     </main>

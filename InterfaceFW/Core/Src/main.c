@@ -109,6 +109,7 @@ int main(void)
   HAL_Delay(100);
   HAL_GPIO_WritePin(USB_PIN_GPIO_Port, USB_PIN_Pin, GPIO_PIN_SET);
   ArincTx_Init();
+  CduHid_Init();
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -116,8 +117,8 @@ int main(void)
   while (1)
   {
     /* USER CODE END WHILE */
-    CduHid_Poll();
     /* USER CODE BEGIN 3 */
+    CduHid_Poll();
   }
   /* USER CODE END 3 */
 }
