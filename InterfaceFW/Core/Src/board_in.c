@@ -4,6 +4,8 @@
 #include "board_in.h"
 
 #define MSU_PINS (MSU_V_Pin | MSU_W_Pin | MSU_e_Pin | MSU_f_Pin)
+#define MSU_OFF 0U
+#define MSU_STBY 1U
 #define MSU_INVALID 7U
 
 /* TIM2 counts us. 2 pulses per revolution */
@@ -12,6 +14,8 @@
 #define TACH_MIN_US 4000UL
 
 static volatile uint8_t msu;
+/* STBY was touched since the last ALIGN, NAV or ATT. Only then can the selector be at OFF */
+static volatile uint8_t off_possible = 1;
 static volatile uint8_t test;
 static volatile uint32_t tach_edge;
 static volatile uint32_t tach_count;
@@ -22,9 +26,9 @@ static uint8_t read_msu(void)
   switch (~GPIOA->IDR & MSU_PINS)
   {
     case 0:
-      return 0; /* OFF */
+      return MSU_OFF;
     case MSU_V_Pin | MSU_W_Pin | MSU_e_Pin:
-      return 1; /* STBY */
+      return MSU_STBY;
     case MSU_W_Pin | MSU_e_Pin:
       return 2; /* ALIGN */
     case MSU_W_Pin:
@@ -41,15 +45,24 @@ static uint8_t read_test(void)
   return (GPIOA->IDR & TEST_Pin) ? 0U : 1U;
 }
 
-/* An edge during the callback has restarted the timer. That run decides then */
+/* An edge during the callback has restarted the timer. That run decides then.
+ * All contacts are open at OFF, but also between two positions or with a broken wire */
 static void msu_stable(TIM_HandleTypeDef *htim)
 {
   uint8_t value = read_msu();
 
-  if (!(htim->Instance->CR1 & TIM_CR1_CEN))
+  if (htim->Instance->CR1 & TIM_CR1_CEN)
+    return;
+
+  if (value == MSU_OFF && !off_possible)
   {
-    msu = value;
+    value = MSU_INVALID;
   }
+  else if (value > MSU_STBY && value != MSU_INVALID)
+  {
+    off_possible = 0;
+  }
+  msu = value;
 }
 
 static void test_stable(TIM_HandleTypeDef *htim)
@@ -101,6 +114,11 @@ void HAL_GPIO_EXTI_Callback(uint16_t pin)
   }
   else if (pin & MSU_PINS)
   {
+    /* Contact V is closed at STBY only. Seen here even if the selector is turned fast */
+    if (!(GPIOA->IDR & MSU_V_Pin))
+    {
+      off_possible = 1;
+    }
     debounce_restart(TIM6);
   }
   else if (pin == TEST_Pin)

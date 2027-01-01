@@ -6,3 +6,4 @@ Trace INSERT light to chips
 
 Test MSU Out report
   Waiting on cables
+  Test OFF protection
