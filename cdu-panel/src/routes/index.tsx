@@ -29,7 +29,9 @@ function Home() {
   const [log, setLog] = useState<string[]>([]);
   const { device, error, connect, send } = useHid();
   const inputs = useInputs(device);
-  const shown = { ...controls, msu: inputs.msu ?? controls.msu };
+  const [followMsu, setFollowMsu] = useState(true);
+  // Without the MSU input the panel stays at the default position
+  const shown = followMsu ? { ...controls, msu: inputs.msu ?? controls.msu } : controls;
   const sent = useRef<Record<number, string>>({});
   const current = outputs(panel, controls);
   const latest = useRef(current);
@@ -147,6 +149,7 @@ function Home() {
           <br />
           TEST: {inputs.test ? 'pressed' : 'released'}
         </output>
+        {check('Follow MSU selector', followMsu, setFollowMsu)}
         {check('Send on change', auto, setAuto)}
         {check('Repeat every 200 ms', repeat, setRepeat)}
         {check('Block insert in POS', panel.blockInsert, (v) => setPanel({ ...panel, blockInsert: v }))}
