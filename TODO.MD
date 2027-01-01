@@ -3,3 +3,6 @@ Test C2R card in Unit2
 
 Trace INSERT light to chips
   Fix C2R card in Unit2
+
+Test MSU Out report
+  Waiting on cables

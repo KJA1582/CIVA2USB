@@ -25,6 +25,7 @@
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 #include "arinc_tx.h"
+#include "board_in.h"
 #include "cdu_hid.h"
 /* USER CODE END Includes */
 
@@ -109,6 +110,7 @@ int main(void)
   HAL_Delay(100);
   HAL_GPIO_WritePin(USB_PIN_GPIO_Port, USB_PIN_Pin, GPIO_PIN_SET);
   ArincTx_Init();
+  BoardIn_Init();
   CduHid_Init();
   /* USER CODE END 2 */
 

@@ -3,9 +3,10 @@ import { useEffect, useRef, useState } from 'react';
 import { EMPTY, REPORT_ID, allowed, report, type Label, type Panel } from '../arinc';
 import { BOARD_ID, SYSTEM_ID, boardReport } from '../board';
 import { Cdu, type Cursor } from '../Cdu';
-import { CONTROLS, type Controls, type SetControls } from '../controls';
+import { CONTROLS, MSU, type Controls, type SetControls } from '../controls';
 import { Msu } from '../Msu';
 import { useHid } from '../useHid';
+import { useInputs } from '../useInputs';
 
 export const Route = createFileRoute('/')({ component: Home });
 
@@ -27,6 +28,8 @@ function Home() {
   const [repeat, setRepeat] = useState(false);
   const [log, setLog] = useState<string[]>([]);
   const { device, error, connect, send } = useHid();
+  const inputs = useInputs(device);
+  const shown = { ...controls, msu: inputs.msu ?? controls.msu };
   const sent = useRef<Record<number, string>>({});
   const current = outputs(panel, controls);
   const latest = useRef(current);
@@ -109,11 +112,12 @@ function Home() {
   return (
     <main>
       <div className="panels">
-        <Msu controls={controls} set={set} />
+        <Msu controls={shown} set={set} />
         <Cdu
           panel={panel}
           cursor={cursor}
-          controls={controls}
+          controls={shown}
+          test={inputs.test}
           set={set}
           select={setCursor}
           type={type}
@@ -136,6 +140,13 @@ function Home() {
         {check('PS_ON', controls.psOn, (psOn) => set({ psOn }))}
         {slider('Backlight', controls.backlight, 255, (backlight) => set({ backlight }))}
         {slider('Fan', controls.fan, 100, (fan) => set({ fan }))}
+        <output>
+          Fan speed: {inputs.rpm ?? '-'} RPM
+          <br />
+          MSU: {!inputs.msuValid ? 'invalid' : inputs.msu === null ? '-' : MSU[inputs.msu]}
+          <br />
+          TEST: {inputs.test ? 'pressed' : 'released'}
+        </output>
         {check('Send on change', auto, setAuto)}
         {check('Repeat every 200 ms', repeat, setRepeat)}
         {check('Block insert in POS', panel.blockInsert, (v) => setPanel({ ...panel, blockInsert: v }))}

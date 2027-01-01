@@ -46,6 +46,7 @@ target_link_directories(${CMAKE_PROJECT_NAME} PRIVATE
 target_sources(${CMAKE_PROJECT_NAME} PRIVATE
     # Add user sources here
     Core/src/arinc_tx.c
+    Core/src/board_in.c
     Core/src/cdu_hid.c
 )
 

@@ -1,8 +1,12 @@
 #include "main.h"
 #include "tim.h"
 #include "arinc_tx.h"
+#include "board_in.h"
 #include "cdu_hid.h"
+#include "usbd_customhid.h"
 
+#define RID_SWITCHES 4U
+#define RID_FAN 5U
 #define RID_LABEL_001 6U
 #define RID_LABEL_004 7U
 #define RID_LABEL_002 8U
@@ -13,6 +17,11 @@
 
 /* Counts per ms, 0 to 100 % in about 150 ms (cold lamp inrush) */
 #define BACKLIGHT_STEP 7U
+
+/* Reports 4 and 5 repeat at this rate, so a host that opens the device late gets the state */
+#define STATUS_MS 500U
+
+extern USBD_HandleTypeDef hUsbDeviceFS;
 
 static volatile uint8_t dfu_request;
 static volatile uint32_t backlight_target;
@@ -70,6 +79,55 @@ static void backlight_poll(void)
   __HAL_TIM_SET_COMPARE(&htim3, TIM_CHANNEL_1, duty);
 }
 
+static uint8_t send_report(uint8_t *report, uint16_t len)
+{
+  uint8_t sent = 0;
+
+  /* The USB interrupt changes the same endpoint state */
+  HAL_NVIC_DisableIRQ(USB_IRQn);
+  if (hUsbDeviceFS.dev_state == USBD_STATE_CONFIGURED)
+  {
+    sent = USBD_CUSTOM_HID_SendReport(&hUsbDeviceFS, report, len) == (uint8_t)USBD_OK;
+  }
+  HAL_NVIC_EnableIRQ(USB_IRQn);
+  return sent;
+}
+
+/* Switches go out on change, both reports every STATUS_MS. A busy endpoint is retried */
+static void inputs_poll(void)
+{
+  static uint8_t switches[2] = {RID_SWITCHES};
+  static uint8_t fan[3] = {RID_FAN};
+  static uint8_t switches_due;
+  static uint8_t fan_due;
+  static uint32_t last;
+  uint8_t state = BoardIn_Switches();
+
+  if (state != switches[1])
+  {
+    switches[1] = state;
+    switches_due = 1;
+  }
+  if (HAL_GetTick() - last >= STATUS_MS)
+  {
+    uint32_t rpm = BoardIn_FanRpm();
+
+    last = HAL_GetTick();
+    fan[1] = (uint8_t)rpm;
+    fan[2] = (uint8_t)(rpm >> 8);
+    switches_due = 1;
+    fan_due = 1;
+  }
+  if (switches_due && send_report(switches, sizeof(switches)))
+  {
+    switches_due = 0;
+  }
+  if (fan_due && send_report(fan, sizeof(fan)))
+  {
+    fan_due = 0;
+  }
+}
+
 /* Fan starts at full speed, backlight off */
 void CduHid_Init(void)
 {
@@ -92,39 +150,40 @@ void CduHid_Receive(const uint8_t *report)
 
   switch (report[0])
   {
-  case RID_LABEL_001:
-    ArincTx_Send(ARINC_L001, ((uint32_t)(report[1] & 0x1FU) << 9)          /* REMOTE .. INSERT */
-                                 | ((uint32_t)report[2] << 14)             /* TO, FROM */
-                                 | ((uint32_t)(report[1] & 0x20U) << 18)); /* ALERT */
-    break;
+    case RID_LABEL_001:
+      ArincTx_Send(ARINC_L001, ((uint32_t)(report[1] & 0x1FU) << 9)          /* REMOTE .. INSERT */
+                                   | ((uint32_t)report[2] << 14)             /* TO, FROM */
+                                   | ((uint32_t)(report[1] & 0x20U) << 18)); /* ALERT */
+      break;
 
-  case RID_LABEL_002:
-    ArincTx_Send(ARINC_L002, data);
-    break;
+    case RID_LABEL_002:
+      ArincTx_Send(ARINC_L002, data);
+      break;
 
-  case RID_LABEL_004:
-    ArincTx_Send(ARINC_L004, data & 0xCFFFFFUL);
-    break;
+    case RID_LABEL_004:
+      ArincTx_Send(ARINC_L004, data & 0xCFFFFFUL);
+      break;
 
-  case RID_BOARD:
-    set_board(report);
-    break;
+    case RID_BOARD:
+      set_board(report);
+      break;
 
-  case RID_SYSTEM:
-    if (report[1] & 0x01U)
-    {
-      dfu_request = 1;
-    }
-    break;
+    case RID_SYSTEM:
+      if (report[1] & 0x01U)
+      {
+        dfu_request = 1;
+      }
+      break;
 
-  default:
-    break;
+    default:
+      break;
   }
 }
 
 void CduHid_Poll(void)
 {
   backlight_poll();
+  inputs_poll();
   if (!dfu_request)
   {
     return;

@@ -9,6 +9,7 @@ type Props = {
   panel: Panel;
   cursor: Cursor;
   controls: Controls;
+  test: boolean;
   set: SetControls;
   select: (c: Cursor) => void;
   toggle: (k: Flag | 'north' | 'south' | 'east' | 'west') => void;
@@ -60,7 +61,7 @@ const KEYS: [string, number, number, string, string?, number?, number?][] = [
   ['0', 357, 639, '0'],
 ];
 
-export function Cdu({ panel, cursor, controls: c, set, select, toggle, type, clear }: Props) {
+export function Cdu({ panel, cursor, controls: c, test, set, select, toggle, type, clear }: Props) {
   // MSU OFF cuts CDU power. Only BAT and WARN can light then.
   const power = c.msu !== 0;
   const digits = (field: Field, y: number) =>
@@ -203,8 +204,8 @@ export function Cdu({ panel, cursor, controls: c, set, select, toggle, type, cle
         </g>
       ))}
       <path d="M238 657v16" className="pointer" transform={`rotate(${c.mode ? 48 : -48} 238 687)`} />
-      <g>
-        <circle cx="238" cy="687" r="22" className="knob" />
+      <g role="img" aria-label={`Test button: ${test ? 'pressed' : 'released'}`}>
+        <circle cx="238" cy="687" r="22" className={test ? 'knob pressed' : 'knob'} />
         <text x="238" y="691" style={{ fontSize: 11 }}>
           TEST
         </text>

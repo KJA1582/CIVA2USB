@@ -2,7 +2,7 @@
 export const CONTROLS = {
   data: 3, // index into DATA
   mode: 0, // index into MODES
-  msu: 3, // index into MSU
+  msu: 3, // index into MSU, replaced by the board input while connected
   wpt: 0,
   wptChg: false,
   bat: false,

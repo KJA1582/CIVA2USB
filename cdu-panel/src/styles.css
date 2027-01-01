@@ -106,6 +106,9 @@ text {
   stroke: #8d8e96;
   stroke-width: 3;
 }
+.knob.pressed {
+  fill: #ffc55c;
+}
 .pointer {
   stroke: #111;
   stroke-width: 8;

@@ -122,8 +122,8 @@ Clock is reused from the incoming ARINC.
 |C|GND|WARN, FL4|
 |D|0-5V|Backlight|
 |E|0-5V-GND|Backlight|
-|K|28V|BAT/WARN, FL5|
-|L|28V|BAT/WARN, FL5|
+|K|28V|BAT/WARN/Test, FL5|
+|L|28V|BAT/WARN/Test, FL5|
 |X|GND|BAT, FL3|
 |a|28V|Mains, fused, FL1|
 |b|GND|Mains, fused, FL2|
