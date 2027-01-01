@@ -1,5 +1,6 @@
 #include "main.h"
 #include "tim.h"
+#include "arinc_rx.h"
 #include "board_in.h"
 
 #define MSU_PINS (MSU_V_Pin | MSU_W_Pin | MSU_e_Pin | MSU_f_Pin)
@@ -94,7 +95,11 @@ static void debounce_restart(TIM_TypeDef *tim)
 /* TIM6 debounces the selector, TIM7 the TEST button. Every edge restarts the time */
 void HAL_GPIO_EXTI_Callback(uint16_t pin)
 {
-  if (pin & MSU_PINS)
+  if (pin == CLOCK_IN_Pin)
+  {
+    ArincRx_Clock();
+  }
+  else if (pin & MSU_PINS)
   {
     debounce_restart(TIM6);
   }

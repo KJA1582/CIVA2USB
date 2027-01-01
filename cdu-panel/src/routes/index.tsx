@@ -31,7 +31,7 @@ function Home() {
   const inputs = useInputs(device);
   const [followMsu, setFollowMsu] = useState(true);
   // Without the MSU input the panel stays at the default position
-  const shown = followMsu ? { ...controls, msu: inputs.msu ?? controls.msu } : controls;
+  const shown = { ...controls, ...inputs.cdu, ...(followMsu && { msu: inputs.msu ?? controls.msu }) };
   const sent = useRef<Record<number, string>>({});
   const current = outputs(panel, controls);
   const latest = useRef(current);
@@ -119,7 +119,7 @@ function Home() {
           panel={panel}
           cursor={cursor}
           controls={shown}
-          test={inputs.test}
+          pressed={inputs.test ? [...inputs.pressed, 'test'] : inputs.pressed}
           set={set}
           select={setCursor}
           type={type}

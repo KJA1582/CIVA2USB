@@ -95,6 +95,22 @@ text {
 .btn.red.lit rect {
   fill: #ff5a45;
 }
+/* Held on the unit. The transition keeps a short press visible */
+.btn rect,
+.knob {
+  transition: fill 0.4s;
+}
+.btn.pressed rect,
+.knob.pressed {
+  fill: #5cc8ff;
+  transition: none;
+  animation: blink 0.4s step-end infinite;
+}
+@keyframes blink {
+  50% {
+    fill-opacity: 0.2;
+  }
+}
 .btn:active rect {
   fill: #c9c9c4;
 }
@@ -105,9 +121,6 @@ text {
   fill: #f2f2f0;
   stroke: #8d8e96;
   stroke-width: 3;
-}
-.knob.pressed {
-  fill: #ffc55c;
 }
 .pointer {
   stroke: #111;

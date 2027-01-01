@@ -9,7 +9,7 @@ type Props = {
   panel: Panel;
   cursor: Cursor;
   controls: Controls;
-  test: boolean;
+  pressed: string[]; // buttons held on the unit
   set: SetControls;
   select: (c: Cursor) => void;
   toggle: (k: Flag | 'north' | 'south' | 'east' | 'west') => void;
@@ -61,7 +61,7 @@ const KEYS: [string, number, number, string, string?, number?, number?][] = [
   ['0', 357, 639, '0'],
 ];
 
-export function Cdu({ panel, cursor, controls: c, test, set, select, toggle, type, clear }: Props) {
+export function Cdu({ panel, cursor, controls: c, pressed, set, select, toggle, type, clear }: Props) {
   // MSU OFF cuts CDU power. Only BAT and WARN can light then.
   const power = c.msu !== 0;
   const digits = (field: Field, y: number) =>
@@ -107,6 +107,9 @@ export function Cdu({ panel, cursor, controls: c, test, set, select, toggle, typ
     </g>
   );
 
+  const held = (key: string) => (pressed.includes(key) ? 'pressed' : '');
+  const test = pressed.includes('test');
+
   const button = (
     label: string,
     x: number,
@@ -115,9 +118,9 @@ export function Cdu({ panel, cursor, controls: c, test, set, select, toggle, typ
     lit: boolean,
     fn: () => void,
     lines: string[],
-    color = ''
+    state = ''
   ) => (
-    <g className={`btn ${color} ${lit ? 'lit' : ''}`} {...press(fn, label)}>
+    <g className={`btn ${state} ${lit ? 'lit' : ''}`} {...press(fn, label)}>
       <rect x={x} y={y} width={w} height="55" />
       {lines.map((l, n) => (
         <text key={l} x={x + w / 2} y={y + 34 + (n - (lines.length - 1) / 2) * 17}>
@@ -149,8 +152,8 @@ export function Cdu({ panel, cursor, controls: c, test, set, select, toggle, typ
       {hemi('east', 'E', 550, 266)}
       {hemi('west', 'W', 550, 293)}
 
-      {button('Hold', 66, 332, 53, power && panel.hold, () => toggle('hold'), ['HOLD'])}
-      {button('Remote', 141, 332, 53, power && panel.remote, () => toggle('remote'), ['RE-', 'MOTE'])}
+      {button('Hold', 66, 332, 53, power && panel.hold, () => toggle('hold'), ['HOLD'], held('hold'))}
+      {button('Remote', 141, 332, 53, power && panel.remote, () => toggle('remote'), ['RE-', 'MOTE'], held('remote'))}
       {button('Insert', 236, 332, 80, power && panel.insert, () => toggle('insert'), ['INSERT'])}
       {button('Alert', 358, 332, 53, power && panel.alert, () => toggle('alert'), ['ALERT'])}
       {button('Battery', 432, 332, 53, c.bat, () => set({ bat: !c.bat }), ['BAT'], 'red')}
@@ -180,7 +183,7 @@ export function Cdu({ panel, cursor, controls: c, test, set, select, toggle, typ
       {button('Waypoint change', 272, 493, 53, power && c.wptChg, () => set({ wptChg: !c.wptChg }), ['WY PT', 'CHG'])}
 
       {KEYS.map(([k, x, y, main, small, dx = 0, dy = 0]) => (
-        <g key={k} className="btn" {...press(() => type(k), `Key ${k}`)}>
+        <g key={k} className={`btn ${held(k)}`} {...press(() => type(k), `Key ${k}`)}>
           <rect x={x} y={y} width="53" height="56" />
           <text x={x + 26 - dx / 3} y={y + 37 - dy / 3} className="big">
             {main}

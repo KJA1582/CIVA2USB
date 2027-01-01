@@ -1,4 +1,5 @@
 // bat, msuBat, warn, readyNav, psOn, backlight and fan are sent in report 9. The rest is local only.
+// data, mode, wpt and wptChg are replaced by the CDU status once it arrives.
 export const CONTROLS = {
   data: 3, // index into DATA
   mode: 0, // index into MODES

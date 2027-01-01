@@ -1,10 +1,13 @@
+#include <string.h>
 #include "main.h"
 #include "tim.h"
+#include "arinc_rx.h"
 #include "arinc_tx.h"
 #include "board_in.h"
 #include "cdu_hid.h"
 #include "usbd_customhid.h"
 
+#define RID_CDU 1U
 #define RID_SWITCHES 4U
 #define RID_FAN 5U
 #define RID_LABEL_001 6U
@@ -18,7 +21,12 @@
 /* Counts per ms, 0 to 100 % in about 150 ms (cold lamp inrush) */
 #define BACKLIGHT_STEP 7U
 
-/* Reports 4 and 5 repeat at this rate, so a host that opens the device late gets the state */
+/* Key codes of label 001 */
+#define KEY_TEST 0x10U
+#define KEY_0 0x20U
+#define KEY_9 0x29U
+
+/* Reports 1, 4 and 5 repeat at this rate, so a host that opens the device late gets the state */
 #define STATUS_MS 500U
 
 extern USBD_HandleTypeDef hUsbDeviceFS;
@@ -93,16 +101,63 @@ static uint8_t send_report(uint8_t *report, uint16_t len)
   return sent;
 }
 
-/* Switches go out on change, both reports every STATUS_MS. A busy endpoint is retried */
+/* Payload of label 001 to input report 1. Returns 1 on change */
+static uint8_t cdu_update(uint8_t *report, uint32_t payload)
+{
+  uint32_t key = (payload >> 14) & 0x3FU;
+  uint32_t wpt = (payload >> 9) & 0x0FU;
+  uint32_t bits = 0;
+  uint8_t data[3];
+
+  if (key >= KEY_0 && key <= KEY_9)
+  {
+    bits = 1UL << (key - KEY_0);
+  }
+  else if (key == KEY_TEST)
+  {
+    bits = 1UL << 10;
+  }
+  bits |= ((payload >> 3) & 1U) << 11;  /* HOLD */
+  bits |= (payload & 1U) << 12;         /* REMOTE */
+  bits |= ((payload >> 13) & 1U) << 13; /* WPT_CHG */
+  bits |= ((payload >> 5) & 1U) << 14;  /* AUTO_MAN */
+
+  /* Not a digit: keep the last position */
+  if (wpt > 9U)
+  {
+    wpt = report[3] & 0x0FU;
+  }
+  data[0] = (uint8_t)bits;
+  data[1] = (uint8_t)(bits >> 8);
+  data[2] = (uint8_t)(wpt | (((payload >> 6) & 7U) << 4)); /* DATA SEL */
+
+  if (memcmp(&report[1], data, sizeof(data)) == 0)
+  {
+    return 0;
+  }
+  memcpy(&report[1], data, sizeof(data));
+  return 1;
+}
+
+/* CDU status and switches go out on change, all reports every STATUS_MS. A busy endpoint is retried.
+ * No CDU status before the first ARINC word */
 static void inputs_poll(void)
 {
+  static uint8_t cdu[4] = {RID_CDU};
+  static uint8_t cdu_due;
   static uint8_t switches[2] = {RID_SWITCHES};
   static uint8_t fan[3] = {RID_FAN};
   static uint8_t switches_due;
   static uint8_t fan_due;
   static uint32_t last;
   uint8_t state = BoardIn_Switches();
+  uint32_t payload;
+  uint8_t cdu_valid = ArincRx_Control(&payload);
 
+  if (cdu_valid && cdu_update(cdu, payload))
+  {
+    cdu_due = 1;
+  }
   if (state != switches[1])
   {
     switches[1] = state;
@@ -115,8 +170,13 @@ static void inputs_poll(void)
     last = HAL_GetTick();
     fan[1] = (uint8_t)rpm;
     fan[2] = (uint8_t)(rpm >> 8);
+    cdu_due = cdu_valid;
     switches_due = 1;
     fan_due = 1;
+  }
+  if (cdu_due && send_report(cdu, sizeof(cdu)))
+  {
+    cdu_due = 0;
   }
   if (switches_due && send_report(switches, sizeof(switches)))
   {
